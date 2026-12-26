@@ -28,3 +28,13 @@ npm run check      # with the site running
 ```
 
 The generator stops if a component asks for a token that does not exist. The check stops on a hand-written color, a dead link or a missing page.
+
+## Contributing
+
+Issues and pull requests are welcome. Before you open one, run `npm run typecheck`, then `npm run build && npm start` and `npm run check`. The components run in the browser through React Native Web. They have not been tested on an Android device yet, so reports from real phones help a lot.
+
+## License
+
+The code is open source under the [MIT License](LICENSE). Use it, change it and share it, and keep the license notice.
+
+This is an independent concept. The license does not cover the WhatsApp name, logo or brand, which belong to Meta. The Roboto font files in `public/fonts/` are by Google and keep their own license.
