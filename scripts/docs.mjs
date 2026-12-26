@@ -114,6 +114,7 @@ Every component page has a plain markdown version: add \`.md\` to its address.
 - [Everything in one file](${site}/llms-full.txt)
 - [All React Native files](${site}/whatsapp-babel-native.zip)
 - [Figma file](${figmaFile})
+- [Source on GitHub, MIT License](https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system)
 
 ## Rules
 
@@ -164,8 +165,8 @@ ${catalog}
 
 /* ---------- raw files and one zip ---------- */
 for (const [name, source] of Object.entries(sources)) write('public/native/' + name, source)
-const readme = `# WhatsApp Babel, React Native\n\n${about}\n\nNeeds React Native 0.76 or later and react-native-svg.\n\n    npm install react-native-svg\n\nPut this folder in your project, then:\n\n    import { ThemeProvider, ChatScreen } from './whatsapp-babel'\n\n    export default function App() {\n      return <ThemeProvider mode="light"><ChatScreen /></ThemeProvider>\n    }\n\nDocs: ${site}\n`
-const entries = [['whatsapp-babel/README.md', readme], ...Object.entries(sources).map(([n, s]) => ['whatsapp-babel/' + n, s]), ['whatsapp-babel/SKILL.md', read('public/skill/SKILL.md')]]
+const readme = `# WhatsApp Babel, React Native\n\n${about}\n\nNeeds React Native 0.76 or later and react-native-svg.\n\n    npm install react-native-svg\n\nPut this folder in your project, then:\n\n    import { ThemeProvider, ChatScreen } from './whatsapp-babel'\n\n    export default function App() {\n      return <ThemeProvider mode="light"><ChatScreen /></ThemeProvider>\n    }\n\nDocs: ${site}\nSource: https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system\nCase study: https://ulrich-uix.dev/projects/whatsapp-babel/\nFigma: ${figmaFile}\n\nMIT License, see LICENSE. It does not cover the WhatsApp name, logo or brand.\n`
+const entries = [['whatsapp-babel/README.md', readme], ['whatsapp-babel/LICENSE', read('LICENSE').replaceAll('\r\n', '\n')], ...Object.entries(sources).map(([n, s]) => ['whatsapp-babel/' + n, s]), ['whatsapp-babel/SKILL.md', read('public/skill/SKILL.md')]]
 const u16 = n => Buffer.from([n & 255, n >> 8]), u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b }
 let offset = 0; const local = [], central = []
 for (const [name, text] of entries) {

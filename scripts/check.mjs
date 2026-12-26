@@ -33,6 +33,7 @@ for (const [from, to, hash] of hashes) if (!ids.get(to)?.has(hash)) fail(from, `
 const llms = (await get('/llms.txt')).text
 for (const c of components) { if (!llms.includes(`${site}/components/${c.slug}.md`)) fail('/llms.txt', `does not list ${c.name}`); const md = await get(`/components/${c.slug}.md`); if (md.status !== 200 || !md.text.startsWith('# ' + c.name)) fail(`/components/${c.slug}.md`, 'is missing or wrong') }
 for (const p of ['/skill/SKILL.md', '/tokens.json', '/llms-full.txt', '/whatsapp-babel-native.zip', '/sitemap.xml', '/robots.txt', '/og.jpg']) { const r = await fetch(base + p); if (!r.ok) fail(p, `answers ${r.status}`) }
+if (!Buffer.from(await (await fetch(base + '/whatsapp-babel-native.zip')).arrayBuffer()).includes('Permission is hereby granted')) fail('/whatsapp-babel-native.zip', 'has no license')
 if ((await get('/nowhere')).status !== 404) fail('/nowhere', 'should answer 404')
 
 console.log(problems.length ? `${problems.length} problems\n` + problems.join('\n') : `Checked ${seen.size} addresses and ${components.length} components. No problems.`)

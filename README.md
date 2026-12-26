@@ -2,7 +2,12 @@
 
 The library behind [WhatsApp Babel](https://ulrich-uix.dev/projects/whatsapp-babel/): 30 React Native components, 164 icons and 830 variables, with a site where you can play with all of them.
 
-Live at **https://whatsapp-babel.vercel.app**. An independent concept by Ulrich UiX, not affiliated with WhatsApp or Meta.
+- **[Live design system](https://whatsapp-babel.vercel.app)**: try the components and copy their code
+- **[Case study](https://ulrich-uix.dev/projects/whatsapp-babel/)**: the research and the product behind it
+- **[Figma design file](https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study)**: the variables, styles, icons and components
+- **[How it was made](https://ulrich-uix.dev/blogs/whatsapp-babel-design-system/)**: the thinking, and what I would do differently
+
+An independent concept by Ulrich UiX, not affiliated with WhatsApp or Meta.
 
 ## Where things are
 

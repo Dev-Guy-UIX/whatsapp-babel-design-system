@@ -15,6 +15,7 @@ export default function Page() {
         <p>You need React Native 0.76 or later, because shadows use <code>boxShadow</code>. The only dependency is the one that draws icons.</p>
         <Code lang="bash" title="Terminal">npm install react-native-svg</Code>
         <div className="takes"><a className="strong" href="/whatsapp-babel-native.zip" download>Download the React Native files (.zip)</a><a href="/tokens.json" download>Tokens (.json)</a></div>
+        <p>The code is free to use, change and share under the <a href="https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system/blob/main/LICENSE">MIT License</a>. It’s <a href="https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system">on GitHub</a> too.</p>
         <p>Unzip the folder in your project and put the provider at the top of your app.</p>
         <Code title="App.tsx">{`import { useColorScheme } from 'react-native'
 import { ChatScreen, ThemeProvider } from './whatsapp-babel'
