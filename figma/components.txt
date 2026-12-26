@@ -1,0 +1,78 @@
+4191:64452|Icons|164v|2552x201|Icons||Name:V(135 e.g. AI-Magic,AI-translate,Ads-Sign,Arrow-buttom-left-curved); Type:V(Outline,Filled)
+4191:41971|chat|14v|5388x1772|||Who's Chat?:V(Me,Friend); Me:V(Spanish,English,Japanese,Hindi); Friend:V(English,Spanish,Japanese,Hindi); From?:V(Normal,Spanish,English,Japanese,Enlish,Hindi); Loading:V(False,True)
+4269:55521|chat|2v|776x7373|||Type:V(1,2)
+4303:60664|Senario & Error State Chats|54v|4080x32590|||Type:V(Int Student,Old Int Student,Int Couple,CB Pro team,Diaspora Familty,The VAR Room,VN Business,Int NGO Team,VN Business-translation); Babel on?:V(False,True); Loading:V(True,False); Reverse place?:V(True,False); ES:V(15 e.g. 0,1+7,2,3); Recovery:V(False,True)
+4506:210546|Status bar & Home indicator|3v|392x162|primary components||Type:V(Home indicator,Status bar,Status bar no network)
+4961:525705|Profile|single|138x126|primary components||↳ User Names:T; ↳ Notes:T
+4191:58677|AI FAB|2v|52x88|primary components||State:V(Active,Default)
+4303:72045|Error button|single|24x24|primary components||
+4729:285307|Bottom Nav Bar|5v|372x441|primary components||Tab:V(Chats,Updates,Communities,Calls,Profile); Mid-Animation:V(False)
+4307:67508|Lauding waitng|8v|75x120|primary components||state:V(Default,Variant2,Variant3,Variant4); mode:V(Off,On)
+4303:105228|Lauding bar|24v|336x711|primary components||State:V(1,2,second 1,second 2,second 3); Type:V(1,2,3); Form:V(True,False); Half:V(True,False)
+4221:74791|Emoji reaction|14v|131x408|primary components||↳ Other Emoji:T; Reaction:V(Thumb 👍,Laugh 😂,Heart ❤️,Suprised 😯,Worried 😢,Praying 🙏,Others); Pressed:V(On,Off)
+4221:74826|Thumb Emoji|3v|62x154|primary components||Type:V(Default,Black,White)
+4221:75483|Reactions|single|288x48|primary components||
+4597:200278|Menu list|2v|192x564|primary components||Show Active tag on settings:B; Property 1:V(Default,Group)
+4239:50390|In chat|9v|218x2568|primary components||Use case:V(user-to-user chat,Group selection,>2 selection,>5 selection,Report issues,try-translation again); Who?:V(Me,Friend); Voice?:V(No,Yes)
+4221:75278|Mesage long press|4v|392x1309|primary components||Type:V(Regular message,1 message reaction,>2 Selection,>5 selection)
+4303:69769|Fail Modal|2v|344x360|primary components||↳ Modal Label:T; ↳ Modal Subtext:T; ↳ Button 2 Label:T; ↳ Button 1 Label:T; Type:V(1 Button,2 Button)
+4562:149510|Contact not saved modal|single|328x233|primary components||Numbers of Groups in common:T; Name of 1 common group:T;  ↳ Phone Number:T; ↳ Pseudo name:T
+4191:61309|search-bar|single|340x38|primary components||
+4150:50412|Top bar|7v|400x516|primary components||User Name:T; Show Online:B; Group Name:T; Group contact:T; Show Business Account tag:B; Number of item selected:T; Type:V(Normal,Buisness,Groups,Community-Group,Selected Item,Selected with Icons,Selected with Icons 2)
+4191:64326|Profilepicture|5v|76x243|primary components||Show Babel:B; Show EMOGJI Thumbnail:B; Type:V(pinned group within community,Community,Chats Avatar,In-Chat Community icon,Inside chats)
+5584:558773|EMOGJI|5v|72x280|primary components||↳ Emoji Label:T; Color:V(Red,Blue,Green,Yello,Purple)
+4221:50914|Message Icon type|10v|46x312|primary components||Type:V(Image,Document,Video,Link,Sticker,Voice,Pool,Mentioned Icon); State of voice:V(None,Read,Sent,Received)
+4191:64476|Status send by me|4v|48x144|primary components||Status:V(Sent,Read by all,Read,Not sent)
+4191:64558|Individual chats|5v|370x285|primary components|| ↳ Name Label:T; ↳ Message Preview:T; Show Status sent:B; ↳ Sender Info or You:T; Show Pin:B; Show Icon in message:B; ↳ Name of who reacted or you:T; ↳ Reaction:T; Show End quote reaction:B; Show Someone's Rection:B; Show Send by:B; Show Message Sent:B; Show Group Mentioned:B; ↳ Group Name:T; Show Number of Messages:B; Show Time in community when mentioned:B; ↳ Community name label:T; Type:V(Regular chats,Group,Community,Community Group Pinned,Community Group Mentioned)
+4191:64272|Meta AI FAB|single|32x32|primary components||
+4191:64271|Main FAB|single|44x44|primary components||
+4221:60667|Group list in chat info|2v|356x180|primary components||↳ Name label:T; ↳ Tag label:T; ↳ User Status:T; Show Admin Tag:B; Show Tag:B; Show Status:B; Type:V(Default,You)
+4191:40284|Subscription page|single|346x718|primary components||
+4562:182983|Illstration translate every language|3v|121x249|primary components||Who?:V(Friend,Transcript,You)
+4540:119356|Illstration translate every language/Illustration of Transcription error|single|54x58|primary components||
+4506:191630|Illstration translate every language|2v|402x540|primary components||Language:V(Default,Spanish)
+4043:12122|Chat AI illustration|single|216x120|primary components||
+4239:50104|Unavailability Modal|single|360x355|primary components||
+4506:140276|modal|8v|392x3718|primary components||↳ Translation Language:T; Versions:V(V2,V1,Translation not available,ES-Transcriptiton,ES-14,Inssoficient Storage,ES-05 Language not sopported,Low-end device)
+4076:22641|Blinkg cursor|2v|48x108|primary components||state:V(On,off)
+4045:12578|Select|2v|65x96|primary components||States:V(On,Off)
+4007:38491|Toggle|2v|78x99|primary components||State:V(On,Off)
+4004:30472|tag|3v|72x144|primary components||Show Number:B; Tag Label:T; Number Label:T; Type:V(on,off,New)
+4004:31510|number of messages|2v|74x92|primary components||Show Tag:B; Label:T; Show community cheveron right:B; state:V(On,Off)
+4147:85637|tab|2v|88x110|primary components||Tab Label:T; Active:V(Yes,No)
+4007:38652|try it out|2v|99x105|primary components||Property 1:V(off,on)
+4076:36638|AI Translate-illustrations|single|27x18|primary components||Show Sparkle:B
+4147:31754|Text inputs|44v|396x5973|primary components||Time of voice:T; Type:V(Message Input,Voice); States:V(Default,Rest,Started,Paused,Second line,Text-box limit,Text-box limit acceded,Play recorded); Type of reply:V(None,Text,Voice); Reply to?:V(Friend,Me); text lenght:V(Default,start); Loading?:V(False,True)
+4147:31751|Reply button|single|28x28|primary components||
+4076:27847|Reply message|12v|996x300|primary components||↳ Reply Message Label:T; Show Close Icon:B; Time of voice:T; type:V(Text,Reply); color:V(Default,r-v text,r-t text,v-n reply,media); Loading?:V(False,True)
+4111:27091|Media|6v|264x1443|primary components||Show Video Medoa:B; Show Time sent:B; Show multiple media:B; Number of media:T; ↳ Time Label:T; Type:V(Single,Multiple,Double,Triple,Stiker,Single2)
+4076:27449|sound wave|9v|286x394|primary components||State:V(Sent,Active,Play,Read-end,Read); Where:V(On chat bubble,On Voice input)
+4076:30967|forwarded message|2v|103x92|primary components||Who?:V(Freind,Me)
+4136:16796|Community name|single|103x16|primary components||Community name label:T
+4076:31021|Message Status|3v|230x56|primary components||Status:V(Recived,Seen,Sent)
+4076:31142|User name in groups|5v|226x181|primary components||↳ Name Label:T; ↳ Group tag label:T; Show group tag:B; User Number:T; Status:V(Not saved,Saved,Status); Size:V(Sm,Lg); Reply:V(Off,On)
+4076:31458|Time|7v|83x276|primary components||↳ Time/Date Label:T; Show Edited:B; Status:V(Message Friend,Message Sent,Time Recived,Time all read,Chat list message Open,Chat list message Recived,Message Not sent); Type:V(Chat bubble,Chat list)
+4076:31737|Reply content|50v|988x896|primary components||↳ Message Label:T; Show Media:B; Voice time:T; Reply By:V(Friend,Me); To:V(Friend,Me); Type:V(10 e.g. Normal Message,Voice,Media,Icon + Media); Loading?:V(True,False)
+4076:32071|Reply content/AI translate|single|108x16|primary components||↳ Language Label:T; Show Lauding waitng:B; ↳ Error Label:T; Show From Language:B; Show Error Label:B; Show Right-Babel-illustrations:B; Show Right AI magic:B; Show Left-Babel-illustrations:B; Show Left AI magic:B
+4110:25195|Reaction|2v|72x109|primary components||Emoji type:T; Label of number of reaction:T; Number:V(Off,On)
+4141:22829|Button|single|68x36|primary components||Button Label:T; Show Right Icons:B; Show Left Icons:B
+4147:26526|Select-check|3v|156x126|primary components||Type:V(Default,Variant2,Variant3)
+4147:26572|Avatar with number|4v|71x160|primary components||↳ Number:T; Show avatars:B; State:V(0,1,2,3)
+4147:26549|Options|2v|66x108|primary components||Option Selected?:V(False,True)
+4147:26610|Answer|33v|779x568|primary components||Answer Label:T; State:V(Un selected,Selected); Percentage:V(11 e.g. 0%,10%,20%,30%); Who?:V(Me,Friend); Loading?:V(True,Faulse)
+4303:70202|Answers|3v|779x190|primary components||Show Answer 4:B; Show Answer 5:B; Show Answer 6:B; Show Answer 7:B; Show Answer 8:B; Show Answer 9:B; Show Answer 10:B; Who?:V(Me,Friend,Loading)
+4147:27108|Call|8v|217x578|primary components||↳ Call Time:T; Who?:V(Me,Friend); Type:V(Voice,Video); Missed?:V(No,Yes)
+4147:26789|File|10v|300x1346|primary components||↳ Link Description:T; ↳ Link Label:T; ↳ Link Title:T; ↳ File Title:T; ↳ File Number of pages:T; ↳ File Size:T; ↳ File Type:T; Who?:V(Me,Friend); File:V(Link,PDF File,Group-Link); Type:V(Tertiary,Normal,Secondary)
+4506:191621|Overlay-bg|single|360x783|primary components||
+4562:148898|.summary-text|single|201x136|primary components||Show 6th:B; Show 7th:B; Show 8th:B; Show 9th:B; Show 10th:B; Show incomplete summary message:B; ↳ 1st Summary:T; ↳ 2nd Summary:T; ↳ 3rd Summary:T; ↳ 4th Summary:T; ↳ 5th Summary:T; ↳ 6th Summary:T; ↳ 7th Summary:T; ↳ 8th Summary:T; ↳ 9th Summary:T; ↳ 10th Summary:T
+4221:55585|Date|single|360x24|Molecule components||↳ Date label:T
+4562:149110|Unread Message|3v|392x522|Molecule components||↳ Number of Unread Messages:T; State:V(Default,Loading,Full sumary)
+4147:31583|Alert|12v|340x742|Molecule components||↳ Change number:T; Type:V(12 e.g. Encrypt,Meta Translate Notification,AI Transcription message,Changed number)
+4110:25729|Message-bubble|344v|386x69251|Molecule components||Show Forwarded:B; Show Rection:B; Group:B; ↳ Bubble Message Label:T; Show Community name:B; Question label:T; Show AI Translate badge:B; Show Transcribed message:B; ↳ AI Transcribed VN:T; Show AI Translate Me:B; ↳ File Size:T; ↳ Emoji:T; Bubble Message Number:T; Show Transcribe badge:B; Show User Group Tag:B; ↳ Event Name:T; ↳ Event Info:T; ↳ Number of Attendance:T; ↳ Event Label:T; Show Voter names hidden:B; Show Error button:B; Who?:V(Friend,Me); Type:V(34 e.g. Call,Contact,Deleted,Document); Reply:V(True,False); Reply Bubble:V(True,False); Loading?:V(True,False); Low T confidence?:V(False,True)
+4147:31621|Info encrypt|single|266x15|Molecule components||
+4076:32740|Background chat|4v|794x1700|Molecule components||Background:V(Default,Personal,Background3); AI-Background:V(Off,On)
+5511:563223|Call shortcut|6v|377x63|||Type:V(Call,Schedule,Keypad,Group,Contact,Favorites)
+5511:563273|Call history row|3v|360x236|||Contact name:T; Call time:T; Call note:T; Detail:V(Full,Compact); Action:V(Voice,Video); Direction:V(Incoming,Outgoing)
+5511:563430|Calls FAB|single|44x44|||
+5513:563112|Status card|5v|410x140|||Type:V(Add,Media 1,Media 2,Text,Media 3)
+5513:563148|Channel row|4v|360x310|||Channel name:T; Preview:T; Time:T; Unread count:T; Type:V(Plain,Question,Link,Media)

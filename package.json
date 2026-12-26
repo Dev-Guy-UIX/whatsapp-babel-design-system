@@ -1,0 +1,32 @@
+{
+  "name": "whatsapp-babel-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "dev": "node scripts/generate.mjs && next dev -p 4320",
+    "build": "node scripts/generate.mjs && next build",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-native-web": "^0.22.0",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react-native": "^0.89.1",
+    "react-native-svg": "^15.16.2",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

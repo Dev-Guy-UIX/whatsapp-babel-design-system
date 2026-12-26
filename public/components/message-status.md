@@ -1,0 +1,56 @@
+# MessageStatus
+
+Sending, sent, delivered, read.
+
+- Level: atoms
+- Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-31021 ("Message Status", 3 variants)
+- Source: https://whatsapp-babel.vercel.app/native/MessageStatus.tsx
+- Needs: Icon, theme
+
+## Use it
+
+Only on your own messages, after the time.
+
+## Avoid
+
+Do not recolor it. Blue means read, and people already know that.
+
+## Example
+
+```tsx
+<MessageStatus status="read" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| status (required) | `Status` |  |  |
+| size | `number` | `16` |  |
+
+## Tokens
+
+- `theme.icon.primaryBlue` is Mapped / Icon/Primary/Blue in Figma
+- `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
+
+## Source
+
+```tsx
+import { Icon, type IconName } from './Icon'
+import { useTheme } from './theme'
+
+export type Status = 'sending' | 'sent' | 'delivered' | 'read'
+
+const icons: Record<Status, [IconName, string]> = {
+  sending: ['clock-square-outline', 'Sending'],
+  sent: ['check-outline', 'Sent'],
+  delivered: ['checks-outline', 'Delivered'],
+  read: ['checks-outline', 'Read']
+}
+
+export function MessageStatus({ status, size = 16 }: { status: Status; size?: number }) {
+  const theme = useTheme()
+  const [name, label] = icons[status]
+  return <Icon name={name} label={label} size={size} color={status === 'read' ? theme.icon.primaryBlue : theme.icon.defaultOtherMainSecondary} />
+}
+```
