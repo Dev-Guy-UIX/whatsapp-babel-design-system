@@ -27,7 +27,7 @@ export function ReplyQuote({ name, text, icon, hint, onPress }: ReplyQuoteProps)
         <Text variant="paragraph2Xs" color={you ? theme.text.secondaryReplyFriendToMe : theme.text.secondaryReplyFriend}>{name}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
           {icon && <Icon name={icon} size={hint ? 16 : 12} color={theme.icon.defaultOtherMainSecondary} />}
-          <Text variant={hint ? 'paragraphXs' : 'paragraph2Xs'} numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1, fontStyle: hint ? 'italic' : 'normal' }}>{text}</Text>
+          <Text variant={hint ? 'paragraphXs' : 'paragraph2Xs'} numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1, fontStyle: hint ? 'italic' : 'normal', paddingRight: hint ? 3 : 0 }}>{text}</Text>
         </View>
       </View>
     </Pressable>

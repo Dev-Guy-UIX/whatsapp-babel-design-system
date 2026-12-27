@@ -219,6 +219,7 @@ fieldset .segments { border-radius: 19px }
 .numbers { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 34px; font-size: 16px }
 .numbers strong { font-weight: 700 }
 .hero-phone { display: grid; justify-items: center; align-self: end }
+.hero-phone .phone { max-width: 430px; height: 680px } .hero-phone .phone-in > * { zoom: 1.2 }
 .hero-phone > p { order: -1; margin: 0 0 18px !important; font-size: 15px !important; max-width: 36ch !important; text-align: center }
 .phone { width: 100%; max-width: 348px; height: 600px; border-radius: 40px 40px 0 0; padding: 10px 10px 0; background: #0b1014 }
 .phone-in { height: 100%; border-radius: 31px 31px 0 0; overflow: hidden; display: flex; flex-direction: column; background: var(--panel) }
@@ -355,29 +356,31 @@ fieldset .segments { border-radius: 19px }
 .coach li > i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); font-style: normal; font-size: 13px; font-weight: 600 }
 .coach li[data-on=done] > i { background: var(--brand-soft); color: var(--brand-ink); box-shadow: none }
 .coach li[data-on=now] > i { background: var(--brand); color: var(--text-primaryOnColor); box-shadow: none }
-.coach li strong { display: block; padding-top: 2px; font-size: 15px; font-weight: 500; line-height: 1.45 }
+.coach li strong { display: block; padding-top: 1px; font-size: 16px; font-weight: 500; line-height: 1.45 }
 .coach li[data-on=now] strong { color: var(--ink); font-weight: 600 }
-.coach p:not([class]) { margin: 4px 0 12px; font-size: 16px; line-height: 1.5; color: var(--ink); animation: coach .35s cubic-bezier(.2,0,0,1) }
+.coach p:not([class]) { margin: 4px 0 12px; font-size: 17px; line-height: 1.5; color: var(--ink); animation: coach .35s cubic-bezier(.2,0,0,1) }
 .coach-end > strong { font-size: 20px; font-weight: 600 }
 .coach-end .coach-more { margin-top: 12px; font-size: 14px; color: var(--quiet) }
 .coach-type, .coach-quiet { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 8px 8px 0; padding: 0 16px; border-radius: 99px; font-size: 15px; font-weight: 600 }
 .coach-type { background: var(--text-primaryMain); color: var(--panel) }
 .coach-quiet { box-shadow: inset 0 0 0 1px var(--line); color: var(--ink) }
 .coach-quiet:hover { background: var(--soft) }
-.device { position: relative; flex: none; width: 368px; height: min(760px, calc(100dvh - 112px)); min-height: 560px; display: flex; flex-direction: column; padding: 0 9px 9px; border-radius: 44px; background: #0b1014; position: sticky; top: 80px }
+.device { position: relative; flex: none; width: 450px; height: min(900px, calc(100dvh - 96px)); min-height: 560px; display: flex; flex-direction: column; padding: 0 9px 9px; border-radius: 44px; background: #000; position: sticky; top: 76px }
 [data-mode=dark] .device:not(.full) { box-shadow: 0 0 0 1px var(--line) }
-.status { flex: none; display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 4px 20px 0; color: #f0f4f4; font-size: 13px; font-weight: 500 }
-.status span { display: flex; align-items: center; gap: 6px }
-.status b { width: 20px; height: 10px; border-radius: 3px; background: #f0f4f4 }
+.status { flex: none; display: flex; align-items: flex-start; justify-content: space-between; height: 31.24px; padding: 10px 15.2px 0 12.8px; color: #fff; zoom: var(--size, 1.25) }
+.status span { font: 600 15px/11.24px -apple-system, 'SF Pro Text', Roboto, sans-serif; font-variant-numeric: proportional-nums }
+.status svg { width: 61.01px; height: 11.24px }
+.status-net { transition: opacity .3s } .status-net[data-off] { opacity: .3 }
 .device-in { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 28px 28px 35px 35px; background: var(--panel) }
 .device-in * { scrollbar-width: none }
 .device-in [data-testid] { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none }
-.view { position: absolute; inset: 0; display: flex; flex-direction: column }
+/* The design is drawn at 360 wide with 12 pixel text. Here it is shown larger, so it reads like an app in your hand. */
+.view { position: absolute; inset: 0; display: flex; flex-direction: column; zoom: var(--size, 1.25) }
 .view[data-view=chat], .view[data-view=settings] { animation: push .3s cubic-bezier(.2,0,0,1) }
 .view[data-view=chats] { animation: back .3s cubic-bezier(.2,0,0,1) }
 .ring { position: absolute; z-index: 5; pointer-events: none; box-shadow: 0 0 0 2px var(--brand); animation: ring 1.5s ease-out infinite }
-.lead { position: absolute; z-index: 5; left: 50%; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: var(--brand); color: var(--text-primaryOnColor); font-size: 14px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 4px 14px #0003 }
-.lead.up { top: 62px } .lead.down { bottom: 84px }
+.lead { position: absolute; z-index: 5; left: 50%; display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 18px; border-radius: 99px; background: var(--brand); color: var(--text-primaryOnColor); font-size: 16px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 4px 14px #0003 }
+.lead.up { top: 76px } .lead.down { bottom: 100px }
 .lead::after { content: ''; position: absolute; inset: -8px }
 @keyframes push { from { transform: translateX(28px); opacity: 0 } }
 @keyframes back { from { transform: translateX(-28px); opacity: 0 } }
@@ -394,16 +397,21 @@ fieldset .segments { border-radius: 19px }
 .coach-bars i[data-on=done]::after { transform: none } .coach-bars i[data-on=now]::after { transform: scaleX(.4); background: #25be64 }
 .coach-line { display: flex; gap: 10px; margin-top: 10px }
 .coach-line > div { flex: 1; min-width: 0 }
-.coach-line strong { font-size: 13px; font-weight: 500; color: #a5b0b4 }
-.coach-line p { margin: 1px 0 0; font-size: 15px; line-height: 1.4; animation: coach .35s cubic-bezier(.2,0,0,1) }
+.coach-line strong { font-size: 14px; font-weight: 500; color: #a5b0b4 }
+.coach-line p { margin: 1px 0 0; font-size: 17px; line-height: 1.4; animation: coach .35s cubic-bezier(.2,0,0,1) }
 .coach-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px 0 0; border-radius: 50%; color: #f0f4f4 }
 .coach-help:not(:empty) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
 .play-full .coach-type, .play-full .coach-quiet { margin: 0; min-height: 40px }
 .play-full .coach-type { background: #f0f4f4; color: #0b1014 } .play-full .coach-quiet { color: #f0f4f4; box-shadow: inset 0 0 0 1px #f0f4f455 }
 .play-full .coach-quiet:hover { background: #f0f4f41a }
-.play-full.short .coach-line strong, .play-full.short .coach-help { display: none } .play-full.short .coach-line p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px }
+.play-full.short .coach-line strong, .play-full.short .coach-help { display: none } .play-full.short .coach-line p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15px }
 .device.full { position: relative; top: 0; flex: 1; width: 100%; max-width: 620px; height: auto; min-height: 0; margin: 0 auto; padding: 0 }
 .device.full .device-in { border-radius: 28px 28px 0 0 }
+.device.full { --size: 1.3 }
+@media (max-width: 405px) { .device.full { --size: 1.25 } }
+@media (max-width: 384px) { .device.full { --size: 1.17 } }
+@media (max-width: 345px) { .device.full { --size: 1.04 } }
+@media (min-width: 1000px) and (max-height: 720px) { .device:not(.full) { --size: 1.12; width: 410px } }
 .try-band { padding: 36px; border-radius: 0 32px 32px 32px; background: var(--brand-soft); color: var(--brand-ink) }
 .try-band > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; margin: 0 }
 .try-band h2 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em } .try-band p { grid-row: 2; max-width: 56ch; font-size: 17px } .try-band .main-button { grid-row: 1 / 3; grid-column: 2 }
@@ -455,6 +463,6 @@ fieldset .segments { border-radius: 19px }
   .home > span:last-child { display: none }
   .home { margin-right: auto }
   .tabs { flex-wrap: wrap; gap: 4px 0 } .tabs > span { flex: 1 1 100%; height: 0 } .tabs [role='tab'] { padding: 0 13px }
-  .hero { padding: 28px 18px 0; border-radius: 0 28px 28px 28px } .hero-phone { margin: 0 -6px }
+  .hero { padding: 28px 18px 0; border-radius: 0 28px 28px 28px } .hero-phone { margin: 0 -18px } .hero-phone .phone { padding: 8px 8px 0 } .hero-phone .phone-in > * { zoom: 1.12 }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important } }

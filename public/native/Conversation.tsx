@@ -122,7 +122,11 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
   const hold = (message: ChatMessage) => {
     const row = rows.get(message.id)
     if (!row || !root.current) return
-    root.current.measureInWindow((_, rootTop) => row.measureInWindow((_x, top, _w, height) => { setHeld({ id: message.id, top: top - rootTop, height }); onHold?.(message.id) }))
+    /* A page may show the chat larger than it is laid out. The window then measures more than the layout, by this much. */
+    root.current.measureInWindow((_, rootTop, _rw, rootHeight) => row.measureInWindow((_x, top, _w, height) => {
+      const scale = rootHeight / size.height || 1
+      setHeld({ id: message.id, top: (top - rootTop) / scale, height: height / scale }); onHold?.(message.id)
+    }))
   }
   const nameOf = (message: ChatMessage) => message.from === 'me' ? 'You' : people[message.from ?? '']?.name ?? bar.title
   const act = (message: ChatMessage, action: MessageAction) => {
