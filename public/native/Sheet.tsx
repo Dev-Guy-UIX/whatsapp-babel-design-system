@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react'
 import { Animated, Image, PanResponder, Pressable, View, type ImageSourcePropType } from 'react-native'
 import { Icon, type IconName } from './Icon'
 import { duration, easing, useReducedMotion } from './motion'
@@ -30,6 +30,8 @@ export function Sheet({ title, caption, image, imageSize = { width: 200, height:
   const open = useRef(new Animated.Value(0)).current
   const pull = useRef(new Animated.Value(0)).current
   const closing = useRef(false)
+  /* Shown larger than it is laid out, the sheet must still stay under the finger. */
+  const panel = useRef<ComponentRef<typeof View>>(null), tall = useRef(0), scale = useRef(1)
   useEffect(() => { Animated.timing(open, { toValue: 1, duration: reduced ? 0 : 380, easing: easing.out, useNativeDriver: false }).start() }, [open, reduced])
   const leave = useRef((after?: () => void) => {})
   leave.current = after => {
@@ -40,7 +42,8 @@ export function Sheet({ title, caption, image, imageSize = { width: 200, height:
   const drag = useRef(PanResponder.create({
     onStartShouldSetPanResponder: () => true,
     onMoveShouldSetPanResponder: (_, g) => g.dy > 4,
-    onPanResponderMove: (_, g) => pull.setValue(Math.max(0, g.dy)),
+    onPanResponderGrant: () => panel.current?.measureInWindow((_x, _y, _w, height) => { scale.current = height / tall.current || 1 }),
+    onPanResponderMove: (_, g) => pull.setValue(Math.max(0, g.dy / scale.current)),
     onPanResponderRelease: (_, g) => {
       if (g.dy > 90 || g.vy > 0.8) leave.current()
       else Animated.spring(pull, { toValue: 0, speed: 20, bounciness: 4, useNativeDriver: false }).start()
@@ -51,7 +54,7 @@ export function Sheet({ title, caption, image, imageSize = { width: 200, height:
       <Animated.View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: open, backgroundColor: theme.surface.surfaceSpeed }}>
         <Pressable aria-label="Close" onPress={() => leave.current()} style={{ flex: 1 }} />
       </Animated.View>
-      <Animated.View role="dialog" aria-label={title} style={{ gap: space[500], paddingHorizontal: space[500], paddingBottom: space[500], borderTopLeftRadius: radius[1400], borderTopRightRadius: radius[1400], backgroundColor: theme.surface.outsideBg, transform: [{ translateY: Animated.add(pull, open.interpolate({ inputRange: [0, 1], outputRange: [520, 0] })) }] }}>
+      <Animated.View ref={panel} onLayout={event => { tall.current = event.nativeEvent.layout.height }} role="dialog" aria-label={title} style={{ gap: space[500], paddingHorizontal: space[500], paddingBottom: space[500], borderTopLeftRadius: radius[1400], borderTopRightRadius: radius[1400], backgroundColor: theme.surface.outsideBg, transform: [{ translateY: Animated.add(pull, open.interpolate({ inputRange: [0, 1], outputRange: [520, 0] })) }] }}>
         <View {...drag.panHandlers} style={{ alignItems: 'center', marginHorizontal: -space[500], paddingTop: space[300], gap: space[500], ...({ touchAction: 'none', cursor: 'grab' } as object) }}>
           <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: theme.border.defaultSecondary2 }} />
           {caption && <Text color={theme.text.defaultOtherMainSecondary} style={{ textAlign: 'center', paddingHorizontal: space[500] }}>{caption}</Text>}

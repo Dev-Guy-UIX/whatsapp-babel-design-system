@@ -88,7 +88,9 @@ export function TranslatedText({ original, translation, language, time, status, 
     if (first.current) { first.current = false; return }
     if (reduced) return
     fade.setValue(0)
-    Animated.timing(fade, { toValue: 1, duration: duration.slow, easing: easing.out, useNativeDriver }).start()
+    /* One frame later: in development React mounts new parts twice, and that would stop the fade while the words are still invisible. */
+    const frame = requestAnimationFrame(() => Animated.timing(fade, { toValue: 1, duration: duration.slow, easing: easing.out, useNativeDriver }).start())
+    return () => { cancelAnimationFrame(frame); fade.setValue(1) }
   }, [showingOriginal, loading, reduced, fade])
   return (
     <>

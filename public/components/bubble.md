@@ -111,7 +111,9 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
   const mounted = useRef(false)
   useEffect(() => { mounted.current = true }, [])
   const tail = !grouped && !bare
-  const first = Children.toArray(children)[0]
+  const parts = Children.toArray(children), first = parts[0]
+  /* A picture decides how wide its bubble is. The words wrap under it, so it always reaches both sides. */
+  const frame = parts.map(part => isValidElement(part) ? (part.type as { frame?: number }).frame : undefined).find(Boolean)
   const led = isValidElement(first) && Boolean((first.type as { leads?: boolean }).leads)
   return (
     <FromContext.Provider value={from}>
@@ -123,7 +125,7 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
             delayLongPress={320}
             /* On a computer, a right click does the same. */
             {...(onLongPress ? { onContextMenu: (event: { preventDefault: () => void }) => { event.preventDefault(); onLongPress() } } as object : null)}
-            style={bare ? null : { width, minWidth: 100, maxWidth: '100%', paddingBottom: space[100], backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
+            style={bare ? null : { width: width ?? frame, minWidth: 100, maxWidth: '100%', paddingBottom: space[100], backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
           >
             {sender && !grouped && !bare && (
               <View style={{ gap: space[50], paddingTop: space[150], paddingHorizontal: space[200] }}>

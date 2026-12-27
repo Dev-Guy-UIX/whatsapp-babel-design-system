@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { StatusBar } from '@/components/status-bar'
 import { BabelSettings, BabelWords, ChatsScreen, Conversation, Icon, sampleChats, Sheet } from '@/native'
 import { art, photos } from '@/native/pictures'
 import { Director, useDirector, type State } from '@/src/try/director'
@@ -140,7 +141,7 @@ function Device({ scenario: s, director: d, state, full }: { scenario: Scenario;
   const bar = useMemo(() => ({ title: s.name, subtitle: s.subtitle, source: s.source, actions: s.actions, onBack: () => d.set({ screen: 'chats' }) }), [s, d])
   return (
     <div className={full ? 'device full' : 'device'}>
-      {!full && <div className="status" aria-hidden><span>{s.time}</span><span><Icon name="wifi-outline" size={13} color="currentColor" /><b /></span></div>}
+      {!full && <StatusBar time={s.time} offline={state.messages.some(m => m.id === 'offline' && m.notice?.icon === 'wifi-off-outline')} />}
       <div className="device-in" ref={screen}>
         <Words value={s.words}>
           <div className="view" key={state.screen} data-view={state.screen}>
