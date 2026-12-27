@@ -3,7 +3,7 @@ import { Head } from '@/components/head'
 import { radius, space } from '@/native/tokens'
 import { tokens } from '@/src/tokens'
 
-export const metadata: Metadata = { title: 'Shape and depth', description: 'Corners, spacing, shadows and gradients.' }
+export const metadata: Metadata = { title: 'Shape and depth', description: 'The corners, spacing, shadows and gradients of WhatsApp Babel, from the tail of a message bubble to the depth of a menu.', alternates: { canonical: '/foundations/shape' } }
 const depth = ['xSmall', 'poll', 'bubble', 'small', 'regular', 'medium', 'large', 'xLarge', 'xXLarge', 'xXXLarge']
 const used: Record<string, string> = { bubble: 'Message bubbles', poll: 'Date tags, notices', regular: 'Round buttons, reactions', medium: 'Menus', xSmall: 'Message input' }
 const byName = Object.fromEntries(tokens.shadow.map(s => [s.code, s]))

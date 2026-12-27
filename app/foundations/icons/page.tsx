@@ -3,7 +3,7 @@ import { Head } from '@/components/head'
 import { IconLibrary } from '@/components/icon-library'
 import facts from '@/src/data/facts.json'
 
-export const metadata: Metadata = { title: 'Icons', description: `${facts.icons} icons drawn by hand on a 24 grid. Search, look at the construction, copy React Native or SVG.` }
+export const metadata: Metadata = { title: 'Icons', description: `${facts.icons} icons drawn by hand on a 24 grid. Search, look at the construction, copy React Native or SVG.`, alternates: { canonical: '/foundations/icons' } }
 export default function Page() {
   return (
     <article>

@@ -18,7 +18,9 @@ export const generateStaticParams = () => components.map(c => ({ slug: c.slug })
 type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params, c = components.find(x => x.slug === slug)
-  return c ? { title: c.name, description: c.summary, alternates: { canonical: `/components/${slug}`, types: { 'text/markdown': `/components/${slug}.md` } } } : {}
+  /* A short summary says too little in a list of search results. */
+  const description = c && (c.summary.length < 90 ? `${c.summary} ${c.name} is a React Native component for chat apps, with a live preview and code.` : c.summary)
+  return c ? { title: c.name, description, alternates: { canonical: `/components/${slug}`, types: { 'text/markdown': `/components/${slug}.md` } } } : {}
 }
 
 export default async function Page({ params }: Props) {

@@ -4,7 +4,7 @@ import { Tracer } from '@/components/tracer'
 import facts from '@/src/data/facts.json'
 import { colors, mapped } from '@/src/tokens'
 
-export const metadata: Metadata = { title: 'Tokens', description: 'Four collections, one direction: Brand, Alias, Mapped, Responsive. Follow any color from the palette to the code.' }
+export const metadata: Metadata = { title: 'Tokens', description: 'Four collections, one direction: Brand, Alias, Mapped, Responsive. Follow any color from the palette to the code.', alternates: { canonical: '/foundations/tokens' } }
 const collections = [
   { name: 'Brand', count: facts.brand, modes: 'One mode', job: 'What exists', text: 'Every raw value: color ramps, one number scale, the Roboto family and its weights. Nothing here says what it is for.' },
   { name: 'Alias', count: facts.alias, modes: 'Main theme, Theme 2, Theme 3', job: 'What it means here', text: 'Gives raw values a role: Primary, Neutral, Warning. This is where a theme changes. Point Primary at Pink or Blue and your bubbles, buttons and tabs follow.' },

@@ -3,7 +3,7 @@ import { Head } from '@/components/head'
 import { Code } from '@/components/code'
 import { MotionDemo } from '@/components/motion-demo'
 
-export const metadata: Metadata = { title: 'Motion', description: 'Three speeds, one curve, and a way out for people who prefer stillness.' }
+export const metadata: Metadata = { title: 'Motion', description: 'Three speeds, one curve, and a way out for people who prefer stillness.', alternates: { canonical: '/foundations/motion' } }
 export default function Page() {
   return (
     <article>

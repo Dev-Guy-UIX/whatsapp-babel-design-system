@@ -30,6 +30,7 @@ while (queue.length) {
     if ((text.match(/<h1/g) ?? []).length !== 1) fail(p, 'needs exactly one h1')
     if (!/<title>[^<]{5,}<\/title>/.test(text)) fail(p, 'has no title')
     if (!/<meta name="description" content="[^"]{20,}/.test(text)) fail(p, 'has no description')
+    if (!text.includes(`<link rel="canonical" href="${site}${p === '/' ? '' : p}"`)) fail(p, 'does not name its own address for search engines')
     if (/\bundefined\b|\[object Object\]|NaN/.test(text.replace(/<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ')) ) fail(p, 'shows undefined, NaN or [object Object]')
     ids.set(p, new Set([...text.matchAll(/\s(?:id|data-chat)="([^"]+)"/g)].map(m => m[1])))
     const body = text.replace(/<script[\s\S]*?<\/script>/g, '')

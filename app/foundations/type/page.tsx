@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Head } from '@/components/head'
 import { tokens } from '@/src/tokens'
 
-export const metadata: Metadata = { title: 'Type', description: '75 text styles in Roboto, the typeface Android already speaks.' }
+export const metadata: Metadata = { title: 'Type', description: '75 text styles in Roboto, the typeface Android already speaks, for messages, names, headings and labels.', alternates: { canonical: '/foundations/type' } }
 const groups = [
   ['Paragraph', 'paragraph', 'What people read: messages, previews, help.'], ['Text', 'text', 'Names, titles in rows, anything that needs a little weight.'],
   ['Heading', 'heading', 'Presentation pages and large moments.'], ['Label', 'label', 'Capitals with open spacing, for small signs above content.']
