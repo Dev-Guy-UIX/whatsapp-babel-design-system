@@ -2,6 +2,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { components, site } from '../src/data/components.ts'
+import { readable, visible } from '../src/data/readable.ts'
+import { contrast, mapped } from '../src/tokens.ts'
 
 const base = process.argv[2] ?? 'http://localhost:4320', root = path.resolve(import.meta.dirname, '..')
 const problems = [], fail = (where, what) => problems.push(`${where}: ${what}`)
@@ -10,6 +12,12 @@ const get = async p => { const r = await fetch(base + p); return { status: r.sta
 /* 1. No component writes a color by hand. */
 for (const file of fs.readdirSync(path.join(root, 'native')).filter(f => f.endsWith('.tsx'))) {
   const hex = fs.readFileSync(path.join(root, 'native', file), 'utf8').match(/#[0-9a-f]{3,8}\b/i); if (hex) fail(file, `writes ${hex[0]} by hand`)
+}
+/* People can read every color pair, in every theme and mode. */
+for (const [list, need] of [[readable, 4.5], [visible, 3]]) for (const [label, ink, surface] of list) {
+  const [a, b] = [ink, surface].map(code => mapped.find(t => t.code === code)?.values)
+  if (!a || !b) { fail(label, 'uses a token that does not exist'); continue }
+  for (const theme of Object.keys(a)) { const ratio = contrast(a[theme], b[theme]); if (ratio < need) fail(label, `has a contrast of ${ratio.toFixed(2)} in ${theme} and needs ${need}`) }
 }
 /* 2. Every page answers, with one title, one h1 and a description. Every link on it leads somewhere. */
 const seen = new Map(), queue = ['/'], ids = new Map(), hashes = []

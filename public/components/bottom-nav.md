@@ -37,7 +37,7 @@ Do not show it inside a chat.
 - `theme.surface.primaryDefaultOutsideTag` is Mapped / Surface/Primary/Default-outside-tag in Figma
 - `theme.icon.primaryMain` is Mapped / Icon/Primary/main in Figma
 - `theme.icon.defaultDisplay` is Mapped / Icon/Default/Display in Figma
-- `theme.surface.primaryDefault` is Mapped / Surface/Primary/Defult in Figma
+- `theme.surface.primaryTextBg` is Mapped / Surface/Primary/Text-bg in Figma
 - `theme.text.onColorDisplay` is Mapped / Text/On-Color/Display in Figma
 - `theme.text.defaultOnColorBg` is Mapped / Text/Default/On-Color-bg in Figma
 - `type.paragraph3Xs` is Font/Paragraph/Paragraph/3Xs in Figma
@@ -94,7 +94,7 @@ function NavTab({ item, active, onPress }: { item: NavItem; active: boolean; onP
           ? <View><Icon name={active ? item.activeIcon ?? icon : icon} size={20} color={active ? theme.icon.primaryMain : theme.icon.defaultDisplay} cutout={theme.surface.primaryDefaultOutsideTag} /></View>
           : <Avatar name={item.label} source={item.source} size={24} />}
         {badge !== undefined && (
-          <View aria-label={dot ? 'New' : `${badge} new`} style={{ position: 'absolute', left: dot ? 34 : 28, top: dot ? 3 : 2, minWidth: dot ? 10 : 12, height: dot ? 10 : 12, borderRadius: 6, paddingHorizontal: dot ? 0 : 3.75, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.primaryDefault }}>
+          <View aria-label={dot ? 'New' : `${badge} new`} style={{ position: 'absolute', left: dot ? 34 : 28, top: dot ? 3 : 2, minWidth: dot ? 10 : 12, height: dot ? 10 : 12, borderRadius: 6, paddingHorizontal: dot ? 0 : 3.75, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.primaryTextBg }}>
             {!dot && <Text variant="paragraph3Xs" color={theme.text.onColorDisplay} style={{ fontSize: 7.5, lineHeight: 9 }}>{badge > 99 ? '99+' : badge}</Text>}
           </View>
         )}
