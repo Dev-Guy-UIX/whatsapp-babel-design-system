@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Head } from '@/components/head'
 import { components } from '@/src/data/components'
 
-export const metadata: Metadata = { title: 'From research to parts', description: 'What people said, and which component it changed.' }
+export const metadata: Metadata = { title: 'From research to parts', description: 'What people said in 33 interviews and in testing with 24 people, and which component of WhatsApp Babel each finding changed.', alternates: { canonical: '/research' } }
 export default function Page() {
   const list = components.filter(c => c.finding)
   return (

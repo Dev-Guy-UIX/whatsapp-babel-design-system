@@ -4,7 +4,7 @@ import { Code } from '@/components/code'
 import { Head } from '@/components/head'
 import facts from '@/src/data/facts.json'
 
-export const metadata: Metadata = { title: 'For developers', description: 'Install the React Native files, change theme, and follow a design from Figma to code.' }
+export const metadata: Metadata = { title: 'For developers', description: 'Install the React Native files, change theme, and follow a design from Figma to code.', alternates: { canonical: '/develop' } }
 const names = [['Surface / Message-Bubble-fried-bg', 'surface.messageBubbleFriendBg'], ['Surface / Primary / Defult', 'surface.primaryDefault'], ['Text / Default / Tetiary', 'text.defaultTertiary'], ['Message-bubble, Type=Pool', 'Poll'], ['Lauding bar', 'Skeleton'], ['Message-bubble, Type=Link-large, Document, Event, Call…', 'Attachment']]
 export default function Page() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Code } from '@/components/code'
 import { Head } from '@/components/head'
 
-export const metadata: Metadata = { title: 'For AI', description: 'Skills on request, markdown pages, machine-readable tokens and Figma links, so an assistant builds with the system instead of guessing.' }
+export const metadata: Metadata = { title: 'For AI', description: 'Skills on request, markdown pages, machine-readable tokens and Figma links, so an assistant builds with the system instead of guessing.', alternates: { canonical: '/ai' } }
 const request = 'mailto:ulrichuix@gmail.com?subject=' + encodeURIComponent('Request: WhatsApp Babel AI skills') + '&body=' + encodeURIComponent('Hello Ulrich,\n\nI would like to try the WhatsApp Babel skills.\n\nWhat I am building: \nThe assistant I use (Claude, Cursor, ChatGPT, other): \n\nThank you')
 
 export default function Page() {

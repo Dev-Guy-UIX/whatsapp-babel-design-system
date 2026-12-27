@@ -3,7 +3,7 @@ import { Head } from '@/components/head'
 import { Sample } from '@/components/samples'
 import { components, levels } from '@/src/data/components'
 
-export const metadata: Metadata = { title: 'Components', description: `${components.length} React Native components, from a single icon to a whole chat. All of them work on this page.` }
+export const metadata: Metadata = { title: 'Components', description: `${components.length} React Native components, from a single icon to a whole chat. All of them work on this page.`, alternates: { canonical: '/components' } }
 export default function Page() {
   return (
     <article>

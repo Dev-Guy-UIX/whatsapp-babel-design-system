@@ -3,7 +3,7 @@ import { Head } from '@/components/head'
 import { readable, visible } from '@/src/data/readable'
 import { contrast, mapped, tokens } from '@/src/tokens'
 
-export const metadata: Metadata = { title: 'Color', description: 'The palette, the colors with a job, and how readable they are in every theme.' }
+export const metadata: Metadata = { title: 'Color', description: 'The palette, the colors with a job, and how readable they are in every theme.', alternates: { canonical: '/foundations/color' } }
 const spelled: Record<string, string> = { 'Lemom-Green': 'Lemon green', Fussia: 'Fuchsia', 'Slate-Secondary': 'Slate secondary', 'Yellow-Light': 'Yellow light', 'Dark-1': 'Dark 1', 'Dark-2': 'Dark 2' }
 const ramps = Object.entries(Object.groupBy(tokens.brand.filter(t => t.name.startsWith('Colors/') && !t.name.includes('Foundation')), t => t.name.split('/')[1])).map(([name, list]) => ({ name: spelled[name] ?? name, steps: list!.map(t => ({ step: t.name.split('/')[2], value: t.value })).sort((a, b) => +a.step - +b.step) }))
 const inUse = ['Green', 'Pink', 'Blue', 'Slate', 'Slate secondary', 'Purple', 'Cyan', 'Red', 'Orange', 'Yellow']

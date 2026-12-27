@@ -13,9 +13,11 @@ import { colors } from '@/src/tokens'
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 const shown = ['voice-message', 'poll', 'reaction-bar', 'message-input', 'notice', 'toggle']
 const start = ['surface.primaryMessageBubbleMeBg', 'surface.messageBubbleFriendBg', 'surface.primaryDefault', 'surface.chatsBg', 'surface.outsideBg', 'text.defaultMainText', 'text.primaryDefault', 'icon.primaryBlue', 'icon.secondaryReplyFriend']
+const about = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'WhatsApp Babel Design System', url: site + '/', inLanguage: 'en', image: site + '/og.jpg', description: 'React Native components, tokens and icons for a chat app where everyone writes in their own language. An independent design study, not affiliated with WhatsApp or Meta.', author: { '@type': 'Person', name: 'Emambou Ulrich', alternateName: 'Ulrich UiX', url: 'https://ulrich-uix.dev' } })
 export default function Home() {
   return (
     <article className="landing">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: about }} />
       <header className="hero">
         <div>
           <h1><Wordmark /><span className="sr">WhatsApp Babel </span><span className="hero-sub">Design System</span></h1>
