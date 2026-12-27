@@ -1,98 +1,52 @@
-import { useEffect, useRef, useState, type ComponentRef } from 'react'
-import { ScrollView, View } from 'react-native'
-import { Bubble, BubbleFooter, BubbleForwarded, BubbleHint, BubbleText } from './Bubble'
-import { DateTag } from './DateTag'
-import { Dialog } from './Dialog'
-import { Fab } from './Fab'
-import { Fade } from './Fade'
-import { MessageInput } from './MessageInput'
-import { Notice } from './Notice'
+import { useEffect, useRef, useState } from 'react'
+import { Conversation, type BabelState, type ChatMessage } from './Conversation'
 import { people } from './people'
-import { ReplyQuote } from './ReplyQuote'
-import { useTheme } from './theme'
-import { TopBar } from './TopBar'
-import { TranslatedText } from './TranslatedText'
-import { VoiceMessage } from './VoiceMessage'
-import { Wallpaper } from './Wallpaper'
-import { space } from './tokens'
 
 const marcos = 'Marcos Enrique @Tesla AI'
 
-/** The chat of the prototype. The button above the send button asks before it turns Babel on for this chat. */
+/* The chat of the prototype, word for word. */
+export const marcosChat: ChatMessage[] = [
+  { id: 'date', date: 'June 1, 2026' },
+  { id: 'secure', notice: { text: 'This chat is now using secure service from Meta to translate text and voice notes.', action: 'Learn more' } },
+  { id: 'encrypted', notice: { tone: 'warning', icon: 'padlock-plus-filled', text: 'Message and calls are end-to-end encrypted. Only people in the chat can read, listen to, or share them.', action: 'Learn more' } },
+  { id: 'hello', from: 'me', text: 'Hello Marcos,\nHope you are doing great', time: '6:37', status: 'read' },
+  { id: 'quality', notice: { tone: 'neutral', icon: 'chevron-double-right-outline', text: 'Translation quality improves using anonymized patterns never your message content.', action: 'Learn more' } },
+  { id: 'good', from: 'marcos', original: '¡Estoy bien, gracias! ¿Y tú?', text: 'I’m good man thanks!\nWhat about you?', language: 'Spanish', time: '7:12' },
+  { id: 'crazy', from: 'me', reply: { name: marcos, text: 'I’m good man thanks!\nWhat about you?', original: '¡Estoy bien, gracias! ¿Y tú?' }, text: 'I found something totally crazy\nBro check this out 🤣', time: '7:18', status: 'read' },
+  { id: 'opened', from: 'me', hint: { icon: 'view-once-open-outline', text: 'Opened' }, time: '7:20', status: 'read', reaction: '🤣' },
+  { id: 'what', from: 'marcos', reply: { name: 'You', text: 'Open', icon: 'view-once-open-outline', hint: true }, original: '¿Qué demonios es esto? 🤣🤣🤣', text: 'What the hell is this? 🤣🤣🤣', language: 'Spanish', time: '7:25', reaction: '😂' },
+  { id: 'deleted', from: 'marcos', hint: { icon: 'delete-outline', text: 'This message was deleted.' }, time: '7:28' },
+  { id: 'done', from: 'marcos', forwarded: true, original: '¿Ulrich ya terminó con el trabajo?', text: 'Is Ulrich done with the work?', language: 'Spanish', time: '7:30' },
+  { id: 'voice', from: 'marcos', voice: { length: 90, heard: true }, original: 'Espero que entiendas lo importante que es todo esto. Por favor, termínalo todo.', text: 'Hope you are understanding how important this whole thing is. Please do finish with everything.', language: 'Spanish', time: '7:37', reaction: '👍🏽' }
+]
+const hidden = ['secure', 'quality']
+
+/** The chat of the prototype, ready to press. The button above the send button asks before it turns Babel on for this chat. */
 export function ChatScreen({ translating = true }: { translating?: boolean }) {
-  const theme = useTheme()
-  const [babel, setBabel] = useState<'off' | 'asking' | 'loading' | 'on'>(translating ? 'on' : 'off')
-  const [sent, setSent] = useState<string[]>([])
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null)
-  useEffect(() => { if (sent.length) scroll.current?.scrollToEnd({ animated: true }) }, [sent])
+  const [babel, setBabel] = useState<BabelState>(translating ? 'on' : 'off')
+  const [messages, setMessages] = useState(marcosChat)
+  const next = useRef(0)
+  const change = (id: string, part: Partial<ChatMessage>) => setMessages(list => list.map(message => message.id === id ? { ...message, ...part } : message))
+  const send = (message: Omit<ChatMessage, 'id'>) => setMessages(list => [...list, { id: `sent-${next.current++}`, from: 'me', time: '8:00', status: 'delivered', ...message }])
   /* Stands in for your translator: replace it with the moment the first translation arrives. */
   useEffect(() => {
     if (babel !== 'loading') return
     const timer = setTimeout(() => setBabel('on'), 1800)
     return () => clearTimeout(timer)
   }, [babel])
-  const loading = babel === 'loading', on = loading || babel === 'on'
-  const incoming = (original: string, translation: string, time: string) => on
-    ? <TranslatedText original={original} translation={translation} language="Spanish" time={time} loading={loading} />
-    : <><BubbleText>{original}</BubbleText><BubbleFooter time={time} /></>
-  const learn = { label: 'Learn more' }
+  const on = babel === 'on' || babel === 'loading'
   return (
-    <View style={{ flex: 1 }}>
-      <Wallpaper />
-      <TopBar
-        title={marcos}
-        subtitle="Business Account"
-        source={people.marcos}
-        babel={on}
-        actions={[{ icon: 'phone-outline', label: 'Call', choice: true }, { icon: 'menu-line-vertical-outline', label: 'More' }]}
-      />
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[200], paddingTop: space[800], paddingBottom: 80, paddingHorizontal: space[200] }}>
-        <DateTag>June 1, 2026</DateTag>
-        {on && <Notice action={learn}>This chat is now using secure service from Meta to translate text and voice notes.</Notice>}
-        {on && <Notice tone="warning" icon="padlock-plus-filled" action={learn}>Message and calls are end-to-end encrypted. Only people in the chat can read, listen to, or share them.</Notice>}
-        <Bubble from="me">
-          <BubbleText>{'Hello Marcos,\nHope you are doing great'}</BubbleText>
-          <BubbleFooter time="6:37" status="read" />
-        </Bubble>
-        {on && <Notice tone="neutral" icon="chevron-double-right-outline" action={learn}>Translation quality improves using anonymized patterns never your message content.</Notice>}
-        <Bubble>{incoming('¡Estoy bien, gracias! ¿Y tú?', 'I’m good man thanks!\nWhat about you?', '7:12')}</Bubble>
-        <Bubble from="me">
-          <ReplyQuote name={marcos} text={babel === 'on' ? 'I’m good man thanks!\nWhat about you?' : '¡Estoy bien, gracias! ¿Y tú?'} />
-          <BubbleText>{'I found something totally crazy\nBro check this out 🤣'}</BubbleText>
-          <BubbleFooter time="7:18" status="read" />
-        </Bubble>
-        <Bubble from="me" grouped reaction="🤣"><BubbleHint icon="view-once-open-outline" time="7:20" status="read">Opened</BubbleHint></Bubble>
-        <Bubble reaction="😂">
-          <ReplyQuote name="You" text="Open" icon="view-once-open-outline" hint />
-          {incoming('¿Qué demonios es esto? 🤣🤣🤣', 'What the hell is this? 🤣🤣🤣', '7:25')}
-        </Bubble>
-        <Bubble grouped><BubbleHint icon="delete-outline" time="7:28">This message was deleted.</BubbleHint></Bubble>
-        <Bubble grouped>
-          <BubbleForwarded />
-          {incoming('¿Ulrich ya terminó con el trabajo?', 'Is Ulrich done with the work?', '7:30')}
-        </Bubble>
-        <Bubble grouped reaction="👍🏽">
-          <VoiceMessage name={marcos} source={people.marcos} length={90} time="7:37" heard state={loading ? 'loading' : on ? 'ready' : 'none'} language="Spanish" transcript="Espero que entiendas lo importante que es todo esto. Por favor, termínalo todo." translation="Hope you are understanding how important this whole thing is. Please do finish with everything." />
-        </Bubble>
-        {sent.map((text, i) => (
-          <Bubble key={i} from="me" grouped={i > 0}>
-            <BubbleText>{text}</BubbleText>
-            <BubbleFooter time="8:00" status="delivered" />
-          </Bubble>
-        ))}
-      </ScrollView>
-      <View style={{ position: 'absolute', right: 0, bottom: 0, left: 0, pointerEvents: 'box-none' }}>
-        <Fade color={theme.surface.chatsBg} height={129} from={0.25} to={0.81} />
-        <View style={{ paddingHorizontal: space[150], paddingBottom: space[400] }}><MessageInput onSend={text => setSent(list => [...list, text])} /></View>
-        <View style={{ position: 'absolute', right: 14, bottom: 64 }}>
-          <Fab tone="babel" active={babel === 'asking'} label={on ? 'Turn off translation for this chat' : 'Translate this chat'} onPress={() => setBabel(on ? 'off' : 'asking')} />
-        </View>
-      </View>
-      {babel === 'asking' && (
-        <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.darkOverlayBg }}>
-          <Dialog title="Turn on Translate with Babel?" cancel={{ label: 'Cancel', onPress: () => setBabel('off') }} confirm={{ label: 'Turn on', onPress: () => setBabel('loading') }}>All messages both text and voice notes will be automatically translated to English in this chat.</Dialog>
-        </View>
-      )}
-    </View>
+    <Conversation
+      start="top"
+      bar={{ title: marcos, subtitle: 'Business Account', source: people.marcos, actions: [{ icon: 'phone-outline', label: 'Call', choice: true }, { icon: 'menu-line-vertical-outline', label: 'More' }] }}
+      people={{ marcos: { name: marcos, source: people.marcos }, me: { name: 'You', source: people.ulrich } }}
+      messages={on ? messages : messages.filter(message => !hidden.includes(message.id))}
+      babel={babel}
+      onBabel={setBabel}
+      onSend={(text, reply) => send({ text, reply: reply && { name: reply.name, text: reply.text, icon: reply.voice ? 'microphone-outline' : undefined } })}
+      onSendVoice={(seconds, reply) => send({ voice: { length: seconds }, reply: reply && { name: reply.name, text: reply.text, icon: reply.voice ? 'microphone-outline' : undefined } })}
+      onReact={(id, reaction) => change(id, { reaction: messages.find(message => message.id === id)?.reaction === reaction ? undefined : reaction })}
+      onAction={(id, action) => { if (action === 'delete') change(id, { hint: { icon: 'delete-outline', text: 'This message was deleted.' }, reaction: undefined }) }}
+    />
   )
 }

@@ -1,4 +1,4 @@
-/* Reads the components and writes everything around them: props, tokens used, markdown, the skill, the zip.
+/* Reads the components and writes everything around them: props, tokens used, markdown, the zip.
    Nothing here repeats what the code already says, so the docs cannot fall behind it. */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -109,7 +109,6 @@ Every component page has a plain markdown version: add \`.md\` to its address.
 
 ## Start here
 
-- [Skill for coding agents](${site}/skill/SKILL.md): the rules, the token map and the catalog in one file
 - [Design tokens](${site}/tokens.json): all ${facts.variables} Figma variables with their modes, in the W3C format
 - [Everything in one file](${site}/llms-full.txt)
 - [All React Native files](${site}/whatsapp-babel-native.zip)
@@ -126,51 +125,14 @@ ${catalog}
 `)
 write('public/llms-full.txt', `# WhatsApp Babel Design System\n\n> ${about}\n\n## Rules\n\n${rules}\n\n${components.map(c => markdown(c).replace(/^#/gm, '##')).join('\n---\n\n')}`)
 
-const key = code => { const t = colors.get(code); if (!t) throw Error('Unknown token ' + code); return [`\`theme.${code}\``, t.name, t.values['main.light'], t.values['main.dark'], t.values['rose.light']] }
-write('public/skill/SKILL.md', `---
-name: whatsapp-babel-design-system
-description: Build Android chat interfaces in React Native with the WhatsApp Babel design system. Use when creating or editing screens, message bubbles, translation or voice message UI, or when turning a frame of the WhatsApp Babel Figma file into code.
----
-
-# WhatsApp Babel Design System
-
-${about}
-
-## Before you write anything
-
-1. Find the component in the catalog below and read its page: \`${site}/components/<name>.md\`.
-2. If you start from a Figma frame, match layers by name. Figma instance names map to the components in the catalog, and Figma variable names map to tokens (see below).
-3. If the files are not in the project yet, download \`${site}/whatsapp-babel-native.zip\`. They need React Native 0.77 or later and \`react-native-svg\`.
-
-## Rules
-
-${rules}
-
-## Token map
-
-A Figma name like \`Surface/Primary/Default-outside-tag\` becomes \`theme.surface.primaryDefaultOutsideTag\`: the group first, then the rest in camel case. Spelling mistakes in Figma are corrected in code (Defult is Default, fried is Friend, Tetiary is Tertiary). The full list is in \`${site}/tokens.json\`.
-
-${table([['Token', 'Figma', 'Light', 'Dark', 'Theme 2, light'], ['---', '---', '---', '---', '---'], ...['surface.primaryMessageBubbleMeBg', 'surface.messageBubbleFriendBg', 'surface.primaryDefault', 'surface.outsideBg', 'surface.chatsBg', 'text.defaultMainText', 'text.defaultOtherMainSecondary', 'text.primaryDefault', 'icon.primaryBlue'].map(key)])}
-
-## Catalog
-
-${catalog}
-
-## Check your work
-
-- Switch \`ThemeProvider\` between \`brand="main"\` and \`brand="rose"\`, and between \`mode="light"\` and \`mode="dark"\`. Nothing should keep its old color.
-- Make the text twice as long. Nothing should be cut.
-- Read the screen with TalkBack.
-`)
-
 /* ---------- raw files and one zip ---------- */
 for (const [name, source] of Object.entries(sources)) write('public/native/' + name, source)
 const doodle = fs.readFileSync(path.join(root, 'native/chat-doodle.png'))
 write('public/native/chat-doodle.png', doodle)
-const faces = fs.readdirSync(path.join(root, 'native/people')).map(f => ['people/' + f, fs.readFileSync(path.join(root, 'native/people', f))])
+const faces = ['people', 'media', 'art'].flatMap(dir => fs.readdirSync(path.join(root, 'native', dir)).map(f => [dir + '/' + f, fs.readFileSync(path.join(root, 'native', dir, f))]))
 for (const [name, data] of faces) write('public/native/' + name, data)
-const readme = `# WhatsApp Babel, React Native\n\n${about}\n\nNeeds React Native 0.77 or later and react-native-svg.\n\n    npm install react-native-svg\n\nPut this folder in your project, then:\n\n    import { ThemeProvider, ChatScreen } from './whatsapp-babel'\n\n    export default function App() {\n      return <ThemeProvider mode="light"><ChatScreen /></ThemeProvider>\n    }\n\nDocs: ${site}\nSource: https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system\nCase study: https://ulrich-uix.dev/projects/whatsapp-babel/\nFigma: ${figmaFile}\n\nMIT License, see LICENSE. It does not cover the WhatsApp name, logo or brand, or the chat wallpaper drawing (chat-doodle.png), which contains the WhatsApp logo, or the sample pictures in people/, which show people and brands.\n`
-const entries = [['whatsapp-babel/README.md', readme], ['whatsapp-babel/LICENSE', read('LICENSE').replaceAll('\r\n', '\n')], ...Object.entries(sources).map(([n, s]) => ['whatsapp-babel/' + n, s]), ['whatsapp-babel/chat-doodle.png', doodle], ...faces.map(([n, d]) => ['whatsapp-babel/' + n, d]), ['whatsapp-babel/SKILL.md', read('public/skill/SKILL.md')]]
+const readme = `# WhatsApp Babel, React Native\n\n${about}\n\nNeeds React Native 0.77 or later and react-native-svg.\n\n    npm install react-native-svg\n\nPut this folder in your project, then:\n\n    import { ThemeProvider, ChatScreen } from './whatsapp-babel'\n\n    export default function App() {\n      return <ThemeProvider mode="light"><ChatScreen /></ThemeProvider>\n    }\n\nDocs: ${site}\nSource: https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system\nCase study: https://ulrich-uix.dev/projects/whatsapp-babel/\nFigma: ${figmaFile}\n\nMIT License, see LICENSE. It does not cover the WhatsApp name, logo or brand, or the chat wallpaper drawing (chat-doodle.png), which contains the WhatsApp logo, or the sample pictures in people/ and media/, which show people and brands.\n`
+const entries = [['whatsapp-babel/README.md', readme], ['whatsapp-babel/LICENSE', read('LICENSE').replaceAll('\r\n', '\n')], ...Object.entries(sources).map(([n, s]) => ['whatsapp-babel/' + n, s]), ['whatsapp-babel/chat-doodle.png', doodle], ...faces.map(([n, d]) => ['whatsapp-babel/' + n, d])]
 const u16 = n => Buffer.from([n & 255, n >> 8]), u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b }
 let offset = 0; const local = [], central = []
 for (const [name, text] of entries) {

@@ -1,10 +1,11 @@
 import { components, levels } from './data/components'
 
-export type NavGroup = { title: string; links: { href: string; label: string; text?: string }[] }
+export type NavGroup = { title: string; links: { href: string; label: string; text?: string; chip?: string }[] }
 export const nav: NavGroup[] = [
   { title: 'Start', links: [
     { href: '/', label: 'Overview' },
     { href: '/components', label: 'All components', text: 'Everything, working on one page' },
+    { href: '/try', label: 'Try Babel', text: 'Eight chats to play through, prototype, scenarios, demo', chip: 'New' },
     { href: '/develop', label: 'For developers', text: 'Install, hand off, tokens to code, naming' },
     { href: '/ai', label: 'For AI', text: 'Skill, llms.txt, prompts, markdown, Figma MCP' },
     { href: '/research', label: 'From research to parts', text: 'Findings and the components they shaped' }

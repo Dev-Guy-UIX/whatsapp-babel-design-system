@@ -55,8 +55,8 @@ export function Poll({ question, options, selected = [], anonymous, onVote, onVi
                   : <View style={{ width: 21.5, height: 21.5, borderRadius: 11, borderWidth: borderWidth[200], borderColor: ink, opacity: 0.6 }} />}
               </View>
               <View style={{ flex: 1, gap: space[150] }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Text color={theme.text.defaultTertiary}>{option.label}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[200] }}>
+                  <Text color={theme.text.defaultTertiary} style={{ flexShrink: 1 }}>{option.label}</Text>
                   <Text variant="paragraph2Xs" color={theme.text.defaultTertiary}>{option.votes}</Text>
                 </View>
                 <View style={{ height: 8, borderRadius: radius[2100], overflow: 'hidden', backgroundColor: me ? theme.surface.pollMe : theme.surface.pollFriend, boxShadow: shadow.poll }}>

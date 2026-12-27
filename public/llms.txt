@@ -6,7 +6,6 @@ Every component page has a plain markdown version: add `.md` to its address.
 
 ## Start here
 
-- [Skill for coding agents](https://whatsapp-babel.vercel.app/skill/SKILL.md): the rules, the token map and the catalog in one file
 - [Design tokens](https://whatsapp-babel.vercel.app/tokens.json): all 830 Figma variables with their modes, in the W3C format
 - [Everything in one file](https://whatsapp-babel.vercel.app/llms-full.txt)
 - [All React Native files](https://whatsapp-babel.vercel.app/whatsapp-babel-native.zip)
@@ -49,12 +48,17 @@ Every component page has a plain markdown version: add `.md` to its address.
 - [VoiceMessage](https://whatsapp-babel.vercel.app/components/voice-message.md): A real voice, what it means, and the words that were heard.
 - [Poll](https://whatsapp-babel.vercel.app/components/poll.md): One question, a few answers, and where everybody stands.
 - [Attachment](https://whatsapp-babel.vercel.app/components/attachment.md): One card for documents, links, events, calls and contacts.
-- [ReactionBar](https://whatsapp-babel.vercel.app/components/reaction-bar.md): Six feelings, one press away.
+- [ReactionBar](https://whatsapp-babel.vercel.app/components/reaction-bar.md): Seven feelings, one press away. The faces arrive one after the other, like a small wave.
 - [Notice](https://whatsapp-babel.vercel.app/components/notice.md): The app speaking inside the chat.
 - [Dialog](https://whatsapp-babel.vercel.app/components/dialog.md): Stops everything for one decision.
 - [Menu](https://whatsapp-babel.vercel.app/components/menu.md): A short list of things to do.
 - [SearchBar](https://whatsapp-babel.vercel.app/components/search-bar.md): Finds a chat while you type.
 - [MessageInput](https://whatsapp-babel.vercel.app/components/message-input.md): Write or speak. The microphone turns into a send button as soon as there are words.
+- [VoiceRecorder](https://whatsapp-babel.vercel.app/components/voice-recorder.md): Record, pause, listen, go on, send. The bars follow the voice.
+- [Media](https://whatsapp-babel.vercel.app/components/media.md): A photo, a video, or four of many.
+- [ContactCard](https://whatsapp-babel.vercel.app/components/contact-card.md): Who is this? What you share with a number you have not saved.
+- [Summary](https://whatsapp-babel.vercel.app/components/summary.md): Hundreds of unread messages in a few lines, in your language.
+- [Sheet](https://whatsapp-babel.vercel.app/components/sheet.md): An offer or an explanation that slides in from below.
 
 ### Organisms
 
@@ -66,4 +70,6 @@ Every component page has a plain markdown version: add `.md` to its address.
 ### Templates
 
 - [ChatScreen](https://whatsapp-babel.vercel.app/components/chat-screen.md): The chat of the prototype. The button above the send button turns Babel on and off.
+- [Conversation](https://whatsapp-babel.vercel.app/components/conversation.md): A working chat from a list of messages: translate, reply, react, vote, record.
+- [BabelSettings](https://whatsapp-babel.vercel.app/components/babel-settings.md): The language you read, and how Babel behaves.
 - [ChatsScreen](https://whatsapp-babel.vercel.app/components/chats-screen.md): The first screen: search, filters, chats, tabs.

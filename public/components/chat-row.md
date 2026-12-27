@@ -86,7 +86,7 @@ export function ChatRow({ name, source, preview, previewIcon, by, community, gro
   const theme = useTheme()
   const quiet = theme.text.defaultOtherMainSecondary, ink = theme.icon.defaultOtherMainSecondary
   return (
-    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space[200], padding: space[250], backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
+    <Pressable testID={name} role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space[200], padding: space[250], backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
       <Avatar name={name} source={source} community={Boolean(group)} nested={Boolean(community)} />
       <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
         {community && (

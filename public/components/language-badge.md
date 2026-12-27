@@ -32,7 +32,7 @@ In week six it turned out that WhatsApp already translates. The question stopped
 | language (required) | `string` |  | The language the message was written in. |
 | showingOriginal | `boolean` |  | The person is reading the original instead of the translation. |
 | lowConfidence | `boolean` |  | Babel is unsure. The badge says so in words, never as a percentage. |
-| reason | `string` | `'Translation may differ'` | What to check, in two or three words: Hard to hear, Two meanings, Not supported. |
+| reason | `string` |  | What to check, in two or three words: Hard to hear, Two meanings, Not supported. |
 | loading | `boolean` |  | The translation is on its way. |
 | onPress | `() => void` |  |  |
 
@@ -46,12 +46,16 @@ In week six it turned out that WhatsApp already translates. The question stopped
 ## Source
 
 ```tsx
+import { createContext, useContext } from 'react'
 import { Pressable, View } from 'react-native'
 import { Icon } from './Icon'
 import { Spinner } from './Skeleton'
 import { Text } from './Text'
 import { useTheme } from './theme'
 import { space } from './tokens'
+
+/** The few words Babel says inside a message. Provide your own to show them in the language of the app. */
+export const BabelWords = createContext({ from: 'From', original: 'original', translating: 'Translating...', transcription: 'AI Transcription', transcribing: 'Transcribing...', differ: 'Translation may differ', useful: ['Was this transcript ', 'useful', ' or ', 'not useful'], thanks: 'Thank you. This helps the next one.' })
 
 export type LanguageBadgeProps = {
   /** The language the message was written in. */
@@ -67,17 +71,18 @@ export type LanguageBadgeProps = {
   onPress?: () => void
 }
 
-export function LanguageBadge({ language, showingOriginal, lowConfidence, reason = 'Translation may differ', loading, onPress }: LanguageBadgeProps) {
+export function LanguageBadge({ language, showingOriginal, lowConfidence, reason, loading, onPress }: LanguageBadgeProps) {
+  const words = useContext(BabelWords)
   const theme = useTheme()
   if (loading) {
     return (
       <View role="status" style={{ flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
-        <Spinner color={theme.text.primaryDefault} /><Text variant="paragraph2Xs" color={theme.text.primaryDefault} style={{ fontStyle: 'italic' }}>Translating...</Text>
+        <Spinner color={theme.text.primaryDefault} /><Text variant="paragraph2Xs" color={theme.text.primaryDefault} style={{ fontStyle: 'italic' }}>{words.translating}</Text>
       </View>
     )
   }
   const ink = theme.icon.defaultOtherMainSecondary
-  const label = lowConfidence ? reason : showingOriginal ? `${language}, original` : `From ${language}`
+  const label = lowConfidence ? reason ?? words.differ : showingOriginal ? `${language}, ${words.original}` : `${words.from} ${language}`
   return (
     <Pressable
       role="button"

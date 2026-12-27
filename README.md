@@ -17,7 +17,7 @@ An independent concept by Ulrich UiX, not affiliated with WhatsApp or Meta.
 | `native/` | The React Native components. This is the source the site runs and visitors copy |
 | `src/data/components.ts` | What the site says about each component: when to use it, what to avoid, the finding behind it |
 | `app/`, `components/` | The site |
-| `scripts/generate.mjs` | Turns `figma/` and `native/` into tokens, icons, Markdown, `llms.txt`, the skill and the download |
+| `scripts/generate.mjs` | Turns `figma/` and `native/` into tokens, icons, Markdown, `llms.txt` and the download |
 
 Do not edit `native/tokens.ts`, `native/icon-data.ts`, `app/theme.css` or `src/data/*.json`. They are generated.
 
@@ -42,4 +42,4 @@ Issues and pull requests are welcome. Before you open one, run `npm run typechec
 
 The code is open source under the [MIT License](LICENSE). Use it, change it and share it, and keep the license notice.
 
-This is an independent concept. The license does not cover the WhatsApp name, logo or brand, which belong to Meta. It does not cover the chat wallpaper drawing (`chat-doodle.png`) either, which contains the WhatsApp logo, or the sample pictures in `native/people/`, which show people and brands. The Roboto font files in `public/fonts/` are by Google and keep their own license.
+This is an independent concept. The license does not cover the WhatsApp name, logo or brand, which belong to Meta. It does not cover the chat wallpaper drawing (`chat-doodle.png`) either, which contains the WhatsApp logo, or the sample pictures in `native/people/` and `native/media/`, which show people and brands. The Roboto font files in `public/fonts/` are by Google and keep their own license.

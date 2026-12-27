@@ -110,7 +110,7 @@ export const components: ComponentDoc[] = [
   <BubbleFooter time="10:20" />
 </Bubble>` },
   { slug: 'reaction-bar', name: 'ReactionBar', file: 'Reactions', level: 'molecules', figma: { node: '4221:75483', name: 'Reactions', variants: 1 },
-    summary: 'Six feelings, one press away.', use: 'Above a message after a long press.', avoid: 'Do not keep it open once something is chosen.',
+    summary: 'Seven feelings, one press away. The faces arrive one after the other, like a small wave.', use: 'Above a message after a long press. The plus opens more faces.', avoid: 'Do not keep it open once something is chosen.',
     usage: `<ReactionBar selected={mine} onSelect={react} onMore={openEmoji} />` },
   { slug: 'notice', name: 'Notice', file: 'Notice', level: 'molecules', figma: { node: '4147:31583', name: 'Alert', variants: 12 },
     summary: 'The app speaking inside the chat.', use: 'Say what happened and what to do about it.', avoid: 'Do not use the warning tone for news about translation. It is for privacy and safety.',
@@ -136,7 +136,32 @@ export const components: ComponentDoc[] = [
   { slug: 'message-input', name: 'MessageInput', file: 'MessageInput', level: 'molecules', figma: { node: '4147:31754', name: 'Text inputs', variants: 44 },
     summary: 'Write or speak. The microphone turns into a send button as soon as there are words.', use: 'At the bottom of a chat.', avoid: 'Do not show both buttons at once.',
     finding: '29 of 33 people prefer sending a voice message in some situations, a good reason to keep the microphone as the resting state.',
-    usage: `<MessageInput onSend={send} onRecord={record} />` },
+    usage: `<MessageInput onSend={send} onSendVoice={sendVoice} reply={reply} onCancelReply={cancel} />` },
+  { slug: 'voice-recorder', name: 'VoiceRecorder', file: 'VoiceRecorder', level: 'molecules', figma: { node: '4147:31754', name: 'Text inputs, Voice', variants: 44 },
+    summary: 'Record, pause, listen, go on, send. The bars follow the voice.', use: 'MessageInput opens it for you when the microphone is pressed.', avoid: 'Do not send when recording stops. People want to listen first.',
+    finding: '29 of 33 people prefer sending a voice message in some situations.',
+    usage: `<VoiceRecorder onSend={seconds => sendVoice(seconds)} onCancel={close} />` },
+  { slug: 'media', name: 'Media', file: 'Media', level: 'molecules', figma: { node: '4111:27091', name: 'Media', variants: 6 },
+    summary: 'A photo, a video, or four of many.', use: 'Inside a Bubble, with a caption that Babel can translate.', avoid: 'Do not leave out the label. It is the only thing a screen reader can say about a photo.',
+    usage: `<Bubble>
+  <Media sources={photos} more={4} label="Solar panels and their parts" />
+  <BubbleFooter time="14:07" />
+</Bubble>` },
+  { slug: 'contact-card', name: 'ContactCard', file: 'ContactCard', level: 'molecules', figma: { node: '4562:149510', name: 'Contact not saved modal', variants: 1 },
+    summary: 'Who is this? What you share with a number you have not saved.', use: 'At the top of a chat with someone new.', avoid: 'Do not hide Block. It is as easy to reach as Add.',
+    usage: `<ContactCard title="+86 138 0013 8000" nickname="~ Wei_GZ_Trading" groups={{ count: 2, name: 'Made in CHINA' }} onAdd={add} onBlock={block} />` },
+  { slug: 'summary', name: 'Summary', file: 'Summary', level: 'molecules', figma: { node: '4562:148898', name: '.summary-text', variants: 1 },
+    summary: 'Hundreds of unread messages in a few lines, in your language.', use: 'Where the unread messages begin, and only when someone asks for it.', avoid: 'Do not sound complete. Say what may be missing.',
+    usage: `<Summary unread={232} state={state} points={points} note="This summary may be incomplete." onOpen={summarize} onClose={close} />` },
+  { slug: 'sheet', name: 'Sheet', file: 'Sheet', level: 'molecules', figma: { node: '4506:140276', name: 'modal', variants: 8 },
+    summary: 'An offer or an explanation that slides in from below.', use: 'When Babel notices something and needs a yes, or owes you a reason.', avoid: 'Do not take away the way out. A press outside or a pull down always closes it.',
+    finding: 'Babel asks before it translates. This is where it asks.',
+    usage: `<Sheet
+  title="Read and reply in your own language, Marcos will see his."
+  points={[{ icon: 'padlock-plus-outline', text: 'Private & encrypted' }]}
+  actions={[{ label: 'Start translating', icon: 'ai-translate-outline', onPress: start }]}
+  onClose={close}
+/>` },
 
   { slug: 'top-bar', name: 'TopBar', file: 'TopBar', level: 'organisms', figma: { node: '4150:50412', name: 'Top bar', variants: 7 },
     summary: 'Who you are talking to, and how to call them.', use: 'Once at the top of a screen.', avoid: 'Do not add a fourth action. Use a Menu.',
@@ -156,6 +181,19 @@ export const components: ComponentDoc[] = [
     usage: `<ThemeProvider mode="light">
   <ChatScreen />
 </ThemeProvider>` },
+  { slug: 'conversation', name: 'Conversation', file: 'Conversation', level: 'templates', figma: { node: '4829:310826', name: 'Chat', variants: 1 },
+    summary: 'A working chat from a list of messages: translate, reply, react, vote, record.', use: 'As the start of your own chat screen. You own the messages, it owns the gestures.', avoid: 'Do not translate inside it. Give it the original and the translation.',
+    usage: `<Conversation
+  bar={{ title: 'Marcos', onBack: goBack }}
+  messages={messages}
+  babel={babel}
+  onBabel={setBabel}
+  onSend={send}
+  onReact={react}
+/>` },
+  { slug: 'babel-settings', name: 'BabelSettings', file: 'BabelSettings', level: 'templates', figma: { node: '4829:310311', name: 'Translation settings', variants: 1 },
+    summary: 'The language you read, and how Babel behaves.', use: 'From the settings of the app and from the first card.', avoid: 'Do not turn Babel on by itself.',
+    usage: `<BabelSettings value={settings} onChange={setSettings} onBack={goBack} />` },
   { slug: 'chats-screen', name: 'ChatsScreen', file: 'ChatsScreen', level: 'templates', figma: { node: '4829:307886', name: 'Chat list', variants: 1 },
     summary: 'The first screen: search, filters, chats, tabs.', use: 'As a starting point for the Chats tab.', avoid: 'Do not ship the sample chats.',
     usage: `<ThemeProvider mode="light">

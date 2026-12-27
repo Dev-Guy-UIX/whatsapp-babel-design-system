@@ -1,19 +1,23 @@
 import type { Metadata } from 'next'
 import { Code } from '@/components/code'
 import { Head } from '@/components/head'
-import { site } from '@/src/data/components'
 
-export const metadata: Metadata = { title: 'For AI', description: 'A skill, markdown pages, machine-readable tokens and Figma links, so an assistant builds with the system instead of guessing.' }
+export const metadata: Metadata = { title: 'For AI', description: 'Skills on request, markdown pages, machine-readable tokens and Figma links, so an assistant builds with the system instead of guessing.' }
+const request = 'mailto:ulrichuix@gmail.com?subject=' + encodeURIComponent('Request: WhatsApp Babel AI skills') + '&body=' + encodeURIComponent('Hello Ulrich,\n\nI would like to try the WhatsApp Babel skills.\n\nWhat I am building: \nThe assistant I use (Claude, Cursor, ChatGPT, other): \n\nThank you')
+
 export default function Page() {
   return (
     <article>
       <Head title="For AI" trail="Start" icon="ai-magic-outline"><p>An assistant guesses when a design only has shapes. This one also carries names, rules and reasons, written where a machine will look for them.</p></Head>
       <section>
-        <h2>Give your assistant the skill</h2>
-        <p>One file with the rules, the token map and the whole catalog. In Claude Code, put it where skills live:</p>
-        <Code lang="bash" title="Terminal, inside your project">{`mkdir -p .claude/skills/whatsapp-babel-design-system
-curl -o .claude/skills/whatsapp-babel-design-system/SKILL.md ${site}/skill/SKILL.md`}</Code>
-        <p>For another assistant, give it <a href="/skill/SKILL.md">the same file</a> as project instructions.</p>
+        <h2>Ask for the skills</h2>
+        <p>Two skills teach any assistant to work like this system does. They are shared by hand, so write me a line about what you are building.</p>
+        <div className="split">
+          <div><h3>Design with Babel</h3><ul><li>When Babel should speak, ask or stay silent</li><li>Spacing, tone, color and motion, with their reasons</li><li>Every message state, from loading to unavailable</li></ul></div>
+          <div><h3>Build with Babel</h3><ul><li>Each component, its props and its Figma twin</li><li>Exact timings for long press, reactions and recording</li><li>A checklist that compares the result with the design</li></ul></div>
+        </div>
+        <a className="main-button" href={request}>Request the skills by email</a>
+        <p>The button opens your own mail app with the message started. If nothing opens, write to <a href="mailto:ulrichuix@gmail.com">ulrichuix@gmail.com</a>.</p>
       </section>
       <section>
         <h2>Then ask for a screen</h2>

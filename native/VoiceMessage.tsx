@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { Animated, Pressable, View, type ImageSourcePropType } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './Avatar'
 import { useFrom } from './Bubble'
 import { Icon } from './Icon'
-import { LanguageBadge } from './LanguageBadge'
+import { BabelWords, LanguageBadge } from './LanguageBadge'
 import { MessageStatus, type Status } from './MessageStatus'
 import { duration, easing, useNativeDriver, useReducedMotion } from './motion'
 import { Skeleton, Spinner } from './Skeleton'
@@ -27,6 +27,9 @@ export type VoiceMessageProps = {
   language?: string
   transcript?: string
   translation?: string
+  /** Opened from outside, such as from the menu of a long press. */
+  showOriginal?: boolean
+  onPlay?: () => void
   lowConfidence?: boolean
   /** What to check when Babel is unsure, such as Hard to hear. */
   reason?: string
@@ -37,15 +40,17 @@ const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.fl
 const speeds = [1, 1.5, 2]
 
 /** The recording stays the real voice. The translation comes first, and what was heard is one tap away. */
-export function VoiceMessage({ name, source, length, time, status, heard: startHeard = false, state = 'ready', language = 'French', transcript = '', translation = '', lowConfidence, reason, onRetry }: VoiceMessageProps) {
+export function VoiceMessage({ name, source, length, time, status, heard: startHeard = false, state = 'ready', language = 'French', transcript = '', translation = '', showOriginal = false, onPlay, lowConfidence, reason, onRetry }: VoiceMessageProps) {
   const theme = useTheme()
+  const words = useContext(BabelWords)
   const me = useFrom() === 'me'
   const reduced = useReducedMotion()
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [at, setAt] = useState(0)
-  const [showingOriginal, setShowingOriginal] = useState(false)
+  const [showingOriginal, setShowingOriginal] = useState(showOriginal)
+  useEffect(() => { setShowingOriginal(showOriginal) }, [showOriginal])
   const [useful, setUseful] = useState<boolean>()
   const fade = useRef(new Animated.Value(1)).current
   const heard = startHeard || played
@@ -88,7 +93,7 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
       <View style={{ flexDirection: me ? 'row-reverse' : 'row', justifyContent: 'flex-end', gap: space[300], paddingTop: space[200], paddingLeft: space[200], paddingRight: space[250] }}>
         <View style={{ width: 182, flexShrink: 1, gap: 8.5, paddingTop: 5.5 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[300] }}>
-            <Pressable role="button" aria-label={playing ? 'Pause' : 'Play'} onPress={() => { setPlaying(value => !value); setPlayed(true) }} hitSlop={12}>
+            <Pressable role="button" aria-label={playing ? 'Pause' : 'Play'} onPress={() => { setPlaying(value => !value); setPlayed(true); if (!playing) onPlay?.() }} hitSlop={12}>
               {playing
                 ? (
                   <View style={{ width: 24, height: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3.5 }}>
@@ -107,10 +112,10 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
         {state === 'loading' && <Spinner color={ink} />}
         {state === 'failed' && <Icon name="exclamation-mark-circle-outline" size={16} color={ink} label="No transcript" />}
         <View style={{ flex: 1, flexDirection: 'row' }}>
-          {state === 'loading' && <Text variant="paragraph2Xs" color={quiet}>Transcribing...</Text>}
-          {(state === 'ready' || (state === 'none' && !me)) && <Text variant="paragraph2Xs" color={theme.text.primaryDefault}>AI Transcription</Text>}
+          {state === 'loading' && <Text variant="paragraph2Xs" color={quiet}>{words.transcribing}</Text>}
+          {(state === 'ready' || (state === 'none' && !me)) && <Text variant="paragraph2Xs" color={theme.text.primaryDefault}>{words.transcription}</Text>}
         </View>
-        {state !== 'none' && <LanguageBadge language={language} loading={state === 'loading'} showingOriginal={state === 'ready' && showingOriginal} lowConfidence={lowConfidence || state === 'failed'} reason={state === 'failed' ? 'Translation unavailable' : reason} onPress={state === 'ready' ? swap : state === 'failed' ? onRetry : undefined} />}
+        {state !== 'none' && <LanguageBadge language={language} loading={state === 'loading'} showingOriginal={state === 'ready' && showingOriginal} lowConfidence={lowConfidence || state === 'failed'} reason={state === 'failed' ? 'Translation unavailable' : reason} onPress={state === 'ready' && transcript ? swap : state === 'failed' ? onRetry : undefined} />}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
           <Text variant="paragraph2Xs" color={quiet}>{time}</Text>
           {status && <MessageStatus status={status} />}
@@ -122,9 +127,9 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
           <Animated.View style={{ opacity: fade }}><Text color={quiet}>"{showingOriginal || !translation ? transcript : translation}"</Text></Animated.View>
           {useful === undefined
             ? <Text variant="paragraph2Xs" color={quiet}>
-                Was this transcript <Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(true)}>useful</Text> or <Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(false)}>not useful</Text>?
+                {words.useful[0]}<Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(true)}>{words.useful[1]}</Text>{words.useful[2]}<Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(false)}>{words.useful[3]}</Text>?
               </Text>
-            : <Text variant="paragraph2Xs" color={quiet}>Thank you. This helps the next one.</Text>}
+            : <Text variant="paragraph2Xs" color={quiet}>{words.thanks}</Text>}
         </View>
       )}
     </View>

@@ -42,6 +42,7 @@ Once the question became trust, the original had to stay close. It is never more
 | time (required) | `string` |  |  |
 | status | `Status` |  |  |
 | loading | `boolean` |  |  |
+| showOriginal | `boolean` | `false` | Opened from outside, such as from the menu of a long press. |
 | lowConfidence | `boolean` |  |  |
 | reason | `string` |  | What to check when Babel is unsure, such as Two meanings. |
 
@@ -68,16 +69,19 @@ export type TranslatedTextProps = {
   time: string
   status?: Status
   loading?: boolean
+  /** Opened from outside, such as from the menu of a long press. */
+  showOriginal?: boolean
   lowConfidence?: boolean
   /** What to check when Babel is unsure, such as Two meanings. */
   reason?: string
 }
 
 /** The translation comes first. The original is always one tap away. */
-export function TranslatedText({ original, translation, language, time, status, loading, lowConfidence, reason }: TranslatedTextProps) {
+export function TranslatedText({ original, translation, language, time, status, loading, showOriginal = false, lowConfidence, reason }: TranslatedTextProps) {
   const from = useFrom()
   const reduced = useReducedMotion()
-  const [showingOriginal, setShowingOriginal] = useState(false)
+  const [showingOriginal, setShowingOriginal] = useState(showOriginal)
+  useEffect(() => { setShowingOriginal(showOriginal) }, [showOriginal])
   const fade = useRef(new Animated.Value(1)).current
   const first = useRef(true)
   useEffect(() => {

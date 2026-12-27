@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Animated, Pressable, View } from 'react-native'
 import { Icon } from './Icon'
 import { easing, useNativeDriver, useReducedMotion } from './motion'
@@ -6,44 +6,89 @@ import { Text } from './Text'
 import { useTheme } from './theme'
 import { borderWidth, radius, shadow, space } from './tokens'
 
-export type ReactionPillProps = { emoji: string; count?: number }
+export type ReactionPillProps = {
+  emoji: string
+  count?: number
+  /** It was just added, so it pops into place. */
+  fresh?: boolean
+}
 
-export function ReactionPill({ emoji, count = 1 }: ReactionPillProps) {
+export function ReactionPill({ emoji, count = 1, fresh }: ReactionPillProps) {
   const theme = useTheme()
+  const reduced = useReducedMotion()
+  const scale = useRef(new Animated.Value(1)).current
+  useEffect(() => {
+    if (!fresh || reduced) return
+    scale.setValue(0.3)
+    Animated.spring(scale, { toValue: 1, speed: 20, bounciness: 14, useNativeDriver }).start()
+  }, [emoji, fresh, reduced, scale])
   return (
-    <View aria-label={`${count} reacted ${emoji}`} style={{ height: 24.5, flexDirection: 'row', alignItems: 'center', gap: space[75], paddingHorizontal: space[150] - 1, borderRadius: 13, borderWidth: borderWidth[100], borderColor: theme.surface.otherInputReplyBorders, backgroundColor: theme.surface.messageBubbleFriendBg, boxShadow: shadow.poll }}>
+    <Animated.View aria-label={`${count} reacted ${emoji}`} style={{ height: 24.5, flexDirection: 'row', alignItems: 'center', gap: space[75], paddingHorizontal: space[150] - 1, borderRadius: 13, borderWidth: borderWidth[100], borderColor: theme.surface.otherInputReplyBorders, backgroundColor: theme.surface.messageBubbleFriendBg, boxShadow: shadow.poll, transform: [{ scale }] }}>
       <Text variant="paragraphSm">{emoji}</Text>
       {count > 1 && <Text variant="paragraphSm" color={theme.text.defaultOtherMainSecondary}>{count}</Text>}
-    </View>
+    </Animated.View>
   )
 }
 
-const quick = ['👍', '❤️', '😂', '😮', '😢', '🙏', '🥂']
+const quick = ['👍🏽', '❤️', '😂', '😯', '😢', '🙏', '🥂']
+const others = ['🔥', '👏🏽', '🎉', '💯', '😍', '😭', '🤣', '😅', '🥹', '🤔', '😡', '😱', '🤝🏽', '💪🏽', '✅', '👀', '✨', '💔', '🫶🏽', '😴', '🙌🏽', '👌🏽', '⚽', '🎂']
+/* Measured on the prototype: the bar opens in 170 ms while the faces swell one after the other, then everything rests at half a second. */
+const open = 170, gap = 42, swell = 130, settle = 210
 
-export type ReactionBarProps = { selected?: string; onSelect?: (emoji: string) => void; onMore?: () => void }
+export type ReactionBarProps = {
+  selected?: string
+  onSelect?: (emoji: string) => void
+  /** Without it, the plus opens more faces under the bar. */
+  onMore?: () => void
+}
 
-/** Opens above a message on a long press. The faces arrive one after the other. */
+/** Opens over a message on a long press. The bar unrolls and the faces swell one after the other, like a wave. */
 export function ReactionBar({ selected, onSelect, onMore }: ReactionBarProps) {
   const theme = useTheme()
   const reduced = useReducedMotion()
-  const scales = useRef(quick.map(() => new Animated.Value(1))).current
+  const [unrolled, setUnrolled] = useState(false)
+  const [more, setMore] = useState(false)
+  const width = useRef(new Animated.Value(0)).current
+  const waves = useRef([...quick, '+'].map(() => new Animated.Value(0))).current
   useEffect(() => {
-    if (reduced) return
-    scales.forEach(scale => scale.setValue(0.4))
-    const enter = Animated.stagger(35, scales.map(scale => Animated.timing(scale, { toValue: 1, duration: 260, easing: easing.out, useNativeDriver })))
+    if (reduced) { width.setValue(1); waves.forEach(wave => wave.setValue(2)); setUnrolled(true); return }
+    const enter = Animated.parallel([
+      Animated.timing(width, { toValue: 1, duration: open, easing: easing.out, useNativeDriver: false }),
+      ...waves.map((wave, i) => Animated.sequence([
+        Animated.delay(60 + i * gap),
+        Animated.timing(wave, { toValue: 1, duration: swell, easing: easing.out, useNativeDriver }),
+        Animated.timing(wave, { toValue: 2, duration: settle, easing: easing.inOut, useNativeDriver })
+      ]))
+    ])
     enter.start()
-    return () => { enter.stop(); scales.forEach(scale => scale.setValue(1)) }
-  }, [reduced, scales])
+    /* Until the bar is open it hides what is outside. After that the faces may grow over its edge. */
+    const timer = setTimeout(() => setUnrolled(true), open)
+    return () => { enter.stop(); clearTimeout(timer) }
+  }, [reduced, width, waves])
+  const wave = (i: number) => ({ opacity: waves[i].interpolate({ inputRange: [0, 0.6, 2], outputRange: [0, 1, 1] }), transform: [{ scale: waves[i].interpolate({ inputRange: [0, 1, 2], outputRange: [0.4, i === quick.length ? 1.2 : 1.45, 1] }) }] })
+  const face = selected ?? quick[0]
+  const panel = { backgroundColor: theme.surface.messageBubbleFriendBg, boxShadow: shadow.bubble }
   return (
-    <View role="toolbar" aria-label="React to the message" style={{ height: 48, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', paddingVertical: space[100], paddingLeft: space[100], paddingRight: space[200], borderRadius: radius.round, backgroundColor: theme.surface.messageBubbleFriendBg, boxShadow: shadow.bubble }}>
-      {quick.map((emoji, i) => (
-        <Pressable key={emoji} role="button" aria-label={emoji} aria-pressed={selected === emoji} onPress={() => onSelect?.(emoji)} hitSlop={{ top: 4, bottom: 4 }} style={{ width: 40, height: 40, marginRight: -4, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: selected === emoji ? theme.surface.mainSecondaryCommunityIcon : 'transparent' }}>
-          <Animated.View style={{ transform: [{ scale: scales[i] }] }}><Text variant="paragraph2x" style={{ fontSize: 26 }}>{emoji}</Text></Animated.View>
-        </Pressable>
-      ))}
-      <Pressable role="button" aria-label="More reactions" onPress={onMore} style={{ width: 28, height: 28, marginLeft: -4, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.moreReaction }}>
-        <Icon name="plus-outline" size={18} color={theme.icon.defaultMoreReaction} />
-      </Pressable>
+    <View style={{ alignSelf: 'flex-start', gap: space[150] }}>
+      <Animated.View role="toolbar" aria-label="React to the message" style={{ height: 48, width: width.interpolate({ inputRange: [0, 1], outputRange: [48, 292] }), opacity: width.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0, 1, 1] }), overflow: unrolled ? 'visible' : 'hidden', borderRadius: radius.round, ...panel }}>
+        <View style={{ width: 292, height: 48, flexDirection: 'row', alignItems: 'center', paddingLeft: space[100], paddingRight: space[200] }}>
+          {quick.map((emoji, i) => (
+            <Pressable key={emoji} role="button" aria-label={emoji} aria-pressed={selected === emoji} onPress={() => onSelect?.(emoji)} hitSlop={{ top: 4, bottom: 4 }} style={({ pressed }) => ({ width: 40, height: 40, marginRight: -4, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: face === emoji ? theme.surface.moreReaction : 'transparent', transform: [{ scale: pressed ? 1.25 : 1 }] })}>
+              <Animated.View style={wave(i)}><Text variant="paragraph2x">{emoji}</Text></Animated.View>
+            </Pressable>
+          ))}
+          <Pressable role="button" aria-label="More reactions" aria-expanded={more} onPress={onMore ?? (() => setMore(value => !value))} hitSlop={8} style={{ marginLeft: space[50] }}>
+            <Animated.View style={[{ width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.moreReaction }, wave(quick.length)]}>
+              <Icon name="plus-outline" size={18} color={theme.icon.defaultMoreReaction} />
+            </Animated.View>
+          </Pressable>
+        </View>
+      </Animated.View>
+      {more && (
+        <View style={{ width: 292, flexDirection: 'row', flexWrap: 'wrap', padding: space[200], borderRadius: radius[1100], ...panel }}>
+          {others.map(emoji => <Pressable key={emoji} role="button" aria-label={emoji} onPress={() => onSelect?.(emoji)} style={{ width: 34.5, height: 40, alignItems: 'center', justifyContent: 'center' }}><Text variant="paragraph2x">{emoji}</Text></Pressable>)}
+        </View>
+      )}
     </View>
   )
 }

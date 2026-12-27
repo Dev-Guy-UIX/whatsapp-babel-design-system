@@ -3,6 +3,8 @@ import { useState, type ReactNode } from 'react'
 import { View } from 'react-native'
 import * as B from '@/native'
 import { iconData } from '@/native/icon-data'
+import { people } from '@/native/people'
+import { art, photos } from '@/native/pictures'
 
 export type Value = string | number | boolean
 export type Values = Record<string, Value>
@@ -17,6 +19,18 @@ const who: Control = { prop: 'from', value: 'friend', options: ['friend', 'me'] 
 function PollDemo({ from }: { from: B.From }) {
   const [mine, setMine] = useState<string[]>([])
   return <B.Bubble from={from}><B.Poll time="10:20" question="Lunch on Sunday?" selected={mine} onVote={id => setMine(list => list.includes(id) ? [] : [id])} options={[{ id: 'a', label: 'Ndolé', votes: 5 }, { id: 'b', label: 'Eru', votes: 3 }, { id: 'c', label: 'Poulet DG', votes: 4 }]} /></B.Bubble>
+}
+function RecorderDemo() {
+  const [run, setRun] = useState(0)
+  return <View style={{ width: '100%', maxWidth: 348 }}><B.VoiceRecorder key={run} onCancel={() => setRun(run + 1)} onSend={() => setRun(run + 1)} /></View>
+}
+function SheetDemo({ title, caption }: { title: string; caption: string }) {
+  const [run, setRun] = useState(0)
+  return <View style={{ flex: 1, overflow: 'hidden' }}><B.Wallpaper /><B.Sheet key={run} title={title} caption={caption} image={art.languages} imageSize={{ width: 200, height: 120 }} onClose={() => setTimeout(() => setRun(run + 1), 500)} points={[{ icon: 'padlock-plus-outline', text: 'Private & encrypted' }, { icon: 'phone-smart-check-outline', text: 'Turn off anytime' }, { icon: 'ai-translate-outline', text: 'Translate and transcribe Voice notes' }]} link={{ label: 'How does this work?' }} actions={[{ label: 'Enable Translation', icon: 'ai-translate-outline' }]} /></View>
+}
+function SettingsDemo() {
+  const [value, setValue] = useState<B.BabelPreferences>({ receive: 'manual', showSource: true, language: 'English' })
+  return <B.BabelSettings value={value} onChange={setValue} />
 }
 const tabs: B.NavItem[] = [{ id: 'chats', label: 'Chats', icon: 'chat-outline', activeIcon: 'chat-filled', badge: 8 }, { id: 'updates', label: 'Updates', icon: 'updates-outline', activeIcon: 'updates-filled' }, { id: 'communities', label: 'Communities', icon: 'user-groups-outline', activeIcon: 'user-groups-filled', badge: 'dot' }, { id: 'calls', label: 'Calls', icon: 'phone-outline', activeIcon: 'phone-filled', badge: 5 }, { id: 'you', label: 'You' }]
 const iconNames = Object.keys(iconData) as B.IconName[]
@@ -49,12 +63,18 @@ export const demos: Record<string, Demo> = {
   attachment: { controls: [who, { prop: 'kind', value: 'event', options: ['event', 'document', 'link', 'call', 'contact'] }], stage: 'chat',
     code: v => inBubble({ event: `<Attachment\n  icon="calendar-outline"\n  title="Product demo"\n  description="Mon Jun 1, 09:00, Douala"\n  actions={[{ label: 'Respond', icon: 'chevron-down-outline' }, { label: 'Add to calendar' }]}\n>\n  <BubbleFooter time="10:20" />\n</Attachment>`, document: `<Attachment title="Price list" details={['2 pages', '1.5 MB', 'PDF']} />\n<BubbleFooter time="10:20" />`, link: `<Attachment title="Green propolis" description="Harvested in Minas Gerais" link="example.com" />\n<BubbleFooter time="10:20" />`, call: `<Attachment icon="phone-arrow-down-left-filled" title="Voice Call" details={['9 min']} />\n<BubbleFooter time="10:20" />`, contact: `<Attachment contact title="Marcos" actions={[{ label: 'Message' }, { label: 'Save contact' }]}>\n  <BubbleFooter time="10:20" />\n</Attachment>` }[v.kind as string]!, v),
     render: v => <B.Bubble from={v.from}>{v.kind === 'event' ? <B.Attachment icon="calendar-outline" title="Product demo" description="Mon Jun 1, 09:00, Douala" actions={[{ label: 'Respond', icon: 'chevron-down-outline' }, { label: 'Add to calendar' }]}><B.BubbleFooter time="10:20" /></B.Attachment> : v.kind === 'contact' ? <B.Attachment contact title="Marcos" actions={[{ label: 'Message' }, { label: 'Save contact' }]}><B.BubbleFooter time="10:20" /></B.Attachment> : <>{v.kind === 'document' ? <B.Attachment title="Price list" details={['2 pages', '1.5 MB', 'PDF']} /> : v.kind === 'link' ? <B.Attachment title="Green propolis" description="Harvested in Minas Gerais" link="example.com" /> : <B.Attachment icon="phone-arrow-down-left-filled" title="Voice Call" details={['9 min']} />}<B.BubbleFooter time="10:20" /></>}</B.Bubble> },
-  'reaction-bar': { controls: [{ prop: 'selected', value: '❤️', options: ['', '👍', '❤️', '😂', '😮', '😢', '🙏'] }], fixed: { onSelect: '{react}' }, stage: 'chat', render: (v, set) => <B.ReactionBar selected={v.selected} onSelect={emoji => set('selected', emoji === v.selected ? '' : emoji)} /> },
+  'reaction-bar': { controls: [{ prop: 'selected', value: '❤️', options: ['', '👍', '❤️', '😂', '😮', '😢', '🙏', '🥂'] }], fixed: { onSelect: '{react}' }, stage: 'chat', render: (v, set) => <B.ReactionBar selected={v.selected} onSelect={emoji => set('selected', emoji === v.selected ? '' : emoji)} /> },
   notice: { controls: [{ prop: 'tone', value: 'info', options: ['info', 'warning', 'neutral'] }, { prop: 'children', label: 'Text', value: 'This chat is now using secure service from Meta to translate text and voice notes.' }], fixed: { action: "{{ label: 'Learn more', onPress: open }}" }, stage: 'chat', render: v => <B.Notice tone={v.tone} action={{ label: 'Learn more', onPress: none }}>{v.children}</B.Notice> },
   dialog: { controls: [{ prop: 'title', value: 'Download failed' }, { prop: 'children', label: 'Text', value: 'Portuguese needs 45 MB. Check your connection.' }, { prop: 'cancel', label: 'Second button', value: true }], code: v => `<Dialog\n  title="${v.title}"\n  confirm={{ label: 'Try again', onPress: retry }}${v.cancel ? "\n  cancel={{ label: 'Later', onPress: close }}" : ''}\n>\n  ${v.children}\n</Dialog>`, render: v => <B.Dialog title={v.title} confirm={{ label: 'Try again' }} cancel={v.cancel ? { label: 'Later' } : undefined}>{v.children}</B.Dialog> },
   menu: { controls: [{ prop: 'icons', value: true }], code: v => `<Menu\n  label="Message options"\n  items={[\n${[['Reply', 'arrow-top-left-outline'], ['Copy', 'copy-outline'], ['See original message', 'arrow-top-left-curved-outline'], ['Correct translation', 'thumb-up-outline'], ['The meaning is wrong', 'thumb-down-outline'], ['The tone is wrong', 'emoji-worried-outline'], ['Some words are missing', 'question-mark-outline']].map(([l, i]) => `    { label: '${l}'${v.icons ? `, icon: '${i}'` : ''} }`).join(',\n')}\n  ]}\n/>`, render: v => <B.Menu label="Message options" items={([['Reply', 'arrow-top-left-outline'], ['Copy', 'copy-outline'], ['See original message', 'arrow-top-left-curved-outline'], ['Correct translation', 'thumb-up-outline'], ['The meaning is wrong', 'thumb-down-outline'], ['The tone is wrong', 'emoji-worried-outline'], ['Some words are missing', 'question-mark-outline']] as [string, B.IconName][]).map(([label, icon]) => ({ label, icon: v.icons ? icon : undefined }))} /> },
   'search-bar': { controls: [{ prop: 'value', value: '' }, { prop: 'placeholder', value: 'Ask Meta AI or Search' }], fixed: { onChangeText: '{setValue}' }, stage: 'app', render: (v, set) => <B.SearchBar {...v} onChangeText={x => set('value', x)} /> },
-  'message-input': { controls: [{ prop: 'placeholder', value: 'Message' }], fixed: { onSend: '{send}', onRecord: '{record}' }, stage: 'chat', render: v => <B.MessageInput {...v} /> },
+  'message-input': { controls: [{ prop: 'placeholder', value: 'Message' }], fixed: { onSend: '{send}', onSendVoice: '{sendVoice}' }, stage: 'chat', render: v => <B.MessageInput {...v} onSendVoice={none} /> },
+  'voice-recorder': { controls: [], stage: 'chat', code: () => '<VoiceRecorder onSend={send} onCancel={close} />', render: () => <RecorderDemo /> },
+  media: { controls: [who, { prop: 'kind', label: 'Kind', value: 'photos', options: ['photo', 'photos', 'video'] }], stage: 'chat', code: v => inBubble(`<Media ${v.kind === 'photos' ? 'sources={photos} more={4}' : v.kind === 'video' ? 'sources={[frame]} video="0:10"' : 'sources={[photo]}'} label="Solar panels" />\n<BubbleFooter time="14:07" />`, v),
+    render: v => <B.Bubble from={v.from}><B.Media sources={v.kind === 'photos' ? [photos.panel1, photos.panel2, photos.panel3, photos.panel4] : [v.kind === 'video' ? photos.solarKit : photos.balcony]} more={v.kind === 'photos' ? 4 : 0} video={v.kind === 'video' ? '0:10' : undefined} label="Sample" /><B.BubbleFooter time="14:07" /></B.Bubble> },
+  'contact-card': { controls: [{ prop: 'title', value: '+86 138 0013 8000' }, { prop: 'nickname', value: '~ Wei_GZ_Trading' }], fixed: { groups: "{{ count: 2, name: 'Made in CHINA For Exports' }}", onAdd: '{add}', onBlock: '{block}' }, stage: 'chat', render: v => <B.ContactCard {...v} source={people.wei} groups={{ count: 2, name: 'Made in CHINA For Exports ✈️🚢' }} /> },
+  summary: { controls: [{ prop: 'state', value: 'open', options: ['closed', 'loading', 'open'] }, { prop: 'unread', value: 232, max: 999 }], fixed: { points: '{points}', onOpen: '{summarize}', onClose: '{close}' }, stage: 'chat', render: (v, set) => <B.Summary unread={v.unread} state={v.state} onOpen={() => set('state', 'open')} onClose={() => set('state', 'closed')} points={['Group is debating whether the penalty save was legal', 'Final watch party planned for Sunday, 3pm']} note="This summary may be incomplete there’s a high number of unread messages." /> },
+  sheet: { controls: [{ prop: 'title', value: 'Read and reply in your own language, Marcos will see his.' }, { prop: 'caption', value: 'Marcos messages in Spanish. You speak English.' }], fixed: { image: '{globe}', points: '{points}', actions: '{actions}', onClose: '{close}' }, stage: 'phone', render: v => <SheetDemo {...v} /> },
 
   'top-bar': { controls: [{ prop: 'title', value: 'Marcos' }, { prop: 'subtitle', value: 'Online' }, { prop: 'kind', value: 'chat', options: ['chat', 'selection', 'tab'] }, { prop: 'babel', label: 'Show Babel', value: false }], fixed: { actions: '{actions}', onBack: '{goBack}' }, stage: 'app', render: v => <B.TopBar {...v} actions={[{ icon: 'video-outline', label: 'Video call' }, { icon: 'phone-outline', label: 'Call' }, { icon: 'menu-line-vertical-outline', label: 'More' }]} /> },
   'bottom-nav': { controls: [{ prop: 'active', value: 'chats', options: tabs.map(t => t.id) }], fixed: { items: '{tabs}', onChange: '{setActive}' }, stage: 'app', render: (v, set) => <B.BottomNav items={tabs} active={v.active} onChange={id => set('active', id)} /> },
@@ -62,6 +82,8 @@ export const demos: Record<string, Demo> = {
   'call-row': { controls: [{ prop: 'name', value: 'Amina' }, { prop: 'direction', value: 'incoming', options: ['incoming', 'outgoing'] }, { prop: 'missed', value: true }, { prop: 'video', value: false }, { prop: 'note', value: 'Silenced by Do Not Disturb' }], fixed: { when: '"Today, 09:11"' }, stage: 'app', render: v => <B.CallRow {...v} when="Today, 09:11" /> },
 
   'chat-screen': { controls: [], stage: 'phone', render: () => <B.ChatScreen /> },
+  conversation: { controls: [], stage: 'phone', code: () => '<Conversation\n  bar={{ title: "Marcos", onBack: goBack }}\n  messages={messages}\n  babel={babel}\n  onBabel={setBabel}\n  onSend={send}\n  onReact={react}\n/>', render: () => <B.ChatScreen /> },
+  'babel-settings': { controls: [], stage: 'phone', code: () => '<BabelSettings value={settings} onChange={setSettings} onBack={goBack} />', render: () => <SettingsDemo /> },
   'chats-screen': { controls: [], stage: 'phone', render: () => <B.ChatsScreen /> }
 }
 
