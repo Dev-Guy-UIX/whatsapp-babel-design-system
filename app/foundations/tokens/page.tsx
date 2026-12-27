@@ -7,7 +7,7 @@ import { colors, mapped } from '@/src/tokens'
 export const metadata: Metadata = { title: 'Tokens', description: 'Four collections, one direction: Brand, Alias, Mapped, Responsive. Follow any color from the palette to the code.' }
 const collections = [
   { name: 'Brand', count: facts.brand, modes: 'One mode', job: 'What exists', text: 'Every raw value: color ramps, one number scale, the Roboto family and its weights. Nothing here says what it is for.' },
-  { name: 'Alias', count: facts.alias, modes: 'Main theme, Theme 2', job: 'What it means here', text: 'Gives raw values a role: Primary, Neutral, Warning. This is where a theme changes. Point Primary at Pink and your bubbles, buttons and tabs follow.' },
+  { name: 'Alias', count: facts.alias, modes: 'Main theme, Theme 2, Theme 3', job: 'What it means here', text: 'Gives raw values a role: Primary, Neutral, Warning. This is where a theme changes. Point Primary at Pink or Blue and your bubbles, buttons and tabs follow.' },
   { name: 'Mapped', count: facts.mapped, modes: 'Light, Dark', job: 'Where it goes', text: 'Names a place in the interface: my bubble, the chat background, main text. Light and dark are decided here, once. Components only read this one.' },
   { name: 'Responsive', count: facts.responsive, modes: 'Mobile', job: 'How big it is', text: 'Sizes and line heights for text and icons, plus larger spacing. Only a mobile mode exists today. A tablet would be a new mode, not a new set of components.' }
 ]

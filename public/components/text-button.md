@@ -1,6 +1,6 @@
 # TextButton
 
-The quiet green button used in dialogs and under message cards.
+The quiet button in the theme color, used in dialogs and under message cards.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4141-22829 ("Button", 1 variant)

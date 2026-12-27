@@ -53,7 +53,7 @@ export type MenuItem = {
   label: string
   /** Before the words. For the actions of a message, not for the three dots. */
   icon?: IconName
-  /** A green dot: something new is in there. */
+  /** A dot in the theme color: something new is in there. */
   fresh?: boolean
   /** Draws a line above, to set the last action apart. */
   separated?: boolean

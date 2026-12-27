@@ -25,7 +25,7 @@ Do not quote more than two lines.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| name (required) | `string` |  | Who wrote the message being answered. You is green, everyone else is violet. |
+| name (required) | `string` |  | Who wrote the message being answered. You takes the theme color, everyone else the second color. |
 | text (required) | `string` |  |  |
 | icon | `IconName` |  |  |
 | hint | `boolean` |  | The message has no words of its own, such as a photo to open once. |
@@ -56,7 +56,7 @@ import { useTheme } from './theme'
 import { radius, space } from './tokens'
 
 export type ReplyQuoteProps = {
-  /** Who wrote the message being answered. You is green, everyone else is violet. */
+  /** Who wrote the message being answered. You takes the theme color, everyone else the second color. */
   name: string
   text: string
   icon?: IconName

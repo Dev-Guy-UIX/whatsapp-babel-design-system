@@ -21,7 +21,7 @@ const camel = list => list.map((w, i) => { const x = /^[A-Z0-9]+$/.test(w) && w.
 const kebab = name => words(name).map(w => w.toLowerCase()).join('-')
 
 /* ---------- variables ---------- */
-const MODES = { Brand: ['value'], Alias: ['main', 'rose'], Mapped: ['light', 'dark'], Responsive: ['mobile'] }
+const MODES = { Brand: ['value'], Alias: ['main', 'rose', 'blue'], Mapped: ['light', 'dark'], Responsive: ['mobile'] }
 const files = { Brand: 'brand.txt', Alias: 'alias.txt', Mapped: 'mapped.txt', Responsive: 'responsive.txt' }
 const collections = {}
 for (const [name, file] of Object.entries(files)) {
@@ -34,7 +34,7 @@ for (const [name, file] of Object.entries(files)) {
 const REACH = { Alias: ['Brand'], Mapped: ['Alias', 'Brand'], Responsive: ['Brand'] }
 function follow(collection, name, modes) {
   const values = collections[collection].get(name)
-  const raw = values[collection === 'Alias' && modes.brand === 'rose' ? 1 : collection === 'Mapped' && modes.mode === 'dark' ? 1 : 0]
+  const raw = values[collection === 'Alias' ? Math.max(0, MODES.Alias.indexOf(modes.brand)) : collection === 'Mapped' && modes.mode === 'dark' ? 1 : 0] ?? values[0]
   const step = { collection, name }
   if (!raw.startsWith('>')) return { steps: [step], value: /^-?[\d.]+$/.test(raw) ? +raw : raw }
   const next = raw.slice(1), home = REACH[collection].find(c => collections[c].has(next))
@@ -95,7 +95,7 @@ const json = value => JSON.stringify(value, null, 2).replace(/"([a-zA-Z_]\w*)":/
 
 write('native/tokens.ts', `/* Generated from the Figma variables by scripts/generate.mjs. Do not edit by hand. */
 
-/** Mapped colors, already resolved for each Alias theme (main, rose) and mode (light, dark). */
+/** Mapped colors, already resolved for each Alias theme (main, rose, blue) and mode (light, dark). */
 export const themes = ${json(themes)} as const
 
 export type Brand = keyof typeof themes
@@ -190,7 +190,7 @@ const facts = {
   componentSets: sets.filter(s => s.isSet).length, bubbleVariants: bubble.variants,
   lowConfidenceVariants: JSON.parse(read('low.json')).low.length, bubbleTypes: Object.keys(effects.types).length
 }
-write('src/data/tokens.json', JSON.stringify({ mapped: tokenList, brand: [...collections.Brand].map(([name, [value]]) => ({ name, value })), alias: [...collections.Alias].map(([name, v]) => ({ name, main: v[0], rose: v[1] })), responsive: [...collections.Responsive.keys()].map(name => ({ name, points: collections.Responsive.get(name)[0], value: follow('Responsive', name, {}).value })), type: typeList, shadow: shadowList, gradients }))
+write('src/data/tokens.json', JSON.stringify({ mapped: tokenList, brand: [...collections.Brand].map(([name, [value]]) => ({ name, value })), alias: [...collections.Alias].map(([name, v]) => ({ name, main: v[0], rose: v[1] ?? v[0], blue: v[2] ?? v[0] })), responsive: [...collections.Responsive.keys()].map(name => ({ name, points: collections.Responsive.get(name)[0], value: follow('Responsive', name, {}).value })), type: typeList, shadow: shadowList, gradients }))
 write('src/data/icons.json', JSON.stringify(icons.map(({ parts, ...i }) => i)))
 write('src/data/facts.json', JSON.stringify(facts, null, 2))
 
