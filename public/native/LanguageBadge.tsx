@@ -12,12 +12,14 @@ export type LanguageBadgeProps = {
   showingOriginal?: boolean
   /** Babel is unsure. The badge says so in words, never as a percentage. */
   lowConfidence?: boolean
+  /** What to check, in two or three words: Hard to hear, Two meanings, Not supported. */
+  reason?: string
   /** The translation is on its way. */
   loading?: boolean
   onPress?: () => void
 }
 
-export function LanguageBadge({ language, showingOriginal, lowConfidence, loading, onPress }: LanguageBadgeProps) {
+export function LanguageBadge({ language, showingOriginal, lowConfidence, reason = 'Translation may differ', loading, onPress }: LanguageBadgeProps) {
   const theme = useTheme()
   if (loading) {
     return (
@@ -27,7 +29,7 @@ export function LanguageBadge({ language, showingOriginal, lowConfidence, loadin
     )
   }
   const ink = theme.icon.defaultOtherMainSecondary
-  const label = lowConfidence ? 'Low confidence' : showingOriginal ? `${language}, original` : `From ${language}`
+  const label = lowConfidence ? reason : showingOriginal ? `${language}, original` : `From ${language}`
   return (
     <Pressable
       role="button"

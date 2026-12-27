@@ -14,7 +14,7 @@ export default function Page() {
         <h2>How a new finding gets in</h2>
         <div className="split three">
           <div><h3>It is about how something looks</h3><p>Change the token. No component is touched, and every screen follows.</p></div>
-          <div><h3>It is about one moment</h3><p>Change the part that holds that moment. The badge that says “Low confidence” sits in one file and shows up in every translated message.</p></div>
+          <div><h3>It is about one moment</h3><p>Change the part that holds that moment. The badge that says “Translation may differ” sits in one file and shows up in every translated message.</p></div>
           <div><h3>It is about something new</h3><p>Add a part and put it inside a shell that already exists. The parts that people know stay as they are.</p></div>
         </div>
         <p>The full story of the research is in the <a href="https://ulrich-uix.dev/projects/whatsapp-babel/">case study</a>.</p>

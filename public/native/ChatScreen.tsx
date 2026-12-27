@@ -1,66 +1,98 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { ScrollView, View } from 'react-native'
-import { Bubble, BubbleFooter, BubbleText } from './Bubble'
+import { Bubble, BubbleFooter, BubbleForwarded, BubbleHint, BubbleText } from './Bubble'
 import { DateTag } from './DateTag'
+import { Dialog } from './Dialog'
 import { Fab } from './Fab'
+import { Fade } from './Fade'
 import { MessageInput } from './MessageInput'
 import { Notice } from './Notice'
+import { people } from './people'
 import { ReplyQuote } from './ReplyQuote'
+import { useTheme } from './theme'
 import { TopBar } from './TopBar'
 import { TranslatedText } from './TranslatedText'
 import { VoiceMessage } from './VoiceMessage'
 import { Wallpaper } from './Wallpaper'
 import { space } from './tokens'
 
-/** A trade between Lagos and Brazil. Neither side writes the other one's language. */
-export function ChatScreen({ translating: startOn = true }: { translating?: boolean }) {
-  const [translating, setTranslating] = useState(startOn)
+const marcos = 'Marcos Enrique @Tesla AI'
+
+/** The chat of the prototype. The button above the send button asks before it turns Babel on for this chat. */
+export function ChatScreen({ translating = true }: { translating?: boolean }) {
+  const theme = useTheme()
+  const [babel, setBabel] = useState<'off' | 'asking' | 'loading' | 'on'>(translating ? 'on' : 'off')
   const [sent, setSent] = useState<string[]>([])
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null)
   useEffect(() => { if (sent.length) scroll.current?.scrollToEnd({ animated: true }) }, [sent])
-  const incoming = (original: string, translation: string, time: string) => translating
-    ? <TranslatedText original={original} translation={translation} language="Portuguese" time={time} />
+  /* Stands in for your translator: replace it with the moment the first translation arrives. */
+  useEffect(() => {
+    if (babel !== 'loading') return
+    const timer = setTimeout(() => setBabel('on'), 1800)
+    return () => clearTimeout(timer)
+  }, [babel])
+  const loading = babel === 'loading', on = loading || babel === 'on'
+  const incoming = (original: string, translation: string, time: string) => on
+    ? <TranslatedText original={original} translation={translation} language="Spanish" time={time} loading={loading} />
     : <><BubbleText>{original}</BubbleText><BubbleFooter time={time} /></>
+  const learn = { label: 'Learn more' }
   return (
     <View style={{ flex: 1 }}>
       <Wallpaper />
       <TopBar
-        title="Marcos"
-        subtitle="Online"
-        actions={[
-          { icon: 'video-outline', label: 'Video call' },
-          { icon: 'phone-outline', label: 'Call' },
-          { icon: 'menu-line-vertical-outline', label: 'More' }
-        ]}
+        title={marcos}
+        subtitle="Business Account"
+        source={people.marcos}
+        babel={on}
+        actions={[{ icon: 'phone-outline', label: 'Call', choice: true }, { icon: 'menu-line-vertical-outline', label: 'More' }]}
       />
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[200], paddingVertical: space[300], paddingHorizontal: space[200] }}>
-        <DateTag>September 28, 2026</DateTag>
-        {translating
-          ? <Notice action={{ label: 'Turn off', onPress: () => setTranslating(false) }}>This chat is now using secure service from Meta to translate text and voice notes.</Notice>
-          : <Notice action={{ label: 'Turn on', onPress: () => setTranslating(true) }}>Translation is now off for this chat. Messages show in their original language.</Notice>}
-        <Bubble>{incoming('Olá! Obrigado pelo interesse em nossos produtos. Como posso ajudar?', 'Hello! Thank you for your interest in our products. How can I help?', '10:14')}</Bubble>
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[200], paddingTop: space[800], paddingBottom: 80, paddingHorizontal: space[200] }}>
+        <DateTag>June 1, 2026</DateTag>
+        {on && <Notice action={learn}>This chat is now using secure service from Meta to translate text and voice notes.</Notice>}
+        {on && <Notice tone="warning" icon="padlock-plus-filled" action={learn}>Message and calls are end-to-end encrypted. Only people in the chat can read, listen to, or share them.</Notice>}
         <Bubble from="me">
-          <BubbleText>Hi Marcos, I’m Chidi from Lagos. I’m interested in buying green propolis in bulk.</BubbleText>
-          <BubbleFooter time="10:15" status="read" />
+          <BubbleText>{'Hello Marcos,\nHope you are doing great'}</BubbleText>
+          <BubbleFooter time="6:37" status="read" />
         </Bubble>
-        <Bubble reaction="👍">
-          <ReplyQuote name="You" text="I’m interested in buying green propolis in bulk." />
-          {incoming('Temos lotes de 500 kg, 1000 kg e 2000 kg. O preço atual é R$180/kg acima de 1000 kg.', 'We have batches of 500 kg, 1000 kg and 2000 kg. The current price is R$180/kg above 1000 kg.', '10:17')}
+        {on && <Notice tone="neutral" icon="chevron-double-right-outline" action={learn}>Translation quality improves using anonymized patterns never your message content.</Notice>}
+        <Bubble>{incoming('¡Estoy bien, gracias! ¿Y tú?', 'I’m good man thanks!\nWhat about you?', '7:12')}</Bubble>
+        <Bubble from="me">
+          <ReplyQuote name={marcos} text={babel === 'on' ? 'I’m good man thanks!\nWhat about you?' : '¡Estoy bien, gracias! ¿Y tú?'} />
+          <BubbleText>{'I found something totally crazy\nBro check this out 🤣'}</BubbleText>
+          <BubbleFooter time="7:18" status="read" />
         </Bubble>
-        <Bubble>
-          <VoiceMessage name="Marcos" length={9} time="10:18" state={translating ? 'ready' : 'none'} language="Portuguese" transcript="Se quiser, posso mandar uma amostra ainda esta semana." translation="If you like, I can send a sample this week." />
+        <Bubble from="me" grouped reaction="🤣"><BubbleHint icon="view-once-open-outline" time="7:20" status="read">Opened</BubbleHint></Bubble>
+        <Bubble reaction="😂">
+          <ReplyQuote name="You" text="Open" icon="view-once-open-outline" hint />
+          {incoming('¿Qué demonios es esto? 🤣🤣🤣', 'What the hell is this? 🤣🤣🤣', '7:25')}
+        </Bubble>
+        <Bubble grouped><BubbleHint icon="delete-outline" time="7:28">This message was deleted.</BubbleHint></Bubble>
+        <Bubble grouped>
+          <BubbleForwarded />
+          {incoming('¿Ulrich ya terminó con el trabajo?', 'Is Ulrich done with the work?', '7:30')}
+        </Bubble>
+        <Bubble grouped reaction="👍🏽">
+          <VoiceMessage name={marcos} source={people.marcos} length={90} time="7:37" heard state={loading ? 'loading' : on ? 'ready' : 'none'} language="Spanish" transcript="Espero que entiendas lo importante que es todo esto. Por favor, termínalo todo." translation="Hope you are understanding how important this whole thing is. Please do finish with everything." />
         </Bubble>
         {sent.map((text, i) => (
           <Bubble key={i} from="me" grouped={i > 0}>
             <BubbleText>{text}</BubbleText>
-            <BubbleFooter time="10:19" status="delivered" />
+            <BubbleFooter time="8:00" status="delivered" />
           </Bubble>
         ))}
       </ScrollView>
-      <View style={{ padding: space[150] }}>
-        <View style={{ position: 'absolute', right: 32, bottom: 93 }}><Fab tone="chat" label="Ask Meta AI" /></View>
-        <MessageInput onSend={text => setSent(list => [...list, text])} />
+      <View style={{ position: 'absolute', right: 0, bottom: 0, left: 0, pointerEvents: 'box-none' }}>
+        <Fade color={theme.surface.chatsBg} height={129} from={0.25} to={0.81} />
+        <View style={{ paddingHorizontal: space[150], paddingBottom: space[400] }}><MessageInput onSend={text => setSent(list => [...list, text])} /></View>
+        <View style={{ position: 'absolute', right: 14, bottom: 64 }}>
+          <Fab tone="babel" active={babel === 'asking'} label={on ? 'Turn off translation for this chat' : 'Translate this chat'} onPress={() => setBabel(on ? 'off' : 'asking')} />
+        </View>
       </View>
+      {babel === 'asking' && (
+        <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.darkOverlayBg }}>
+          <Dialog title="Turn on Translate with Babel?" cancel={{ label: 'Cancel', onPress: () => setBabel('off') }} confirm={{ label: 'Turn on', onPress: () => setBabel('loading') }}>All messages both text and voice notes will be automatically translated to English in this chat.</Dialog>
+        </View>
+      )}
     </View>
   )
 }

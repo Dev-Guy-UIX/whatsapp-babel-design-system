@@ -45,12 +45,12 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 ### Atoms
 
 - [Icon](https://whatsapp-babel.vercel.app/components/icon.md): All 164 drawings behind one name. Swap the name and the drawing changes, nothing else moves.
-- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. The Babel sign exists as an option and is off.
+- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. In a chat with Babel on, it carries the ring with two arrows.
 - [CountBadge](https://whatsapp-babel.vercel.app/components/count-badge.md): How many messages wait for you, and whether one of them names you.
 - [Chip](https://whatsapp-babel.vercel.app/components/chip.md): Filters a list in place.
 - [Toggle](https://whatsapp-babel.vercel.app/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
 - [TextButton](https://whatsapp-babel.vercel.app/components/text-button.md): The quiet green button used in dialogs and under message cards.
-- [Fab](https://whatsapp-babel.vercel.app/components/fab.md): The one thing you most often come to do on a screen.
+- [Fab](https://whatsapp-babel.vercel.app/components/fab.md): Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
 - [MessageStatus](https://whatsapp-babel.vercel.app/components/message-status.md): Sending, sent, delivered, read.
 - [LanguageBadge](https://whatsapp-babel.vercel.app/components/language-badge.md): Says that a message was translated, from which language, and brings back the original.
 - [SoundWave](https://whatsapp-babel.vercel.app/components/sound-wave.md): The shape of a voice, and how far you are in it.
@@ -62,7 +62,7 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 - [Bubble](https://whatsapp-babel.vercel.app/components/bubble.md): The shell around every message: side, color, corners, tail, shadow. You choose what goes inside.
 - [ReplyQuote](https://whatsapp-babel.vercel.app/components/reply-quote.md): The message you are answering, small, at the top of your answer.
 - [TranslatedText](https://whatsapp-babel.vercel.app/components/translated-text.md): A message in your language, with the original one tap away.
-- [VoiceMessage](https://whatsapp-babel.vercel.app/components/voice-message.md): A real voice, the words that were heard, and what they mean.
+- [VoiceMessage](https://whatsapp-babel.vercel.app/components/voice-message.md): A real voice, what it means, and the words that were heard.
 - [Poll](https://whatsapp-babel.vercel.app/components/poll.md): One question, a few answers, and where everybody stands.
 - [Attachment](https://whatsapp-babel.vercel.app/components/attachment.md): One card for documents, links, events, calls and contacts.
 - [ReactionBar](https://whatsapp-babel.vercel.app/components/reaction-bar.md): Six feelings, one press away.
@@ -81,7 +81,7 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 
 ### Templates
 
-- [ChatScreen](https://whatsapp-babel.vercel.app/components/chat-screen.md): A full chat between Lagos and Brazil, with Babel on.
+- [ChatScreen](https://whatsapp-babel.vercel.app/components/chat-screen.md): The chat of the prototype. The button above the send button turns Babel on and off.
 - [ChatsScreen](https://whatsapp-babel.vercel.app/components/chats-screen.md): The first screen: search, filters, chats, tabs.
 
 ## Check your work

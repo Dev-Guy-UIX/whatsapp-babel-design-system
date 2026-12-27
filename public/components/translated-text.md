@@ -43,6 +43,7 @@ Once the question became trust, the original had to stay close. It is never more
 | status | `Status` |  |  |
 | loading | `boolean` |  |  |
 | lowConfidence | `boolean` |  |  |
+| reason | `string` |  | What to check when Babel is unsure, such as Two meanings. |
 
 ## Tokens
 
@@ -68,10 +69,12 @@ export type TranslatedTextProps = {
   status?: Status
   loading?: boolean
   lowConfidence?: boolean
+  /** What to check when Babel is unsure, such as Two meanings. */
+  reason?: string
 }
 
 /** The translation comes first. The original is always one tap away. */
-export function TranslatedText({ original, translation, language, time, status, loading, lowConfidence }: TranslatedTextProps) {
+export function TranslatedText({ original, translation, language, time, status, loading, lowConfidence, reason }: TranslatedTextProps) {
   const from = useFrom()
   const reduced = useReducedMotion()
   const [showingOriginal, setShowingOriginal] = useState(false)
@@ -88,7 +91,7 @@ export function TranslatedText({ original, translation, language, time, status, 
       {loading
         ? <View style={{ paddingTop: space[100], paddingHorizontal: space[200] }}><Skeleton lines={3} from={from} width={126} /></View>
         : <Animated.View style={{ opacity: fade }}><BubbleText>{showingOriginal ? original : translation}</BubbleText></Animated.View>}
-      <BubbleFooter time={time} status={status} translation={{ language, loading, showingOriginal, lowConfidence, onPress: () => setShowingOriginal(value => !value) }} />
+      <BubbleFooter time={time} status={status} translation={{ language, loading, showingOriginal, lowConfidence, reason, onPress: () => setShowingOriginal(value => !value) }} />
     </>
   )
 }

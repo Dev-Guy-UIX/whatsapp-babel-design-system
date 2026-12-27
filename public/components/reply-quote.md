@@ -28,6 +28,7 @@ Do not quote more than two lines.
 | name (required) | `string` |  | Who wrote the message being answered. You is green, everyone else is violet. |
 | text (required) | `string` |  |  |
 | icon | `IconName` |  |  |
+| hint | `boolean` |  | The message has no words of its own, such as a photo to open once. |
 | onPress | `() => void` |  | Jumps to the message being answered. |
 
 ## Tokens
@@ -41,6 +42,7 @@ Do not quote more than two lines.
 - `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
+- `type.paragraphXs` is Font/Paragraph/Paragraph/Xs in Figma
 - `radius.800` is Alias / Border-Radius / 800 in Figma
 
 ## Source
@@ -58,11 +60,13 @@ export type ReplyQuoteProps = {
   name: string
   text: string
   icon?: IconName
+  /** The message has no words of its own, such as a photo to open once. */
+  hint?: boolean
   /** Jumps to the message being answered. */
   onPress?: () => void
 }
 
-export function ReplyQuote({ name, text, icon, onPress }: ReplyQuoteProps) {
+export function ReplyQuote({ name, text, icon, hint, onPress }: ReplyQuoteProps) {
   const theme = useTheme()
   const from = useFrom()
   const you = name === 'You'
@@ -72,8 +76,8 @@ export function ReplyQuote({ name, text, icon, onPress }: ReplyQuoteProps) {
       <View style={{ flexShrink: 1, gap: space[50], paddingVertical: space[150], paddingLeft: space[100], paddingRight: space[200] }}>
         <Text variant="paragraph2Xs" color={you ? theme.text.secondaryReplyFriendToMe : theme.text.secondaryReplyFriend}>{name}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
-          {icon && <Icon name={icon} size={12} color={theme.icon.defaultOtherMainSecondary} />}
-          <Text variant="paragraph2Xs" numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1 }}>{text}</Text>
+          {icon && <Icon name={icon} size={hint ? 16 : 12} color={theme.icon.defaultOtherMainSecondary} />}
+          <Text variant={hint ? 'paragraphXs' : 'paragraph2Xs'} numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1, fontStyle: hint ? 'italic' : 'normal' }}>{text}</Text>
         </View>
       </View>
     </Pressable>

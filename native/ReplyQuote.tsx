@@ -10,11 +10,13 @@ export type ReplyQuoteProps = {
   name: string
   text: string
   icon?: IconName
+  /** The message has no words of its own, such as a photo to open once. */
+  hint?: boolean
   /** Jumps to the message being answered. */
   onPress?: () => void
 }
 
-export function ReplyQuote({ name, text, icon, onPress }: ReplyQuoteProps) {
+export function ReplyQuote({ name, text, icon, hint, onPress }: ReplyQuoteProps) {
   const theme = useTheme()
   const from = useFrom()
   const you = name === 'You'
@@ -24,8 +26,8 @@ export function ReplyQuote({ name, text, icon, onPress }: ReplyQuoteProps) {
       <View style={{ flexShrink: 1, gap: space[50], paddingVertical: space[150], paddingLeft: space[100], paddingRight: space[200] }}>
         <Text variant="paragraph2Xs" color={you ? theme.text.secondaryReplyFriendToMe : theme.text.secondaryReplyFriend}>{name}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
-          {icon && <Icon name={icon} size={12} color={theme.icon.defaultOtherMainSecondary} />}
-          <Text variant="paragraph2Xs" numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1 }}>{text}</Text>
+          {icon && <Icon name={icon} size={hint ? 16 : 12} color={theme.icon.defaultOtherMainSecondary} />}
+          <Text variant={hint ? 'paragraphXs' : 'paragraph2Xs'} numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1, fontStyle: hint ? 'italic' : 'normal' }}>{text}</Text>
         </View>
       </View>
     </Pressable>

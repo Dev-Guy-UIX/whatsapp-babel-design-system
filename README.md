@@ -42,4 +42,4 @@ Issues and pull requests are welcome. Before you open one, run `npm run typechec
 
 The code is open source under the [MIT License](LICENSE). Use it, change it and share it, and keep the license notice.
 
-This is an independent concept. The license does not cover the WhatsApp name, logo or brand, which belong to Meta. It does not cover the chat wallpaper drawing (`chat-doodle.png`) either, which contains the WhatsApp logo. The Roboto font files in `public/fonts/` are by Google and keep their own license.
+This is an independent concept. The license does not cover the WhatsApp name, logo or brand, which belong to Meta. It does not cover the chat wallpaper drawing (`chat-doodle.png`) either, which contains the WhatsApp logo, or the sample pictures in `native/people/`, which show people and brands. The Roboto font files in `public/fonts/` are by Google and keep their own license.

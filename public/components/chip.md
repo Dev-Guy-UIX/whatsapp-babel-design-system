@@ -26,6 +26,7 @@ Do not use it to open another screen.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | label (required) | `string` |  |  |
+| count | `number` |  |  |
 | selected | `boolean` | `false` |  |
 | onPress | `() => void` |  |  |
 
@@ -47,9 +48,9 @@ import { Text } from './Text'
 import { useTheme } from './theme'
 import { borderWidth, radius, space } from './tokens'
 
-export type ChipProps = { label: string; selected?: boolean; onPress?: () => void }
+export type ChipProps = { label: string; count?: number; selected?: boolean; onPress?: () => void }
 
-export function Chip({ label, selected = false, onPress }: ChipProps) {
+export function Chip({ label, count, selected = false, onPress }: ChipProps) {
   const theme = useTheme()
   return (
     <Pressable
@@ -59,6 +60,9 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
       hitSlop={{ top: 14, bottom: 14 }}
       android_ripple={{ color: theme.surface.primaryDefaultOutsideTag }}
       style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: space[100],
         paddingVertical: space[100] - 1,
         paddingHorizontal: space[250] - 1,
         borderRadius: radius.round,
@@ -68,6 +72,7 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
       }}
     >
       <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMain}>{label}</Text>
+      {count !== undefined && <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMain}>{count > 99 ? '99+' : count}</Text>}
     </Pressable>
   )
 }

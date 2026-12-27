@@ -23,8 +23,8 @@ export const components: ComponentDoc[] = [
     use: 'Anywhere a sign is faster than a word. Give it a label when it stands alone.', avoid: 'Do not label an icon that sits beside the same word. Screen readers would say it twice.',
     usage: `<Icon name="ai-translate-outline" size={24} label="Translate" />` },
   { slug: 'avatar', name: 'Avatar', file: 'Avatar', level: 'atoms', figma: { node: '4191:64326', name: 'Profilepicture', variants: 5 },
-    summary: 'A face, or initials when there is no picture. The Babel sign exists as an option and is off.',
-    use: 'For people and groups, in rows, bars and voice messages.', avoid: 'Do not turn the Babel sign on where the screen already says it.',
+    summary: 'A face, or initials when there is no picture. In a chat with Babel on, it carries the ring with two arrows.',
+    use: 'For people and groups, in rows, bars and voice messages.', avoid: 'Do not use the ring outside the top bar of a translated chat.',
     usage: `<Avatar name="Marcos" size={40} />` },
   { slug: 'count-badge', name: 'CountBadge', file: 'CountBadge', level: 'atoms', figma: { node: '4004:31510', name: 'number of messages', variants: 1 },
     summary: 'How many messages wait for you, and whether one of them names you.',
@@ -42,7 +42,7 @@ export const components: ComponentDoc[] = [
     summary: 'The quiet green button used in dialogs and under message cards.', use: 'Start with a verb: Respond, View votes, Try again.', avoid: 'Do not write OK when you can say what happens.',
     usage: `<TextButton label="Try again" onPress={retry} />` },
   { slug: 'fab', name: 'Fab', file: 'Fab', level: 'atoms', figma: { node: '4191:64271', name: 'Main FAB', variants: 1 },
-    summary: 'The one thing you most often come to do on a screen.', use: 'Once per screen, 16 from the edge.', avoid: 'Do not show two main ones. Put a quiet one above it.',
+    summary: 'Three floating buttons: start a chat, ask Meta AI, and turn on Babel.', use: 'main and meta go in the list of chats. babel goes inside a chat, 8 above the send button.', avoid: 'Do not put Meta AI inside a chat. That place belongs to Babel.',
     usage: `<Fab label="New chat" onPress={startChat} />` },
   { slug: 'message-status', name: 'MessageStatus', file: 'MessageStatus', level: 'atoms', figma: { node: '4076:31021', name: 'Message Status', variants: 3 },
     summary: 'Sending, sent, delivered, read.', use: 'Only on your own messages, after the time.', avoid: 'Do not recolor it. Blue means read, and people already know that.',
@@ -86,8 +86,8 @@ export const components: ComponentDoc[] = [
   />
 </Bubble>` },
   { slug: 'voice-message', name: 'VoiceMessage', file: 'VoiceMessage', level: 'molecules', figma: { node: '4303:113482', name: 'Message-bubble, Voice-note-Read', variants: 90 },
-    summary: 'A real voice, the words that were heard, and what they mean.', use: 'Always keep the recording playable, even when the words fail.', avoid: 'Do not replace the voice with a synthetic one.',
-    finding: '21 of 33 people had trouble with audio in another language, but 5 of the first 7 called an AI voice weird. So the recording stays, and the text sits under it, what was heard first.',
+    summary: 'A real voice, what it means, and the words that were heard.', use: 'Always keep the recording playable, even when the words fail.', avoid: 'Do not replace the voice with a synthetic one.',
+    finding: '21 of 33 people had trouble with audio in another language, but 5 of the first 7 called an AI voice weird. So the recording stays, and the text sits under it. The translation leads, and one tap brings back what was heard.',
     usage: `<Bubble>
   <VoiceMessage
     name="Amina"
@@ -151,12 +151,12 @@ export const components: ComponentDoc[] = [
     summary: 'One call, which way it went, and a way to call back.', use: 'In the Calls tab.', avoid: 'Do not rely on red alone. The arrow and its label say missed too.',
     usage: `<CallRow name="Amina" when="Today, 09:11" direction="incoming" missed />` },
 
-  { slug: 'chat-screen', name: 'ChatScreen', file: 'ChatScreen', level: 'templates', figma: { node: '5460:564164', name: 'babel-on', variants: 1 },
-    summary: 'A full chat between Lagos and Brazil, with Babel on.', use: 'As a starting point, and as the test that every part works beside the others.', avoid: 'Do not ship the sample messages.',
+  { slug: 'chat-screen', name: 'ChatScreen', file: 'ChatScreen', level: 'templates', figma: { node: '4829:310826', name: 'Chat screen, translated', variants: 1 },
+    summary: 'The chat of the prototype. The button above the send button turns Babel on and off.', use: 'As a starting point, and as the test that every part works beside the others.', avoid: 'Do not ship the sample messages.',
     usage: `<ThemeProvider mode="light">
   <ChatScreen />
 </ThemeProvider>` },
-  { slug: 'chats-screen', name: 'ChatsScreen', file: 'ChatsScreen', level: 'templates', figma: { node: '4191:64558', name: 'Individual chats', variants: 5 },
+  { slug: 'chats-screen', name: 'ChatsScreen', file: 'ChatsScreen', level: 'templates', figma: { node: '4829:307886', name: 'Chat list', variants: 1 },
     summary: 'The first screen: search, filters, chats, tabs.', use: 'As a starting point for the Chats tab.', avoid: 'Do not ship the sample chats.',
     usage: `<ThemeProvider mode="light">
   <ChatsScreen onOpenChat={open} />

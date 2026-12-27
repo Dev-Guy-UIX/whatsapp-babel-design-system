@@ -106,7 +106,7 @@ export function Icon({ name, size = 20, color, cutout, label }: IconProps) {
 
 ## Avatar
 
-A face, or initials when there is no picture. The Babel sign exists as an option and is off.
+A face, or initials when there is no picture. In a chat with Babel on, it carries the ring with two arrows.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64326 ("Profilepicture", 5 variants)
@@ -119,7 +119,7 @@ For people and groups, in rows, bars and voice messages.
 
 ### Avoid
 
-Do not turn the Babel sign on where the screen already says it.
+Do not use the ring outside the top bar of a translated chat.
 
 ### Example
 
@@ -134,13 +134,19 @@ Do not turn the Babel sign on where the screen already says it.
 | name (required) | `string` |  |  |
 | source | `ImageSourcePropType` |  |  |
 | size | `24 \| 32 \| 40 \| 45 \| 48` | `40` |  |
-| babel | `boolean` |  | Show Babel in Figma. Off unless a screen needs it. |
+| babel | `boolean` |  | The ring that says Babel is on for this chat. Only in the top bar. |
+| community | `boolean` |  | A community: a rounded picture on top of two cards. |
+| nested | `boolean` |  | A group that belongs to a community: a small round face over a square one. |
 
 ### Tokens
 
 - `theme.border.defaultOtherMainLight` is Mapped / Borders/Default/other-main-light in Figma
 - `theme.surface.primaryDefaultOutsideTag` is Mapped / Surface/Primary/Default-outside-tag in Figma
 - `theme.text.primaryMain` is Mapped / Text/Primary/main in Figma
+- `theme.surface.outsideBg` is Mapped / Surface/Outside-bg in Figma
+- `theme.surface.mainSecondaryCommunityIcon` is Mapped / Surface/Main-secondary(community icon) in Figma
+- `theme.surface.mainCommunityIcon` is Mapped / Surface/Main(community icon) in Figma
+- `theme.icon.defaultTertiary` is Mapped / Icon/Default/Tetiary in Figma
 - `type.textSmSemiBold` is Font/Text/Text Sm/Semi-Bold in Figma
 - `type.text2XsSemiBold` is Font/Text/Text 2Xs/Semi-Bold in Figma
 
@@ -156,21 +162,46 @@ export type AvatarProps = {
   name: string
   source?: ImageSourcePropType
   size?: 24 | 32 | 40 | 45 | 48
-  /** Show Babel in Figma. Off unless a screen needs it. */
+  /** The ring that says Babel is on for this chat. Only in the top bar. */
   babel?: boolean
+  /** A community: a rounded picture on top of two cards. */
+  community?: boolean
+  /** A group that belongs to a community: a small round face over a square one. */
+  nested?: boolean
 }
 
-export function Avatar({ name, source, size = 40, babel }: AvatarProps) {
+export function Avatar({ name, source, size = 40, babel, community, nested }: AvatarProps) {
   const theme = useTheme()
   const initials = name.split(' ').map(word => word[0]).slice(0, 2).join('').toUpperCase()
+  const face = (width: number, height: number, round: number) => (
+    <View style={{ width, height, borderRadius: round, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', borderWidth: 0.3, borderColor: theme.border.defaultOtherMainLight, backgroundColor: theme.surface.primaryDefaultOutsideTag }}>
+      {source
+        ? <Image source={source} style={{ width, height }} />
+        : <Text variant={size > 32 ? 'textSmSemiBold' : 'text2XsSemiBold'} color={theme.text.primaryMain}>{initials}</Text>}
+    </View>
+  )
+  if (community) {
+    const card = { position: 'absolute', borderColor: theme.surface.outsideBg } as const
+    return (
+      <View role="img" aria-label={name} style={{ width: 44.5, height: 33 }}>
+        <View style={{ ...card, left: 0.8, top: 5.4, width: 25, height: 23.5, borderRadius: 5.7, borderWidth: 0.75, backgroundColor: theme.surface.mainSecondaryCommunityIcon, transform: [{ rotate: '-8deg' }] }} />
+        <View style={{ ...card, left: 5.8, top: 2.8, width: 28, height: 27, borderRadius: 6.3, borderWidth: 1, backgroundColor: theme.surface.mainCommunityIcon, transform: [{ rotate: '-4deg' }] }} />
+        <View style={{ position: 'absolute', left: 11.5, top: 0, padding: 1, borderRadius: 8, backgroundColor: theme.surface.outsideBg }}>{face(32, 31, 7)}</View>
+      </View>
+    )
+  }
+  if (nested) {
+    return (
+      <View role="img" aria-label={name} style={{ width: 37, height: 43 }}>
+        {face(26, 26, 8)}
+        <View style={{ position: 'absolute', left: 8, top: 13, padding: 1, borderRadius: 15, backgroundColor: theme.surface.outsideBg }}>{face(28, 28, 14)}</View>
+      </View>
+    )
+  }
   return (
     <View role="img" aria-label={babel ? `${name}, Babel is on` : name} style={{ width: size, height: size }}>
-      <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', borderWidth: 0.3, borderColor: theme.border.defaultOtherMainLight, backgroundColor: theme.surface.primaryDefaultOutsideTag }}>
-        {source
-          ? <Image source={source} style={{ width: size, height: size }} />
-          : <Text variant={size > 32 ? 'textSmSemiBold' : 'text2XsSemiBold'} color={theme.text.primaryMain}>{initials}</Text>}
-      </View>
-      {babel && <View style={{ position: 'absolute', left: size - 10, top: size - 14 }}><Icon name="translate-outline" size={16} /></View>}
+      {face(size, size, size / 2)}
+      {babel && <View style={{ position: 'absolute', left: size - 10.2, top: size - 14, borderRadius: 8, backgroundColor: theme.surface.outsideBg }}><Icon name="chevron-double-right-outline" size={16} color={theme.icon.defaultTertiary} cutout={theme.surface.outsideBg} /></View>}
     </View>
   )
 }
@@ -207,12 +238,14 @@ Do not show zero. No badge already says it.
 | --- | --- | --- | --- |
 | count (required) | `number` |  |  |
 | mentioned | `boolean` |  | Someone wrote your name in the group. |
+| opens | `boolean` |  | A community: the press opens its groups. |
 
 ### Tokens
 
 - `theme.icon.primaryDefault` is Mapped / Icon/Primary/Default in Figma
 - `theme.surface.primaryDefault` is Mapped / Surface/Primary/Defult in Figma
 - `theme.text.onColorDisplay` is Mapped / Text/On-Color/Display in Figma
+- `theme.icon.onColorDisplay` is Mapped / Icon/On-Color/Display in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 - `radius.round` is Alias / Border-Radius / Round in Figma
 
@@ -229,16 +262,19 @@ export type CountBadgeProps = {
   count: number
   /** Someone wrote your name in the group. */
   mentioned?: boolean
+  /** A community: the press opens its groups. */
+  opens?: boolean
 }
 
-export function CountBadge({ count, mentioned }: CountBadgeProps) {
+export function CountBadge({ count, mentioned, opens }: CountBadgeProps) {
   const theme = useTheme()
-  const shown = count > 99 ? '99+' : String(count)
+  const shown = count > 999 ? '999+' : String(count)
   return (
     <View aria-label={`${count} unread${mentioned ? ', you were mentioned' : ''}`} style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
       {mentioned && <Icon name="ads-sign-outline" size={16} color={theme.icon.primaryDefault} />}
-      <View style={{ minWidth: 16, paddingVertical: space[50], paddingHorizontal: space[62] * 2, borderRadius: radius.round, alignItems: 'center', backgroundColor: theme.surface.primaryDefault }}>
+      <View style={{ minWidth: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[50], paddingVertical: space[50], paddingHorizontal: space[62] * 2, borderRadius: radius.round, backgroundColor: theme.surface.primaryDefault }}>
         <Text variant="paragraph2Xs" color={theme.text.onColorDisplay}>{shown}</Text>
+        {opens && <Icon name="chevron-right-outline" size={8} color={theme.icon.onColorDisplay} />}
       </View>
     </View>
   )
@@ -275,6 +311,7 @@ Do not use it to open another screen.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | label (required) | `string` |  |  |
+| count | `number` |  |  |
 | selected | `boolean` | `false` |  |
 | onPress | `() => void` |  |  |
 
@@ -296,9 +333,9 @@ import { Text } from './Text'
 import { useTheme } from './theme'
 import { borderWidth, radius, space } from './tokens'
 
-export type ChipProps = { label: string; selected?: boolean; onPress?: () => void }
+export type ChipProps = { label: string; count?: number; selected?: boolean; onPress?: () => void }
 
-export function Chip({ label, selected = false, onPress }: ChipProps) {
+export function Chip({ label, count, selected = false, onPress }: ChipProps) {
   const theme = useTheme()
   return (
     <Pressable
@@ -308,6 +345,9 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
       hitSlop={{ top: 14, bottom: 14 }}
       android_ripple={{ color: theme.surface.primaryDefaultOutsideTag }}
       style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: space[100],
         paddingVertical: space[100] - 1,
         paddingHorizontal: space[250] - 1,
         borderRadius: radius.round,
@@ -317,6 +357,7 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
       }}
     >
       <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMain}>{label}</Text>
+      {count !== undefined && <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMain}>{count > 99 ? '99+' : count}</Text>}
     </Pressable>
   )
 }
@@ -487,7 +528,7 @@ export function TextButton({ label, icon, onPress, disabled }: TextButtonProps) 
 
 ## Fab
 
-The one thing you most often come to do on a screen.
+Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64271 ("Main FAB", 1 variant)
@@ -496,11 +537,11 @@ The one thing you most often come to do on a screen.
 
 ### Use it
 
-Once per screen, 16 from the edge.
+main and meta go in the list of chats. babel goes inside a chat, 8 above the send button.
 
 ### Avoid
 
-Do not show two main ones. Put a quiet one above it.
+Do not put Meta AI inside a chat. That place belongs to Babel.
 
 ### Example
 
@@ -513,52 +554,78 @@ Do not show two main ones. Put a quiet one above it.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | label (required) | `string` |  | What happens on press. Read by screen readers. |
-| icon | `IconName` | `tone` |  |
-| tone | `'main' \| 'quiet' \| 'chat'` | `'main'` | main starts a chat. quiet sits above it and opens Meta AI. chat is the small one inside a conversation. |
+| tone | `'main' \| 'meta' \| 'babel'` | `'main'` | main starts a chat. meta opens Meta AI and sits above it, in the list of chats. babel turns translation on and sits above the send button, inside a chat. |
+| active | `boolean` |  | For babel: its question is open. |
 | onPress | `() => void` |  |  |
 
 ### Tokens
 
 - `theme.surface.primaryDefault` is Mapped / Surface/Primary/Defult in Figma
-- `theme.surface.metaAi` is Mapped / Surface/Meta-AI in Figma
-- `theme.surface.messageBubbleFriendBg` is Mapped / Surface/Message-Bubble-fried-bg in Figma
 - `theme.border.primarySecondary` is Mapped / Borders/Primary/Secondary in Figma
+- `theme.surface.metaAi` is Mapped / Surface/Meta-AI in Figma
 - `theme.border.defaultMain` is Mapped / Borders/Default/Main in Figma
+- `theme.surface.messageBubbleFriendBg` is Mapped / Surface/Message-Bubble-fried-bg in Figma
+- `theme.border.defaultSecondary` is Mapped / Borders/Default/Secondary in Figma
 - `theme.icon.onColorDisplay` is Mapped / Icon/On-Color/Display in Figma
-- `theme.icon.defaultTertiary` is Mapped / Icon/Default/Tetiary in Figma
+- `theme.icon.primaryDefault` is Mapped / Icon/Primary/Default in Figma
+- `theme.icon.defaultMain` is Mapped / Icon/Default/Main in Figma
 - `radius.800` is Alias / Border-Radius / 800 in Figma
+- `radius.700` is Alias / Border-Radius / 700 in Figma
 - `radius.round` is Alias / Border-Radius / Round in Figma
 
 ### Source
 
 ```tsx
 import { Pressable, View } from 'react-native'
-import { Icon, type IconName } from './Icon'
+import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
+import { Icon } from './Icon'
 import { useTheme } from './theme'
 import { borderWidth, radius } from './tokens'
 
 export type FabProps = {
   /** What happens on press. Read by screen readers. */
   label: string
-  icon?: IconName
-  /** main starts a chat. quiet sits above it and opens Meta AI. chat is the small one inside a conversation. */
-  tone?: 'main' | 'quiet' | 'chat'
+  /** main starts a chat. meta opens Meta AI and sits above it, in the list of chats. babel turns translation on and sits above the send button, inside a chat. */
+  tone?: 'main' | 'meta' | 'babel'
+  /** For babel: its question is open. */
+  active?: boolean
   onPress?: () => void
 }
 
-export function Fab({ label, tone = 'main', icon = tone === 'main' ? 'chat-plus-filled' : 'meta-ai-outline', onPress }: FabProps) {
+export function Fab({ label, tone = 'main', active, onPress }: FabProps) {
   const theme = useTheme()
-  const main = tone === 'main'
-  const size = { main: 44, quiet: 32, chat: 24 }[tone]
-  const surface = { main: theme.surface.primaryDefault, quiet: theme.surface.metaAi, chat: theme.surface.messageBubbleFriendBg }[tone]
+  const size = { main: 44, meta: 32, babel: 24 }[tone]
+  const look = {
+    main: { borderRadius: radius[800], backgroundColor: theme.surface.primaryDefault, borderTopWidth: borderWidth[100], borderColor: theme.border.primarySecondary },
+    meta: { borderRadius: radius[700], backgroundColor: theme.surface.metaAi, borderTopWidth: borderWidth[50], borderColor: theme.border.defaultMain, boxShadow: '0px 2px 4px 0px rgba(34, 39, 47, 0.08), 0px 0px 6px 0px rgba(34, 39, 47, 0.06)' },
+    babel: { borderRadius: radius.round, backgroundColor: theme.surface.messageBubbleFriendBg, borderWidth: 0.6, borderColor: active ? theme.border.defaultMain : theme.border.defaultSecondary }
+  }[tone]
   return (
     <Pressable role="button" aria-label={label} onPress={onPress} hitSlop={(48 - size) / 2}>
       {({ pressed }) => (
-        <View style={{ width: size, height: size, borderRadius: main ? radius[800] : radius.round, alignItems: 'center', justifyContent: 'center', backgroundColor: surface, borderWidth: main ? 0 : borderWidth[50], borderTopWidth: borderWidth[main ? 100 : 50], borderColor: main ? theme.border.primarySecondary : theme.border.defaultMain, transform: [{ scale: pressed ? 0.94 : 1 }] }}>
-          <Icon name={icon} size={{ main: 24, quiet: 20, chat: 19.2 }[tone]} color={main ? theme.icon.onColorDisplay : theme.icon.defaultTertiary} cutout={surface} />
+        <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center', ...look, transform: [{ scale: pressed ? 0.94 : 1 }] }}>
+          {tone === 'main' && <Icon name="chat-plus-filled" size={24} color={theme.icon.onColorDisplay} cutout={theme.surface.primaryDefault} />}
+          {tone === 'meta' && <MetaAi />}
+          {tone === 'babel' && <Icon name="ai-translate-outline" size={19.2} color={active || pressed ? theme.icon.primaryDefault : theme.icon.defaultMain} />}
         </View>
       )}
     </Pressable>
+  )
+}
+
+const petals = ['M11.8122 3.2894C12.7266 4.6872 12.6718 6.341 11.6899 6.9833C10.708 7.6256 9.1708 7.0132 8.2564 5.6155C7.3421 4.2178 7.3968 2.564 8.3787 1.9216C9.3606 1.2793 10.8979 1.8917 11.8122 3.2894Z', 'M5.8581 4.6111C7.4984 4.9263 8.6486 6.1159 8.4271 7.2681C8.2057 8.4204 6.6966 9.099 5.0563 8.7838C3.4161 8.4686 2.2659 7.279 2.4873 6.1267C2.7087 4.9745 4.2179 4.2959 5.8581 4.6111Z', 'M3.214 9.7171C4.6111 8.8018 6.265 8.8555 6.9079 9.837C7.5509 10.8185 6.9396 12.3561 5.5424 13.2714C4.1453 14.1867 2.4915 14.133 1.8485 13.1515C1.2055 12.17 1.8169 10.6324 3.214 9.7171Z', 'M5.5309 15.5382C5.3571 13.8771 6.1621 12.4314 7.3291 12.3093C8.4961 12.1871 9.583 13.4348 9.7569 15.096C9.9307 16.7571 9.1256 18.2028 7.9587 18.3249C6.7917 18.447 5.7048 17.1994 5.5309 15.5382Z', 'M11.4402 16.9257C10.0885 15.9446 9.5513 14.3795 10.2405 13.4299C10.9297 12.4803 12.5842 12.5058 13.936 13.4868C15.2877 14.4679 15.8249 16.033 15.1357 16.9826C14.4465 17.9322 12.792 17.9067 11.4402 16.9257Z', 'M16.2324 13.4739C14.5986 13.8208 13.0765 13.1716 12.8328 12.0239C12.5891 10.8761 13.716 9.6644 15.3498 9.3175C16.9836 8.9705 18.5056 9.6197 18.7494 10.7675C18.9931 11.9152 17.8662 13.1269 16.2324 13.4739Z', 'M16.6062 7.3498C15.9495 8.8856 14.5427 9.7566 13.4638 9.2953C12.3849 8.834 12.0426 7.2151 12.6993 5.6794C13.3559 4.1436 14.7628 3.2726 15.8416 3.7338C16.9205 4.1951 17.2628 5.814 16.6062 7.3498Z']
+
+/** Icon/Meta-AI in its own colors: they belong to Meta AI, not to the theme. */
+function MetaAi() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 20 20" fill="none">
+      <Defs>
+        <LinearGradient id="meta-ai" gradientUnits="userSpaceOnUse" x1={10} y1={-5.8} x2={10} y2={21.4}>
+          <Stop offset={0} stopColor="rgb(196, 120, 220)" /><Stop offset={0.46} stopColor="rgb(222, 88, 245)" /><Stop offset={0.81} stopColor="rgb(76, 64, 172)" />
+        </LinearGradient>
+      </Defs>
+      {petals.map(petal => <Path key={petal} d={petal} fill="url(#meta-ai)" />)}
+    </Svg>
   )
 }
 ```
@@ -658,6 +725,7 @@ In week six it turned out that WhatsApp already translates. The question stopped
 | language (required) | `string` |  | The language the message was written in. |
 | showingOriginal | `boolean` |  | The person is reading the original instead of the translation. |
 | lowConfidence | `boolean` |  | Babel is unsure. The badge says so in words, never as a percentage. |
+| reason | `string` | `'Translation may differ'` | What to check, in two or three words: Hard to hear, Two meanings, Not supported. |
 | loading | `boolean` |  | The translation is on its way. |
 | onPress | `() => void` |  |  |
 
@@ -685,12 +753,14 @@ export type LanguageBadgeProps = {
   showingOriginal?: boolean
   /** Babel is unsure. The badge says so in words, never as a percentage. */
   lowConfidence?: boolean
+  /** What to check, in two or three words: Hard to hear, Two meanings, Not supported. */
+  reason?: string
   /** The translation is on its way. */
   loading?: boolean
   onPress?: () => void
 }
 
-export function LanguageBadge({ language, showingOriginal, lowConfidence, loading, onPress }: LanguageBadgeProps) {
+export function LanguageBadge({ language, showingOriginal, lowConfidence, reason = 'Translation may differ', loading, onPress }: LanguageBadgeProps) {
   const theme = useTheme()
   if (loading) {
     return (
@@ -700,7 +770,7 @@ export function LanguageBadge({ language, showingOriginal, lowConfidence, loadin
     )
   }
   const ink = theme.icon.defaultOtherMainSecondary
-  const label = lowConfidence ? 'Low confidence' : showingOriginal ? `${language}, original` : `From ${language}`
+  const label = lowConfidence ? reason : showingOriginal ? `${language}, original` : `From ${language}`
   return (
     <Pressable
       role="button"
@@ -1001,6 +1071,7 @@ The voice bubble went through several tested versions until it felt like WhatsAp
 - `theme.surface.primaryMessageBubbleMeBg` is Mapped / Surface/Primary/Message-Bubble-me-bg in Figma
 - `theme.surface.messageBubbleFriendBg` is Mapped / Surface/Message-Bubble-fried-bg in Figma
 - `theme.icon.errorDefault` is Mapped / Icon/Error/Default in Figma
+- `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 - `shadow.bubble` is Shadow/Bubble chat bubble in Figma
@@ -1012,7 +1083,7 @@ The voice bubble went through several tested versions until it felt like WhatsAp
 import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import { LanguageBadge, type LanguageBadgeProps } from './LanguageBadge'
 import { MessageStatus, type Status } from './MessageStatus'
 import { ReactionPill } from './Reactions'
@@ -1086,6 +1157,34 @@ export function BubbleText({ children }: { children: ReactNode }) {
   return <Text style={{ paddingTop: me && led ? space[50] : space[100], paddingLeft: led ? space[200] : me ? space[250] : space[400], paddingRight: space[700] }}>{children}</Text>
 }
 
+/** A message with nothing to read: opened once, or deleted. The time sits on the same line. */
+export function BubbleHint({ icon, children, time, status }: { icon: IconName; children: string; time: string; status?: Status }) {
+  const theme = useTheme()
+  return (
+    <View style={{ paddingTop: useFrom() === 'me' ? space[50] : space[100], paddingLeft: space[150], paddingRight: space[200] }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50], paddingRight: status ? 48 : 36 }}>
+        <Icon name={icon} size={18} color={theme.icon.defaultOtherMainSecondary} />
+        <Text color={theme.text.defaultOtherMainSecondary} style={{ fontStyle: 'italic' }}>{children}</Text>
+      </View>
+      <View style={{ alignSelf: 'flex-end', minHeight: 12, marginTop: -space[200], flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+        <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{time}</Text>
+        {status && <MessageStatus status={status} />}
+      </View>
+    </View>
+  )
+}
+
+/** The line above a message that came from another chat. */
+export function BubbleForwarded() {
+  const theme = useTheme()
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[75], paddingTop: space[100], paddingLeft: 14 }}>
+      <Icon name="arrow-double-top-right-outline" size={16} color={theme.icon.defaultOtherMainSecondary} />
+      <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary} style={{ fontStyle: 'italic' }}>Forwarded</Text>
+    </View>
+  )
+}
+
 export type BubbleFooterProps = {
   time: string
   /** Only for your own messages. */
@@ -1141,6 +1240,7 @@ Do not quote more than two lines.
 | name (required) | `string` |  | Who wrote the message being answered. You is green, everyone else is violet. |
 | text (required) | `string` |  |  |
 | icon | `IconName` |  |  |
+| hint | `boolean` |  | The message has no words of its own, such as a photo to open once. |
 | onPress | `() => void` |  | Jumps to the message being answered. |
 
 ### Tokens
@@ -1154,6 +1254,7 @@ Do not quote more than two lines.
 - `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
+- `type.paragraphXs` is Font/Paragraph/Paragraph/Xs in Figma
 - `radius.800` is Alias / Border-Radius / 800 in Figma
 
 ### Source
@@ -1171,11 +1272,13 @@ export type ReplyQuoteProps = {
   name: string
   text: string
   icon?: IconName
+  /** The message has no words of its own, such as a photo to open once. */
+  hint?: boolean
   /** Jumps to the message being answered. */
   onPress?: () => void
 }
 
-export function ReplyQuote({ name, text, icon, onPress }: ReplyQuoteProps) {
+export function ReplyQuote({ name, text, icon, hint, onPress }: ReplyQuoteProps) {
   const theme = useTheme()
   const from = useFrom()
   const you = name === 'You'
@@ -1185,8 +1288,8 @@ export function ReplyQuote({ name, text, icon, onPress }: ReplyQuoteProps) {
       <View style={{ flexShrink: 1, gap: space[50], paddingVertical: space[150], paddingLeft: space[100], paddingRight: space[200] }}>
         <Text variant="paragraph2Xs" color={you ? theme.text.secondaryReplyFriendToMe : theme.text.secondaryReplyFriend}>{name}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
-          {icon && <Icon name={icon} size={12} color={theme.icon.defaultOtherMainSecondary} />}
-          <Text variant="paragraph2Xs" numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1 }}>{text}</Text>
+          {icon && <Icon name={icon} size={hint ? 16 : 12} color={theme.icon.defaultOtherMainSecondary} />}
+          <Text variant={hint ? 'paragraphXs' : 'paragraph2Xs'} numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1, fontStyle: hint ? 'italic' : 'normal' }}>{text}</Text>
         </View>
       </View>
     </Pressable>
@@ -1242,6 +1345,7 @@ Once the question became trust, the original had to stay close. It is never more
 | status | `Status` |  |  |
 | loading | `boolean` |  |  |
 | lowConfidence | `boolean` |  |  |
+| reason | `string` |  | What to check when Babel is unsure, such as Two meanings. |
 
 ### Tokens
 
@@ -1267,10 +1371,12 @@ export type TranslatedTextProps = {
   status?: Status
   loading?: boolean
   lowConfidence?: boolean
+  /** What to check when Babel is unsure, such as Two meanings. */
+  reason?: string
 }
 
 /** The translation comes first. The original is always one tap away. */
-export function TranslatedText({ original, translation, language, time, status, loading, lowConfidence }: TranslatedTextProps) {
+export function TranslatedText({ original, translation, language, time, status, loading, lowConfidence, reason }: TranslatedTextProps) {
   const from = useFrom()
   const reduced = useReducedMotion()
   const [showingOriginal, setShowingOriginal] = useState(false)
@@ -1287,7 +1393,7 @@ export function TranslatedText({ original, translation, language, time, status, 
       {loading
         ? <View style={{ paddingTop: space[100], paddingHorizontal: space[200] }}><Skeleton lines={3} from={from} width={126} /></View>
         : <Animated.View style={{ opacity: fade }}><BubbleText>{showingOriginal ? original : translation}</BubbleText></Animated.View>}
-      <BubbleFooter time={time} status={status} translation={{ language, loading, showingOriginal, lowConfidence, onPress: () => setShowingOriginal(value => !value) }} />
+      <BubbleFooter time={time} status={status} translation={{ language, loading, showingOriginal, lowConfidence, reason, onPress: () => setShowingOriginal(value => !value) }} />
     </>
   )
 }
@@ -1297,7 +1403,7 @@ export function TranslatedText({ original, translation, language, time, status, 
 
 ## VoiceMessage
 
-A real voice, the words that were heard, and what they mean.
+A real voice, what it means, and the words that were heard.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-113482 ("Message-bubble, Voice-note-Read", 90 variants)
@@ -1314,7 +1420,7 @@ Do not replace the voice with a synthetic one.
 
 ### Why it is like this
 
-21 of 33 people had trouble with audio in another language, but 5 of the first 7 called an AI voice weird. So the recording stays, and the text sits under it, what was heard first.
+21 of 33 people had trouble with audio in another language, but 5 of the first 7 called an AI voice weird. So the recording stays, and the text sits under it. The translation leads, and one tap brings back what was heard.
 
 ### Example
 
@@ -1346,6 +1452,7 @@ Do not replace the voice with a synthetic one.
 | transcript | `string` | `''` |  |
 | translation | `string` | `''` |  |
 | lowConfidence | `boolean` |  |  |
+| reason | `string` |  | What to check when Babel is unsure, such as Hard to hear. |
 | onRetry | `() => void` |  |  |
 
 ### Tokens
@@ -1362,7 +1469,6 @@ Do not replace the voice with a synthetic one.
 - `theme.text.primaryDefault` is Mapped / Text/Primary/Default in Figma
 - `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
-- `type.paragraph3Xs` is Font/Paragraph/Paragraph/3Xs in Figma
 - `radius.800` is Alias / Border-Radius / 800 in Figma
 
 ### Source
@@ -1398,14 +1504,16 @@ export type VoiceMessageProps = {
   transcript?: string
   translation?: string
   lowConfidence?: boolean
+  /** What to check when Babel is unsure, such as Hard to hear. */
+  reason?: string
   onRetry?: () => void
 }
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 const speeds = [1, 1.5, 2]
 
-/** The recording stays the real voice. What was heard comes first, then what it means. */
-export function VoiceMessage({ name, source, length, time, status, heard: startHeard = false, state = 'ready', language = 'French', transcript = '', translation = '', lowConfidence, onRetry }: VoiceMessageProps) {
+/** The recording stays the real voice. The translation comes first, and what was heard is one tap away. */
+export function VoiceMessage({ name, source, length, time, status, heard: startHeard = false, state = 'ready', language = 'French', transcript = '', translation = '', lowConfidence, reason, onRetry }: VoiceMessageProps) {
   const theme = useTheme()
   const me = useFrom() === 'me'
   const reduced = useReducedMotion()
@@ -1413,7 +1521,7 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
   const [played, setPlayed] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [at, setAt] = useState(0)
-  const [showingOriginal, setShowingOriginal] = useState(true)
+  const [showingOriginal, setShowingOriginal] = useState(false)
   const [useful, setUseful] = useState<boolean>()
   const fade = useRef(new Animated.Value(1)).current
   const heard = startHeard || played
@@ -1471,15 +1579,14 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
         </View>
         {face}
       </View>
-      <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[100], marginTop: state === 'none' ? -space[150] : space[100], paddingHorizontal: space[200] }}>
+      <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[100], marginTop: state === 'none' && me ? -space[150] : space[100], paddingHorizontal: space[200] }}>
         {state === 'loading' && <Spinner color={ink} />}
-        {state === 'failed' && <Icon name="exclamation-mark-circle-outline" size={11} color={ink} />}
+        {state === 'failed' && <Icon name="exclamation-mark-circle-outline" size={16} color={ink} label="No transcript" />}
         <View style={{ flex: 1, flexDirection: 'row' }}>
           {state === 'loading' && <Text variant="paragraph2Xs" color={quiet}>Transcribing...</Text>}
-          {state === 'ready' && <Text variant="paragraph2Xs" color={theme.text.primaryDefault}>{showingOriginal ? 'AI Transcription' : 'AI Translation'}</Text>}
-          {state === 'failed' && <Text variant="paragraph3Xs" role={onRetry ? 'button' : undefined} aria-label={onRetry ? 'Transcript unavailable. Try again' : undefined} onPress={onRetry} color={quiet}>Transcript unavailable</Text>}
+          {(state === 'ready' || (state === 'none' && !me)) && <Text variant="paragraph2Xs" color={theme.text.primaryDefault}>AI Transcription</Text>}
         </View>
-        {state !== 'none' && <LanguageBadge language={language} showingOriginal={state === 'ready' && !showingOriginal} lowConfidence={state === 'ready' && lowConfidence} onPress={state === 'ready' ? swap : undefined} />}
+        {state !== 'none' && <LanguageBadge language={language} loading={state === 'loading'} showingOriginal={state === 'ready' && showingOriginal} lowConfidence={lowConfidence || state === 'failed'} reason={state === 'failed' ? 'Translation unavailable' : reason} onPress={state === 'ready' ? swap : state === 'failed' ? onRetry : undefined} />}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
           <Text variant="paragraph2Xs" color={quiet}>{time}</Text>
           {status && <MessageStatus status={status} />}
@@ -1488,7 +1595,7 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
       {state === 'loading' && <View style={{ paddingHorizontal: space[250], paddingBottom: space[100] }}><Skeleton lines={3} last="64%" from={me ? 'me' : 'friend'} width={229} /></View>}
       {state === 'ready' && (
         <View style={{ gap: space[100], paddingTop: space[100], paddingHorizontal: space[250] }}>
-          <Animated.View style={{ opacity: fade }}><Text color={quiet}>“{showingOriginal ? transcript : translation}”</Text></Animated.View>
+          <Animated.View style={{ opacity: fade }}><Text color={quiet}>"{showingOriginal || !translation ? transcript : translation}"</Text></Animated.View>
           {useful === undefined
             ? <Text variant="paragraph2Xs" color={quiet}>
                 Was this transcript <Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(true)}>useful</Text> or <Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(false)}>not useful</Text>?
@@ -1952,7 +2059,7 @@ Do not use the warning tone for news about translation. It is for privacy and sa
 | tone | `'info' \| 'warning' \| 'neutral'` | `'info'` | info: Babel is speaking. warning: privacy and safety. neutral: everything else. |
 | icon | `IconName` |  | Sits before the first word, like the lock on the encryption notice. |
 | children (required) | `string` |  |  |
-| action | `{ label: string; onPress: () => void }` |  |  |
+| action | `{ label: string; onPress?: () => void }` |  |  |
 | onClose | `() => void` |  |  |
 
 ### Tokens
@@ -1983,7 +2090,7 @@ export type NoticeProps = {
   /** Sits before the first word, like the lock on the encryption notice. */
   icon?: IconName
   children: string
-  action?: { label: string; onPress: () => void }
+  action?: { label: string; onPress?: () => void }
   onClose?: () => void
 }
 
@@ -1996,7 +2103,7 @@ export function Notice({ tone = 'info', icon, children, action, onClose }: Notic
       <Text variant="paragraph2Xs" color={color} style={{ flex: 1, textAlign: 'center' }}>
         {icon && <View style={{ width: 14, height: 10, transform: [{ translateY: 1.5 }] }}><Icon name={icon} size={12} color={color} /></View>}
         {children}
-        {action && <Text variant="text2XsSemiBold" role="button" color={color} onPress={action.onPress}>{' ' + action.label}</Text>}
+        {action && <Text variant={tone === 'warning' ? 'paragraph2Xs' : 'text2XsSemiBold'} role="button" color={color} onPress={action.onPress}>{' ' + action.label}</Text>}
       </Text>
       {onClose && <Pressable role="button" aria-label="Close" onPress={onClose} hitSlop={18}><Icon name="cross-outline" size={12} color={color} /></Pressable>}
     </View>
@@ -2123,7 +2230,10 @@ Do not go past seven or eight lines.
 - `theme.surface.outsideBgTransparent` is Mapped / Surface/Outside-bg-transparent in Figma
 - `theme.border.onColorSecondary` is Mapped / Borders/On-Color/Secondary in Figma
 - `theme.surface.inputOutside` is Mapped / Surface/input-Outside in Figma
+- `theme.text.defaultTertiary` is Mapped / Text/Default/Tetiary in Figma
 - `theme.text.defaultOnColorBg` is Mapped / Text/Default/On-Color-bg in Figma
+- `theme.icon.primaryDefault` is Mapped / Icon/Primary/Default in Figma
+- `radius.1000` is Alias / Border-Radius / 1000 in Figma
 - `radius.700` is Alias / Border-Radius / 700 in Figma
 
 ### Source
@@ -2137,7 +2247,10 @@ import { borderWidth, radius, space } from './tokens'
 
 export type MenuItem = {
   label: string
+  /** Before the words. For the actions of a message, not for the three dots. */
   icon?: IconName
+  /** A green dot: something new is in there. */
+  fresh?: boolean
   /** Draws a line above, to set the last action apart. */
   separated?: boolean
   onPress?: () => void
@@ -2145,12 +2258,14 @@ export type MenuItem = {
 
 export function Menu({ items, label }: { items: MenuItem[]; label: string }) {
   const theme = useTheme()
+  const rich = items.some(item => item.icon)
   return (
-    <View role="menu" aria-label={label} style={{ minWidth: 160, alignSelf: 'flex-start', paddingVertical: space[200], borderRadius: radius[700], backgroundColor: theme.surface.outsideMenuList, boxShadow: '0px 4px 6px 1px rgba(0, 0, 0, 0.1)' }}>
+    <View role="menu" aria-label={label} style={{ minWidth: 160, alignSelf: 'flex-start', paddingVertical: rich ? space[250] : space[200], borderRadius: rich ? radius[1000] : radius[700], backgroundColor: theme.surface.outsideMenuList, boxShadow: rich ? '0px 0px 9px 0px rgba(0, 0, 0, 0.1)' : '0px 4px 6px 1px rgba(0, 0, 0, 0.1)' }}>
       {items.map(item => (
-        <Pressable key={item.label} role="menuitem" onPress={item.onPress} android_ripple={{ color: theme.surface.outsideBgTransparent }} style={({ pressed }) => ({ minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[600], paddingHorizontal: space[300], borderTopWidth: item.separated ? borderWidth[50] : 0, borderColor: theme.border.onColorSecondary, backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
-          <Text color={theme.text.defaultOnColorBg}>{item.label}</Text>
-          {item.icon && <Icon name={item.icon} size={18} />}
+        <Pressable key={item.label} role="menuitem" onPress={item.onPress} android_ripple={{ color: theme.surface.outsideBgTransparent }} style={({ pressed }) => ({ minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: space[200], paddingLeft: space[300], paddingRight: space[400], borderTopWidth: item.separated ? borderWidth[50] : 0, borderColor: theme.border.onColorSecondary, backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
+          {item.icon && <Icon name={item.icon} size={20} />}
+          <Text color={rich ? theme.text.defaultTertiary : theme.text.defaultOnColorBg}>{item.label}</Text>
+          {item.fresh && <View aria-label="New" style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: theme.icon.primaryDefault }} />}
         </Pressable>
       ))}
     </View>
@@ -2567,6 +2682,9 @@ Do not let the preview take two lines.
 | source | `ImageSourcePropType` |  |  |
 | preview (required) | `string` |  |  |
 | previewIcon | `IconName` |  | Shows what kind of message the preview is: a photo, a voice message, a poll. |
+| by | `string` |  | Who wrote it, in a group. |
+| community | `string` |  | The community this group belongs to. |
+| group | `string` |  | For a community: the group the message is in. |
 | time (required) | `string` |  |  |
 | status | `Status` |  | Set when the last message is yours. |
 | unread | `number` | `0` |  |
@@ -2577,12 +2695,12 @@ Do not let the preview take two lines.
 ### Tokens
 
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
+- `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
 - `theme.surface.inputOutside` is Mapped / Surface/input-Outside in Figma
 - `theme.text.defaultOnColorBg` is Mapped / Text/Default/On-Color-bg in Figma
 - `theme.text.primaryDefault` is Mapped / Text/Primary/Default in Figma
-- `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
-- `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
+- `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
 
 ### Source
 
@@ -2602,6 +2720,12 @@ export type ChatRowProps = {
   preview: string
   /** Shows what kind of message the preview is: a photo, a voice message, a poll. */
   previewIcon?: IconName
+  /** Who wrote it, in a group. */
+  by?: string
+  /** The community this group belongs to. */
+  community?: string
+  /** For a community: the group the message is in. */
+  group?: string
   time: string
   /** Set when the last message is yours. */
   status?: Status
@@ -2611,25 +2735,38 @@ export type ChatRowProps = {
   onPress?: () => void
 }
 
-export function ChatRow({ name, source, preview, previewIcon, time, status, unread = 0, mentioned, pinned, onPress }: ChatRowProps) {
+export function ChatRow({ name, source, preview, previewIcon, by, community, group, time, status, unread = 0, mentioned, pinned, onPress }: ChatRowProps) {
   const theme = useTheme()
-  const quiet = theme.text.defaultOtherMainSecondary
+  const quiet = theme.text.defaultOtherMainSecondary, ink = theme.icon.defaultOtherMainSecondary
   return (
-    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[200], paddingVertical: space[200], paddingHorizontal: 11, backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
-      <Avatar name={name} source={source} />
+    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space[200], padding: space[250], backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
+      <Avatar name={name} source={source} community={Boolean(group)} nested={Boolean(community)} />
       <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+        {community && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+            <Text variant="paragraph2Xs" numberOfLines={1} color={quiet} style={{ flexShrink: 1 }}>{community}</Text>
+            <Icon name="chevron-right-outline" size={8} color={ink} />
+          </View>
+        )}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[200] }}>
           <Text variant="textXsSemiBold" numberOfLines={1} color={theme.text.defaultOnColorBg} style={{ flexShrink: 1 }}>{name}</Text>
           <Text variant="paragraph2Xs" color={unread ? theme.text.primaryDefault : quiet}>{time}</Text>
         </View>
         <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[150] }}>
           <View style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
-          {status && <MessageStatus status={status} />}
-          {previewIcon && <Icon name={previewIcon} size={12} color={theme.icon.defaultOtherMainSecondary} />}
-          <Text numberOfLines={1} color={quiet} style={{ flex: 1 }}>{preview}</Text>
+            {status && <MessageStatus status={status} />}
+            {group && (
+              <View style={{ maxWidth: '85%', flexDirection: 'row', alignItems: 'center', gap: space[200], marginRight: space[150] }}>
+                <Text numberOfLines={1} color={quiet} style={{ flexShrink: 1 }}>{group}</Text>
+                <Icon name="chevron-triangle-right-filled" size={10} color={ink} />
+              </View>
+            )}
+            {by && <Text numberOfLines={1} color={quiet}>{by}:</Text>}
+            {previewIcon && <View style={{ width: 15.6, alignItems: 'center' }}><Icon name={previewIcon} size={14} color={ink} /></View>}
+            <Text numberOfLines={1} color={quiet} style={{ flex: 1 }}>{preview}</Text>
           </View>
-          {pinned && <Icon name="pin-filled" size={14} color={theme.icon.defaultOtherMainSecondary} label="Pinned" />}
-          {unread > 0 && <CountBadge count={unread} mentioned={mentioned} />}
+          {pinned && <Icon name="pin-filled" size={16.7} color={ink} label="Pinned" />}
+          {unread > 0 && <CountBadge count={unread} mentioned={mentioned} opens={Boolean(group)} />}
         </View>
       </View>
     </Pressable>
@@ -2732,12 +2869,12 @@ export function CallRow({ name, source, when, direction, missed, video, note, on
 
 ## ChatScreen
 
-A full chat between Lagos and Brazil, with Babel on.
+The chat of the prototype. The button above the send button turns Babel on and off.
 
 - Level: templates
-- Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=5460-564164 ("babel-on", 1 variant)
+- Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310826 ("Chat screen, translated", 1 variant)
 - Source: https://whatsapp-babel.vercel.app/native/ChatScreen.tsx
-- Needs: Bubble, DateTag, Fab, MessageInput, Notice, ReplyQuote, TopBar, TranslatedText, VoiceMessage, Wallpaper, tokens
+- Needs: Bubble, DateTag, Dialog, Fab, Fade, MessageInput, Notice, people, ReplyQuote, theme, TopBar, TranslatedText, VoiceMessage, Wallpaper, tokens
 
 ### Use it
 
@@ -2763,74 +2900,107 @@ Do not ship the sample messages.
 
 ### Tokens
 
-None of its own.
+- `theme.surface.chatsBg` is Mapped / Surface/Chats-BG in Figma
+- `theme.surface.darkOverlayBg` is Mapped / Surface/Dark-Overlay-bg in Figma
 
 ### Source
 
 ```tsx
 import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { ScrollView, View } from 'react-native'
-import { Bubble, BubbleFooter, BubbleText } from './Bubble'
+import { Bubble, BubbleFooter, BubbleForwarded, BubbleHint, BubbleText } from './Bubble'
 import { DateTag } from './DateTag'
+import { Dialog } from './Dialog'
 import { Fab } from './Fab'
+import { Fade } from './Fade'
 import { MessageInput } from './MessageInput'
 import { Notice } from './Notice'
+import { people } from './people'
 import { ReplyQuote } from './ReplyQuote'
+import { useTheme } from './theme'
 import { TopBar } from './TopBar'
 import { TranslatedText } from './TranslatedText'
 import { VoiceMessage } from './VoiceMessage'
 import { Wallpaper } from './Wallpaper'
 import { space } from './tokens'
 
-/** A trade between Lagos and Brazil. Neither side writes the other one's language. */
-export function ChatScreen({ translating: startOn = true }: { translating?: boolean }) {
-  const [translating, setTranslating] = useState(startOn)
+const marcos = 'Marcos Enrique @Tesla AI'
+
+/** The chat of the prototype. The button above the send button asks before it turns Babel on for this chat. */
+export function ChatScreen({ translating = true }: { translating?: boolean }) {
+  const theme = useTheme()
+  const [babel, setBabel] = useState<'off' | 'asking' | 'loading' | 'on'>(translating ? 'on' : 'off')
   const [sent, setSent] = useState<string[]>([])
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null)
   useEffect(() => { if (sent.length) scroll.current?.scrollToEnd({ animated: true }) }, [sent])
-  const incoming = (original: string, translation: string, time: string) => translating
-    ? <TranslatedText original={original} translation={translation} language="Portuguese" time={time} />
+  /* Stands in for your translator: replace it with the moment the first translation arrives. */
+  useEffect(() => {
+    if (babel !== 'loading') return
+    const timer = setTimeout(() => setBabel('on'), 1800)
+    return () => clearTimeout(timer)
+  }, [babel])
+  const loading = babel === 'loading', on = loading || babel === 'on'
+  const incoming = (original: string, translation: string, time: string) => on
+    ? <TranslatedText original={original} translation={translation} language="Spanish" time={time} loading={loading} />
     : <><BubbleText>{original}</BubbleText><BubbleFooter time={time} /></>
+  const learn = { label: 'Learn more' }
   return (
     <View style={{ flex: 1 }}>
       <Wallpaper />
       <TopBar
-        title="Marcos"
-        subtitle="Online"
-        actions={[
-          { icon: 'video-outline', label: 'Video call' },
-          { icon: 'phone-outline', label: 'Call' },
-          { icon: 'menu-line-vertical-outline', label: 'More' }
-        ]}
+        title={marcos}
+        subtitle="Business Account"
+        source={people.marcos}
+        babel={on}
+        actions={[{ icon: 'phone-outline', label: 'Call', choice: true }, { icon: 'menu-line-vertical-outline', label: 'More' }]}
       />
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[200], paddingVertical: space[300], paddingHorizontal: space[200] }}>
-        <DateTag>September 28, 2026</DateTag>
-        {translating
-          ? <Notice action={{ label: 'Turn off', onPress: () => setTranslating(false) }}>This chat is now using secure service from Meta to translate text and voice notes.</Notice>
-          : <Notice action={{ label: 'Turn on', onPress: () => setTranslating(true) }}>Translation is now off for this chat. Messages show in their original language.</Notice>}
-        <Bubble>{incoming('Olá! Obrigado pelo interesse em nossos produtos. Como posso ajudar?', 'Hello! Thank you for your interest in our products. How can I help?', '10:14')}</Bubble>
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[200], paddingTop: space[800], paddingBottom: 80, paddingHorizontal: space[200] }}>
+        <DateTag>June 1, 2026</DateTag>
+        {on && <Notice action={learn}>This chat is now using secure service from Meta to translate text and voice notes.</Notice>}
+        {on && <Notice tone="warning" icon="padlock-plus-filled" action={learn}>Message and calls are end-to-end encrypted. Only people in the chat can read, listen to, or share them.</Notice>}
         <Bubble from="me">
-          <BubbleText>Hi Marcos, I’m Chidi from Lagos. I’m interested in buying green propolis in bulk.</BubbleText>
-          <BubbleFooter time="10:15" status="read" />
+          <BubbleText>{'Hello Marcos,\nHope you are doing great'}</BubbleText>
+          <BubbleFooter time="6:37" status="read" />
         </Bubble>
-        <Bubble reaction="👍">
-          <ReplyQuote name="You" text="I’m interested in buying green propolis in bulk." />
-          {incoming('Temos lotes de 500 kg, 1000 kg e 2000 kg. O preço atual é R$180/kg acima de 1000 kg.', 'We have batches of 500 kg, 1000 kg and 2000 kg. The current price is R$180/kg above 1000 kg.', '10:17')}
+        {on && <Notice tone="neutral" icon="chevron-double-right-outline" action={learn}>Translation quality improves using anonymized patterns never your message content.</Notice>}
+        <Bubble>{incoming('¡Estoy bien, gracias! ¿Y tú?', 'I’m good man thanks!\nWhat about you?', '7:12')}</Bubble>
+        <Bubble from="me">
+          <ReplyQuote name={marcos} text={babel === 'on' ? 'I’m good man thanks!\nWhat about you?' : '¡Estoy bien, gracias! ¿Y tú?'} />
+          <BubbleText>{'I found something totally crazy\nBro check this out 🤣'}</BubbleText>
+          <BubbleFooter time="7:18" status="read" />
         </Bubble>
-        <Bubble>
-          <VoiceMessage name="Marcos" length={9} time="10:18" state={translating ? 'ready' : 'none'} language="Portuguese" transcript="Se quiser, posso mandar uma amostra ainda esta semana." translation="If you like, I can send a sample this week." />
+        <Bubble from="me" grouped reaction="🤣"><BubbleHint icon="view-once-open-outline" time="7:20" status="read">Opened</BubbleHint></Bubble>
+        <Bubble reaction="😂">
+          <ReplyQuote name="You" text="Open" icon="view-once-open-outline" hint />
+          {incoming('¿Qué demonios es esto? 🤣🤣🤣', 'What the hell is this? 🤣🤣🤣', '7:25')}
+        </Bubble>
+        <Bubble grouped><BubbleHint icon="delete-outline" time="7:28">This message was deleted.</BubbleHint></Bubble>
+        <Bubble grouped>
+          <BubbleForwarded />
+          {incoming('¿Ulrich ya terminó con el trabajo?', 'Is Ulrich done with the work?', '7:30')}
+        </Bubble>
+        <Bubble grouped reaction="👍🏽">
+          <VoiceMessage name={marcos} source={people.marcos} length={90} time="7:37" heard state={loading ? 'loading' : on ? 'ready' : 'none'} language="Spanish" transcript="Espero que entiendas lo importante que es todo esto. Por favor, termínalo todo." translation="Hope you are understanding how important this whole thing is. Please do finish with everything." />
         </Bubble>
         {sent.map((text, i) => (
           <Bubble key={i} from="me" grouped={i > 0}>
             <BubbleText>{text}</BubbleText>
-            <BubbleFooter time="10:19" status="delivered" />
+            <BubbleFooter time="8:00" status="delivered" />
           </Bubble>
         ))}
       </ScrollView>
-      <View style={{ padding: space[150] }}>
-        <View style={{ position: 'absolute', right: 32, bottom: 93 }}><Fab tone="chat" label="Ask Meta AI" /></View>
-        <MessageInput onSend={text => setSent(list => [...list, text])} />
+      <View style={{ position: 'absolute', right: 0, bottom: 0, left: 0, pointerEvents: 'box-none' }}>
+        <Fade color={theme.surface.chatsBg} height={129} from={0.25} to={0.81} />
+        <View style={{ paddingHorizontal: space[150], paddingBottom: space[400] }}><MessageInput onSend={text => setSent(list => [...list, text])} /></View>
+        <View style={{ position: 'absolute', right: 14, bottom: 64 }}>
+          <Fab tone="babel" active={babel === 'asking'} label={on ? 'Turn off translation for this chat' : 'Translate this chat'} onPress={() => setBabel(on ? 'off' : 'asking')} />
+        </View>
       </View>
+      {babel === 'asking' && (
+        <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.darkOverlayBg }}>
+          <Dialog title="Turn on Translate with Babel?" cancel={{ label: 'Cancel', onPress: () => setBabel('off') }} confirm={{ label: 'Turn on', onPress: () => setBabel('loading') }}>All messages both text and voice notes will be automatically translated to English in this chat.</Dialog>
+        </View>
+      )}
     </View>
   )
 }
@@ -2843,9 +3013,9 @@ export function ChatScreen({ translating: startOn = true }: { translating?: bool
 The first screen: search, filters, chats, tabs.
 
 - Level: templates
-- Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64558 ("Individual chats", 5 variants)
+- Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-307886 ("Chat list", 1 variant)
 - Source: https://whatsapp-babel.vercel.app/native/ChatsScreen.tsx
-- Needs: BottomNav, ChatRow, Chip, Fab, SearchBar, Text, theme, TopBar, tokens
+- Needs: BottomNav, ChatRow, Chip, Fab, Fade, Menu, people, SearchBar, Text, theme, TopBar, tokens
 
 ### Use it
 
@@ -2872,62 +3042,86 @@ Do not ship the sample chats.
 ### Tokens
 
 - `theme.surface.outsideBg` is Mapped / Surface/Outside-bg in Figma
+- `theme.surface.messageBubbleFriendReplyBg` is Mapped / Surface/Message-Bubble-frend-Reply-bg in Figma
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 
 ### Source
 
 ```tsx
 import { useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { Pressable, ScrollView, View } from 'react-native'
 import { BottomNav } from './BottomNav'
 import { ChatRow, type ChatRowProps } from './ChatRow'
 import { Chip } from './Chip'
 import { Fab } from './Fab'
+import { Fade } from './Fade'
+import { Menu } from './Menu'
+import { people } from './people'
 import { SearchBar } from './SearchBar'
 import { Text } from './Text'
 import { useTheme } from './theme'
 import { TopBar } from './TopBar'
 import { space } from './tokens'
 
-type Chat = ChatRowProps & { group?: boolean }
+type Chat = ChatRowProps & { lists?: string[] }
+/* The list of the prototype. */
 const chats: Chat[] = [
-  { name: 'Marcos', preview: 'If you like, I can send a sample this week.', previewIcon: 'microphone-filled', time: '10:18', unread: 2 },
-  { name: 'Famille Douala', preview: 'Tantine: On mange à quelle heure ?', time: '09:59', unread: 14, mentioned: true, group: true },
-  { name: 'Amina', preview: 'Inshallah, see you on Sunday', time: '09:41', status: 'read' },
-  { name: 'Design crit', preview: 'Which bubble reads better?', previewIcon: 'poll-outline', time: '08:20', status: 'delivered', pinned: true, group: true },
-  { name: 'Chidi', preview: 'Photo', previewIcon: 'image-outline', time: 'Yesterday', status: 'sent' }
+  { name: 'Ulrich UiX ⚜️ (You)', source: people.ulrich, preview: 'Congratulations, your Tickets to Config2026, we are hoping to see you', previewIcon: 'image-filled', time: 'Yesterday', status: 'read', pinned: true, lists: ['Favorites'] },
+  { name: 'FOF Yaoundé 🎄', source: people.fofYaounde, community: 'Friends of Figma Yaoundé', by: 'you', preview: 'Guy’s I’m a speaker at Pycon, where I’m gonna be talking about design', previewIcon: 'image-filled', time: 'Yesterday', status: 'delivered', pinned: true, lists: ['Favorites', 'Mentors'] },
+  { name: 'World Cup 2026', source: people.worldCup, group: 'Official VAR Room 🍻⚽🔥', preview: 'OK!!!!!!! I need the VAR’s take RIGHT NOW', previewIcon: 'image-filled', time: '13:15', unread: 1200, mentioned: true },
+  { name: 'Marcos Enrique @Tesla AI', source: people.marcos, preview: 'Bien, hermano, 👍🏻 sigue con el increíble trabajo hasta ahora', previewIcon: 'document-filled', time: '13:00', unread: 2, lists: ['Projects 🛠️'] },
+  { name: 'Lacolloc Community', source: people.lacolloc, group: 'FOF Douala', preview: 'Serge reacted ✨ to “Guy’s I’m a speaker at Pycon”', time: '12:52', unread: 28 },
+  { name: 'La Grande Famille Nzuzi', source: people.nzuzi, by: 'Grandma Nzuzi', preview: 'Voice message (1:14)', previewIcon: 'microphone-filled', time: '10:30', unread: 20, lists: ['Favorites'] },
+  { name: 'MBOA Digital Hub', source: people.mboa, group: 'Marketing', preview: '🚨We are HIRING UX Designers', previewIcon: 'image-filled', time: '12:47', unread: 43, mentioned: true, lists: ['Projects 🛠️'] },
+  { name: 'Interaction Design Foundation (IxDF)', source: people.ixdf, group: 'Announcement', preview: 'This group was mentioned.', time: '11:42', unread: 340, mentioned: true, lists: ['Mentors'] },
+  { name: 'Y Combinator', source: people.yCombinator, group: 'YC@26', preview: 'Ghram reacted ✨ to “Updates on my project”', time: '11:30', unread: 468 }
 ]
-const filters = ['All', 'Unread', 'Groups']
+const filters: { name: string; count?: number }[] = [{ name: 'All' }, { name: 'Unread', count: 120 }, { name: 'Favorites', count: 3 }, { name: 'Projects 🛠️', count: 35 }, { name: 'Mentors', count: 10 }]
+const more = ['New group', 'New community', 'Broadcast lists', 'Linked devices', 'Starred', 'Read all', 'Settings']
 
 export function ChatsScreen({ onOpenChat }: { onOpenChat?: (name: string) => void }) {
   const theme = useTheme()
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState('chats')
-  const shown = chats.filter(chat => (filter === 'All' || (filter === 'Unread' && chat.unread) || (filter === 'Groups' && chat.group)) && chat.name.toLowerCase().includes(query.toLowerCase()))
+  const [menu, setMenu] = useState(false)
+  const shown = chats.filter(chat => (filter === 'All' || (filter === 'Unread' ? chat.unread : chat.lists?.includes(filter))) && chat.name.toLowerCase().includes(query.toLowerCase()))
   return (
     <View style={{ flex: 1, backgroundColor: theme.surface.outsideBg }}>
-      <TopBar kind="tab" title="WhatsApp Babel" actions={[{ icon: 'camera-outline', label: 'Camera' }, { icon: 'menu-line-vertical-outline', label: 'More' }]} />
-      <View style={{ gap: space[250], paddingHorizontal: space[300], paddingBottom: space[150] }}>
-        <SearchBar value={query} onChangeText={setQuery} />
-        <View style={{ flexDirection: 'row', gap: space[150] }}>{filters.map(name => <Chip key={name} label={name} selected={name === filter} onPress={() => setFilter(name)} />)}</View>
+      <View style={{ paddingBottom: space[300], borderBottomWidth: 1, borderColor: theme.surface.messageBubbleFriendReplyBg }}>
+        <TopBar kind="tab" title="WhatsApp" actions={[{ icon: 'camera-outline', label: 'Camera' }, { icon: 'menu-line-vertical-outline', label: 'More', onPress: () => setMenu(true) }]} />
+        <View style={{ paddingHorizontal: space[250] }}><SearchBar value={query} onChangeText={setQuery} /></View>
       </View>
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 90 }}>
-        {shown.map(({ group, ...chat }) => <ChatRow key={chat.name} {...chat} onPress={() => onOpenChat?.(chat.name)} />)}
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 110 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: space[150], alignItems: 'center', paddingTop: space[250], paddingBottom: space[400], paddingHorizontal: 13 }}>
+          {filters.map(({ name, count }) => <Chip key={name} label={name} count={count} selected={name === filter} onPress={() => setFilter(name)} />)}
+        </ScrollView>
+        {shown.map(({ lists, ...chat }) => <ChatRow key={chat.name} {...chat} onPress={() => onOpenChat?.(chat.name)} />)}
         {!shown.length && <Text color={theme.text.defaultOtherMainSecondary} style={{ textAlign: 'center', padding: space[800] }}>No chats here. Try another filter.</Text>}
       </ScrollView>
-      <View style={{ position: 'absolute', right: 16, bottom: 94 }}><Fab label="New chat" /></View>
-      <View style={{ position: 'absolute', left: 10, right: 10, bottom: 12 }}><BottomNav
-        active={tab}
-        onChange={setTab}
-        items={[
-          { id: 'chats', label: 'Chats', icon: 'chat-outline', activeIcon: 'chat-filled', badge: 16 },
-          { id: 'updates', label: 'Updates', icon: 'updates-outline', activeIcon: 'updates-filled' },
-          { id: 'communities', label: 'Communities', icon: 'user-groups-outline', activeIcon: 'user-groups-filled', badge: 'dot' },
-          { id: 'calls', label: 'Calls', icon: 'phone-outline', activeIcon: 'phone-filled', badge: 5 },
-          { id: 'you', label: 'You' }
-        ]}
-      /></View>
+      <Fade color={theme.surface.outsideBg} height={140} to={0.56} />
+      <View style={{ position: 'absolute', right: 13, bottom: 105, alignItems: 'center', gap: space[400] }}>
+        <Fab tone="meta" label="Ask Meta AI" />
+        <Fab label="New chat" />
+      </View>
+      <View style={{ position: 'absolute', left: 10, right: 10, bottom: 23 }}>
+        <BottomNav
+          active={tab}
+          onChange={setTab}
+          items={[
+            { id: 'chats', label: 'Chats', icon: 'chat-outline', activeIcon: 'chat-filled', badge: 120 },
+            { id: 'updates', label: 'Updates', icon: 'updates-outline', activeIcon: 'updates-filled' },
+            { id: 'communities', label: 'Communities', icon: 'user-groups-outline', activeIcon: 'user-groups-filled', badge: 'dot' },
+            { id: 'calls', label: 'Calls', icon: 'phone-outline', activeIcon: 'phone-filled', badge: 5 },
+            { id: 'you', label: 'You', source: people.ulrich }
+          ]}
+        />
+      </View>
+      {menu && (
+        <Pressable aria-label="Close the menu" onPress={() => setMenu(false)} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'flex-end', paddingTop: 44, paddingRight: 5 }}>
+          <View><Menu label="More" items={more.map(label => ({ label, fresh: label === 'Settings', onPress: () => setMenu(false) }))} /></View>
+        </Pressable>
+      )}
     </View>
   )
 }

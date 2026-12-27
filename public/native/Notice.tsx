@@ -10,7 +10,7 @@ export type NoticeProps = {
   /** Sits before the first word, like the lock on the encryption notice. */
   icon?: IconName
   children: string
-  action?: { label: string; onPress: () => void }
+  action?: { label: string; onPress?: () => void }
   onClose?: () => void
 }
 
@@ -23,7 +23,7 @@ export function Notice({ tone = 'info', icon, children, action, onClose }: Notic
       <Text variant="paragraph2Xs" color={color} style={{ flex: 1, textAlign: 'center' }}>
         {icon && <View style={{ width: 14, height: 10, transform: [{ translateY: 1.5 }] }}><Icon name={icon} size={12} color={color} /></View>}
         {children}
-        {action && <Text variant="text2XsSemiBold" role="button" color={color} onPress={action.onPress}>{' ' + action.label}</Text>}
+        {action && <Text variant={tone === 'warning' ? 'paragraph2Xs' : 'text2XsSemiBold'} role="button" color={color} onPress={action.onPress}>{' ' + action.label}</Text>}
       </Text>
       {onClose && <Pressable role="button" aria-label="Close" onPress={onClose} hitSlop={18}><Icon name="cross-outline" size={12} color={color} /></Pressable>}
     </View>

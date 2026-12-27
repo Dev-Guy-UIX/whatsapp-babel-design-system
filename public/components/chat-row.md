@@ -29,6 +29,9 @@ Do not let the preview take two lines.
 | source | `ImageSourcePropType` |  |  |
 | preview (required) | `string` |  |  |
 | previewIcon | `IconName` |  | Shows what kind of message the preview is: a photo, a voice message, a poll. |
+| by | `string` |  | Who wrote it, in a group. |
+| community | `string` |  | The community this group belongs to. |
+| group | `string` |  | For a community: the group the message is in. |
 | time (required) | `string` |  |  |
 | status | `Status` |  | Set when the last message is yours. |
 | unread | `number` | `0` |  |
@@ -39,12 +42,12 @@ Do not let the preview take two lines.
 ## Tokens
 
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
+- `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
 - `theme.surface.inputOutside` is Mapped / Surface/input-Outside in Figma
 - `theme.text.defaultOnColorBg` is Mapped / Text/Default/On-Color-bg in Figma
 - `theme.text.primaryDefault` is Mapped / Text/Primary/Default in Figma
-- `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
-- `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
+- `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
 
 ## Source
 
@@ -64,6 +67,12 @@ export type ChatRowProps = {
   preview: string
   /** Shows what kind of message the preview is: a photo, a voice message, a poll. */
   previewIcon?: IconName
+  /** Who wrote it, in a group. */
+  by?: string
+  /** The community this group belongs to. */
+  community?: string
+  /** For a community: the group the message is in. */
+  group?: string
   time: string
   /** Set when the last message is yours. */
   status?: Status
@@ -73,25 +82,38 @@ export type ChatRowProps = {
   onPress?: () => void
 }
 
-export function ChatRow({ name, source, preview, previewIcon, time, status, unread = 0, mentioned, pinned, onPress }: ChatRowProps) {
+export function ChatRow({ name, source, preview, previewIcon, by, community, group, time, status, unread = 0, mentioned, pinned, onPress }: ChatRowProps) {
   const theme = useTheme()
-  const quiet = theme.text.defaultOtherMainSecondary
+  const quiet = theme.text.defaultOtherMainSecondary, ink = theme.icon.defaultOtherMainSecondary
   return (
-    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[200], paddingVertical: space[200], paddingHorizontal: 11, backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
-      <Avatar name={name} source={source} />
+    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space[200], padding: space[250], backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
+      <Avatar name={name} source={source} community={Boolean(group)} nested={Boolean(community)} />
       <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+        {community && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+            <Text variant="paragraph2Xs" numberOfLines={1} color={quiet} style={{ flexShrink: 1 }}>{community}</Text>
+            <Icon name="chevron-right-outline" size={8} color={ink} />
+          </View>
+        )}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[200] }}>
           <Text variant="textXsSemiBold" numberOfLines={1} color={theme.text.defaultOnColorBg} style={{ flexShrink: 1 }}>{name}</Text>
           <Text variant="paragraph2Xs" color={unread ? theme.text.primaryDefault : quiet}>{time}</Text>
         </View>
         <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[150] }}>
           <View style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
-          {status && <MessageStatus status={status} />}
-          {previewIcon && <Icon name={previewIcon} size={12} color={theme.icon.defaultOtherMainSecondary} />}
-          <Text numberOfLines={1} color={quiet} style={{ flex: 1 }}>{preview}</Text>
+            {status && <MessageStatus status={status} />}
+            {group && (
+              <View style={{ maxWidth: '85%', flexDirection: 'row', alignItems: 'center', gap: space[200], marginRight: space[150] }}>
+                <Text numberOfLines={1} color={quiet} style={{ flexShrink: 1 }}>{group}</Text>
+                <Icon name="chevron-triangle-right-filled" size={10} color={ink} />
+              </View>
+            )}
+            {by && <Text numberOfLines={1} color={quiet}>{by}:</Text>}
+            {previewIcon && <View style={{ width: 15.6, alignItems: 'center' }}><Icon name={previewIcon} size={14} color={ink} /></View>}
+            <Text numberOfLines={1} color={quiet} style={{ flex: 1 }}>{preview}</Text>
           </View>
-          {pinned && <Icon name="pin-filled" size={14} color={theme.icon.defaultOtherMainSecondary} label="Pinned" />}
-          {unread > 0 && <CountBadge count={unread} mentioned={mentioned} />}
+          {pinned && <Icon name="pin-filled" size={16.7} color={ink} label="Pinned" />}
+          {unread > 0 && <CountBadge count={unread} mentioned={mentioned} opens={Boolean(group)} />}
         </View>
       </View>
     </Pressable>

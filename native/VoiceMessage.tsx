@@ -28,14 +28,16 @@ export type VoiceMessageProps = {
   transcript?: string
   translation?: string
   lowConfidence?: boolean
+  /** What to check when Babel is unsure, such as Hard to hear. */
+  reason?: string
   onRetry?: () => void
 }
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 const speeds = [1, 1.5, 2]
 
-/** The recording stays the real voice. What was heard comes first, then what it means. */
-export function VoiceMessage({ name, source, length, time, status, heard: startHeard = false, state = 'ready', language = 'French', transcript = '', translation = '', lowConfidence, onRetry }: VoiceMessageProps) {
+/** The recording stays the real voice. The translation comes first, and what was heard is one tap away. */
+export function VoiceMessage({ name, source, length, time, status, heard: startHeard = false, state = 'ready', language = 'French', transcript = '', translation = '', lowConfidence, reason, onRetry }: VoiceMessageProps) {
   const theme = useTheme()
   const me = useFrom() === 'me'
   const reduced = useReducedMotion()
@@ -43,7 +45,7 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
   const [played, setPlayed] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [at, setAt] = useState(0)
-  const [showingOriginal, setShowingOriginal] = useState(true)
+  const [showingOriginal, setShowingOriginal] = useState(false)
   const [useful, setUseful] = useState<boolean>()
   const fade = useRef(new Animated.Value(1)).current
   const heard = startHeard || played
@@ -101,15 +103,14 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
         </View>
         {face}
       </View>
-      <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[100], marginTop: state === 'none' ? -space[150] : space[100], paddingHorizontal: space[200] }}>
+      <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[100], marginTop: state === 'none' && me ? -space[150] : space[100], paddingHorizontal: space[200] }}>
         {state === 'loading' && <Spinner color={ink} />}
-        {state === 'failed' && <Icon name="exclamation-mark-circle-outline" size={11} color={ink} />}
+        {state === 'failed' && <Icon name="exclamation-mark-circle-outline" size={16} color={ink} label="No transcript" />}
         <View style={{ flex: 1, flexDirection: 'row' }}>
           {state === 'loading' && <Text variant="paragraph2Xs" color={quiet}>Transcribing...</Text>}
-          {state === 'ready' && <Text variant="paragraph2Xs" color={theme.text.primaryDefault}>{showingOriginal ? 'AI Transcription' : 'AI Translation'}</Text>}
-          {state === 'failed' && <Text variant="paragraph3Xs" role={onRetry ? 'button' : undefined} aria-label={onRetry ? 'Transcript unavailable. Try again' : undefined} onPress={onRetry} color={quiet}>Transcript unavailable</Text>}
+          {(state === 'ready' || (state === 'none' && !me)) && <Text variant="paragraph2Xs" color={theme.text.primaryDefault}>AI Transcription</Text>}
         </View>
-        {state !== 'none' && <LanguageBadge language={language} showingOriginal={state === 'ready' && !showingOriginal} lowConfidence={state === 'ready' && lowConfidence} onPress={state === 'ready' ? swap : undefined} />}
+        {state !== 'none' && <LanguageBadge language={language} loading={state === 'loading'} showingOriginal={state === 'ready' && showingOriginal} lowConfidence={lowConfidence || state === 'failed'} reason={state === 'failed' ? 'Translation unavailable' : reason} onPress={state === 'ready' ? swap : state === 'failed' ? onRetry : undefined} />}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
           <Text variant="paragraph2Xs" color={quiet}>{time}</Text>
           {status && <MessageStatus status={status} />}
@@ -118,7 +119,7 @@ export function VoiceMessage({ name, source, length, time, status, heard: startH
       {state === 'loading' && <View style={{ paddingHorizontal: space[250], paddingBottom: space[100] }}><Skeleton lines={3} last="64%" from={me ? 'me' : 'friend'} width={229} /></View>}
       {state === 'ready' && (
         <View style={{ gap: space[100], paddingTop: space[100], paddingHorizontal: space[250] }}>
-          <Animated.View style={{ opacity: fade }}><Text color={quiet}>“{showingOriginal ? transcript : translation}”</Text></Animated.View>
+          <Animated.View style={{ opacity: fade }}><Text color={quiet}>"{showingOriginal || !translation ? transcript : translation}"</Text></Animated.View>
           {useful === undefined
             ? <Text variant="paragraph2Xs" color={quiet}>
                 Was this transcript <Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(true)}>useful</Text> or <Text variant="paragraph2Xs" role="button" color={theme.text.primaryDefault} onPress={() => setUseful(false)}>not useful</Text>?

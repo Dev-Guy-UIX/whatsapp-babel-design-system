@@ -1,7 +1,7 @@
 import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import { LanguageBadge, type LanguageBadgeProps } from './LanguageBadge'
 import { MessageStatus, type Status } from './MessageStatus'
 import { ReactionPill } from './Reactions'
@@ -73,6 +73,34 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, onRe
 export function BubbleText({ children }: { children: ReactNode }) {
   const me = useFrom() === 'me', led = useContext(LedContext)
   return <Text style={{ paddingTop: me && led ? space[50] : space[100], paddingLeft: led ? space[200] : me ? space[250] : space[400], paddingRight: space[700] }}>{children}</Text>
+}
+
+/** A message with nothing to read: opened once, or deleted. The time sits on the same line. */
+export function BubbleHint({ icon, children, time, status }: { icon: IconName; children: string; time: string; status?: Status }) {
+  const theme = useTheme()
+  return (
+    <View style={{ paddingTop: useFrom() === 'me' ? space[50] : space[100], paddingLeft: space[150], paddingRight: space[200] }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50], paddingRight: status ? 48 : 36 }}>
+        <Icon name={icon} size={18} color={theme.icon.defaultOtherMainSecondary} />
+        <Text color={theme.text.defaultOtherMainSecondary} style={{ fontStyle: 'italic' }}>{children}</Text>
+      </View>
+      <View style={{ alignSelf: 'flex-end', minHeight: 12, marginTop: -space[200], flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+        <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{time}</Text>
+        {status && <MessageStatus status={status} />}
+      </View>
+    </View>
+  )
+}
+
+/** The line above a message that came from another chat. */
+export function BubbleForwarded() {
+  const theme = useTheme()
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[75], paddingTop: space[100], paddingLeft: 14 }}>
+      <Icon name="arrow-double-top-right-outline" size={16} color={theme.icon.defaultOtherMainSecondary} />
+      <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary} style={{ fontStyle: 'italic' }}>Forwarded</Text>
+    </View>
+  )
 }
 
 export type BubbleFooterProps = {
