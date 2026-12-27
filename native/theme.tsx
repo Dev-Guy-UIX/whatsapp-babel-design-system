@@ -4,7 +4,7 @@ import { themes, type Brand, type Mode, type Theme } from './tokens'
 const ThemeContext = createContext<Theme>(themes.main.light)
 
 type ThemeProviderProps = {
-  /** The Alias mode in Figma: main is green, rose is Theme 2. */
+  /** The Alias mode in Figma: main is green, rose is Theme 2 (pink), blue is Theme 3. */
   brand?: Brand
   /** The Mapped mode in Figma. */
   mode?: Mode

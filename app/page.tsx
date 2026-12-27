@@ -31,7 +31,7 @@ export default function Home() {
       </section>
       <section>
         <h2>Change the theme once, everywhere</h2>
-        <p>Every color passes through four steps. Going from green to pink moves one of them, dark mode moves another. Try both and look around: this page is wearing the tokens too.</p>
+        <p>Every color passes through four steps. Going from green to pink or blue moves one of them, dark mode moves another. Try them and look around: this page is wearing the tokens too.</p>
         <Tracer compact tokens={colors.filter(t => start.includes(t.code))} start={start[0]} />
         <p><Link className="more" href="/foundations/tokens">How the tokens work</Link></p>
       </section>

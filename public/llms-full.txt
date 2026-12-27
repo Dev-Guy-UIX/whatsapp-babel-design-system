@@ -457,7 +457,7 @@ export function Toggle({ value, onValueChange, label, disabled }: ToggleProps) {
 
 ## TextButton
 
-The quiet green button used in dialogs and under message cards.
+The quiet button in the theme color, used in dialogs and under message cards.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4141-22829 ("Button", 1 variant)
@@ -1270,7 +1270,7 @@ Do not quote more than two lines.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| name (required) | `string` |  | Who wrote the message being answered. You is green, everyone else is violet. |
+| name (required) | `string` |  | Who wrote the message being answered. You takes the theme color, everyone else the second color. |
 | text (required) | `string` |  |  |
 | icon | `IconName` |  |  |
 | hint | `boolean` |  | The message has no words of its own, such as a photo to open once. |
@@ -1301,7 +1301,7 @@ import { useTheme } from './theme'
 import { radius, space } from './tokens'
 
 export type ReplyQuoteProps = {
-  /** Who wrote the message being answered. You is green, everyone else is violet. */
+  /** Who wrote the message being answered. You takes the theme color, everyone else the second color. */
   name: string
   text: string
   icon?: IconName
@@ -2339,7 +2339,7 @@ export type MenuItem = {
   label: string
   /** Before the words. For the actions of a message, not for the three dots. */
   icon?: IconName
-  /** A green dot: something new is in there. */
+  /** A dot in the theme color: something new is in there. */
   fresh?: boolean
   /** Draws a line above, to set the last action apart. */
   separated?: boolean

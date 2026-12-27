@@ -4,7 +4,7 @@ import type { Traced } from '@/components/tracer'
 type Data = {
   mapped: (Traced & { group: string })[]
   brand: { name: string; value: string }[]
-  alias: { name: string; main: string; rose: string }[]
+  alias: { name: string; main: string; rose: string; blue: string }[]
   responsive: { name: string; points: string; value: number }[]
   type: { name: string; code: string; fontSize: number; lineHeight: number; fontWeight: string; letterSpacing: number }[]
   shadow: { name: string; code: string; css: string }[]

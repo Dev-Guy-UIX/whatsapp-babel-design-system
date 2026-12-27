@@ -6,7 +6,7 @@ Every component page has a plain markdown version: add `.md` to its address.
 
 ## Start here
 
-- [Design tokens](https://whatsapp-babel.vercel.app/tokens.json): all 830 Figma variables with their modes, in the W3C format
+- [Design tokens](https://whatsapp-babel.vercel.app/tokens.json): all 840 Figma variables with their modes, in the W3C format
 - [Everything in one file](https://whatsapp-babel.vercel.app/llms-full.txt)
 - [All React Native files](https://whatsapp-babel.vercel.app/whatsapp-babel-native.zip)
 - [Figma file](https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study)
@@ -32,7 +32,7 @@ Every component page has a plain markdown version: add `.md` to its address.
 - [CountBadge](https://whatsapp-babel.vercel.app/components/count-badge.md): How many messages wait for you, and whether one of them names you.
 - [Chip](https://whatsapp-babel.vercel.app/components/chip.md): Filters a list in place.
 - [Toggle](https://whatsapp-babel.vercel.app/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
-- [TextButton](https://whatsapp-babel.vercel.app/components/text-button.md): The quiet green button used in dialogs and under message cards.
+- [TextButton](https://whatsapp-babel.vercel.app/components/text-button.md): The quiet button in the theme color, used in dialogs and under message cards.
 - [Fab](https://whatsapp-babel.vercel.app/components/fab.md): Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
 - [MessageStatus](https://whatsapp-babel.vercel.app/components/message-status.md): Sending, sent, delivered, read.
 - [LanguageBadge](https://whatsapp-babel.vercel.app/components/language-badge.md): Says that a message was translated, from which language, and brings back the original.

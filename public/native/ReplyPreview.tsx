@@ -27,7 +27,7 @@ export function ReplyPreview({ reply, onClose }: { reply: ReplyTo; onClose?: () 
           </View>
         </View>
         <Pressable role="button" aria-label="Stop answering this message" onPress={onClose} hitSlop={16} style={{ position: 'absolute', top: 6, right: 8, width: 14, height: 14, borderRadius: 7, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.icon.defaultClose }}>
-          <Icon name="cross-outline" size={8} color={theme.icon.defaultTertiary} />
+          <Icon name="cross-outline" size={8} color={theme.icon.defaultSecondary} />
         </Pressable>
       </View>
     </Animated.View>

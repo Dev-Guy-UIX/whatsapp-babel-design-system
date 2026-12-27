@@ -6,7 +6,7 @@ import { useTheme } from './theme'
 import { radius, space } from './tokens'
 
 export type ReplyQuoteProps = {
-  /** Who wrote the message being answered. You is green, everyone else is violet. */
+  /** Who wrote the message being answered. You takes the theme color, everyone else the second color. */
   name: string
   text: string
   icon?: IconName

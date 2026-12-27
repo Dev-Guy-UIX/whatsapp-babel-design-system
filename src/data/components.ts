@@ -39,7 +39,7 @@ export const components: ComponentDoc[] = [
     finding: 'Five people pressed and held every single message to translate it and found it tiring. One switch per chat replaced all of that.',
     usage: `<Toggle label="Translate this chat" value={on} onValueChange={setOn} />` },
   { slug: 'text-button', name: 'TextButton', file: 'TextButton', level: 'atoms', figma: { node: '4141:22829', name: 'Button', variants: 1 },
-    summary: 'The quiet green button used in dialogs and under message cards.', use: 'Start with a verb: Respond, View votes, Try again.', avoid: 'Do not write OK when you can say what happens.',
+    summary: 'The quiet button in the theme color, used in dialogs and under message cards.', use: 'Start with a verb: Respond, View votes, Try again.', avoid: 'Do not write OK when you can say what happens.',
     usage: `<TextButton label="Try again" onPress={retry} />` },
   { slug: 'fab', name: 'Fab', file: 'Fab', level: 'atoms', figma: { node: '4191:64271', name: 'Main FAB', variants: 1 },
     summary: 'Three floating buttons: start a chat, ask Meta AI, and turn on Babel.', use: 'main and meta go in the list of chats. babel goes inside a chat, 8 above the send button.', avoid: 'Do not put Meta AI inside a chat. That place belongs to Babel.',

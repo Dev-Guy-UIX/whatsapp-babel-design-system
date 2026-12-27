@@ -52,6 +52,7 @@ kbd { padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line) }
 .theme-button > i { width: 16px; height: 16px; border-radius: 50%; background: var(--brand) }
 #theme-panel { position: fixed; inset: 72px 20px auto auto; width: min(316px, calc(100vw - 16px)); max-height: calc(100dvh - 84px); overflow: auto; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 60px -20px #0007 }
 #theme-panel fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; padding: 0; border: 0; min-width: 0 }
+#theme-panel .theme-colors { grid-template-columns: repeat(3, 1fr) }
 #theme-panel legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600 }
 #theme-panel p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--quiet) }
 .theme-choice { display: block; cursor: pointer }
@@ -266,7 +267,7 @@ fieldset .segments { border-radius: 19px }
 .icon-grid .fine path { stroke: var(--border-defaultMain); stroke-width: .03; opacity: .8 }
 .icon-grid .keys { fill: none; stroke: #e0428a; stroke-width: .05; opacity: .75 }
 .icon-grid .outline path { fill: color-mix(in srgb, var(--brand) 16%, transparent); stroke: var(--brand); stroke-width: .12 }
-.looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
 .looks figure { background: var(--surface-chatsBg); color: var(--ink); border-radius: 0 20px 20px 20px; padding: 20px 16px 14px; box-shadow: inset 0 0 0 1px var(--line) }
 .looks div { display: grid; gap: 8px }
 .looks i, .looks b { height: 34px; width: 74%; border-radius: 0 12px 12px 12px; background: var(--surface-messageBubbleFriendBg) }

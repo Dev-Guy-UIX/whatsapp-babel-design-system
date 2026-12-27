@@ -145,5 +145,5 @@ write('public/whatsapp-babel-native.zip', Buffer.concat([...local, directory, u3
 
 /* ---------- the site wears the same tokens ---------- */
 const variable = code => '--' + code.replace('.', '-')
-write('app/theme.css', ['main', 'rose'].flatMap(brand => ['light', 'dark'].map(mode => `${brand === 'main' && mode === 'light' ? ':root,' : ''}[data-brand='${brand}'][data-mode='${mode}'] {${mode === 'dark' ? 'color-scheme:dark;' : 'color-scheme:light;'}${tokens.mapped.map(t => `${variable(t.code)}:${t.values[`${brand}.${mode}`]}`).join(';')}}`)).join('\n') + '\n')
+write('app/theme.css', ['main', 'rose', 'blue'].flatMap(brand => ['light', 'dark'].map(mode => `${brand === 'main' && mode === 'light' ? ':root,' : ''}[data-brand='${brand}'][data-mode='${mode}'] {${mode === 'dark' ? 'color-scheme:dark;' : 'color-scheme:light;'}${tokens.mapped.map(t => `${variable(t.code)}:${t.values[`${brand}.${mode}`]}`).join(';')}}`)).join('\n') + '\n')
 console.log(`Documented ${components.length} components from ${files.length} files`)
