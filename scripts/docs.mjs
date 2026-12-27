@@ -126,7 +126,7 @@ ${catalog}
 `)
 write('public/llms-full.txt', `# WhatsApp Babel Design System\n\n> ${about}\n\n## Rules\n\n${rules}\n\n${components.map(c => markdown(c).replace(/^#/gm, '##')).join('\n---\n\n')}`)
 
-const key = code => { const t = colors.get(code); if (!t) throw Error('Unknown token ' + code); return [`\`theme.${code}\``, t.name, t.values['main.light'], t.values['main.dark'], t.values['rose.light']] }
+const key = code => { const t = colors.get(code); if (!t) throw Error('Unknown token ' + code); return [`\`theme.${code}\``, t.name, t.values['main.light'], t.values['main.dark'], t.values['rose.light'], t.values['blue.light']] }
 write('public/skill/SKILL.md', `---
 name: whatsapp-babel-design-system
 description: Build Android chat interfaces in React Native with the WhatsApp Babel design system. Use when creating or editing screens, message bubbles, translation or voice message UI, or when turning a frame of the WhatsApp Babel Figma file into code.
@@ -150,7 +150,7 @@ ${rules}
 
 A Figma name like \`Surface/Primary/Default-outside-tag\` becomes \`theme.surface.primaryDefaultOutsideTag\`: the group first, then the rest in camel case. Spelling mistakes in Figma are corrected in code (Defult is Default, fried is Friend, Tetiary is Tertiary). The full list is in \`${site}/tokens.json\`.
 
-${table([['Token', 'Figma', 'Light', 'Dark', 'Theme 2, light'], ['---', '---', '---', '---', '---'], ...['surface.primaryMessageBubbleMeBg', 'surface.messageBubbleFriendBg', 'surface.primaryDefault', 'surface.outsideBg', 'surface.chatsBg', 'text.defaultMainText', 'text.defaultOtherMainSecondary', 'text.primaryDefault', 'icon.primaryBlue'].map(key)])}
+${table([['Token', 'Figma', 'Light', 'Dark', 'Theme 2, light', 'Theme 3, light'], ['---', '---', '---', '---', '---', '---'], ...['surface.primaryMessageBubbleMeBg', 'surface.messageBubbleFriendBg', 'surface.primaryDefault', 'surface.outsideBg', 'surface.chatsBg', 'text.defaultMainText', 'text.defaultOtherMainSecondary', 'text.primaryDefault', 'icon.primaryBlue'].map(key)])}
 
 ## Catalog
 
@@ -158,7 +158,7 @@ ${catalog}
 
 ## Check your work
 
-- Switch \`ThemeProvider\` between \`brand="main"\` and \`brand="rose"\`, and between \`mode="light"\` and \`mode="dark"\`. Nothing should keep its old color.
+- Switch \`ThemeProvider\` between \`brand="main"\` (green), \`brand="rose"\` (pink) and \`brand="blue"\`, and between \`mode="light"\` and \`mode="dark"\`. Nothing should keep its old color.
 - Make the text twice as long. Nothing should be cut.
 - Read the screen with TalkBack.
 `)
@@ -183,5 +183,5 @@ write('public/whatsapp-babel-native.zip', Buffer.concat([...local, directory, u3
 
 /* ---------- the site wears the same tokens ---------- */
 const variable = code => '--' + code.replace('.', '-')
-write('app/theme.css', ['main', 'rose'].flatMap(brand => ['light', 'dark'].map(mode => `${brand === 'main' && mode === 'light' ? ':root,' : ''}[data-brand='${brand}'][data-mode='${mode}'] {${mode === 'dark' ? 'color-scheme:dark;' : 'color-scheme:light;'}${tokens.mapped.map(t => `${variable(t.code)}:${t.values[`${brand}.${mode}`]}`).join(';')}}`)).join('\n') + '\n')
+write('app/theme.css', ['main', 'rose', 'blue'].flatMap(brand => ['light', 'dark'].map(mode => `${brand === 'main' && mode === 'light' ? ':root,' : ''}[data-brand='${brand}'][data-mode='${mode}'] {${mode === 'dark' ? 'color-scheme:dark;' : 'color-scheme:light;'}${tokens.mapped.map(t => `${variable(t.code)}:${t.values[`${brand}.${mode}`]}`).join(';')}}`)).join('\n') + '\n')
 console.log(`Documented ${components.length} components from ${files.length} files`)

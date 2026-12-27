@@ -28,17 +28,17 @@ An independent design study by Ulrich UiX that adds translation to WhatsApp on A
 
 A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.primaryDefaultOutsideTag`: the group first, then the rest in camel case. Spelling mistakes in Figma are corrected in code (Defult is Default, fried is Friend, Tetiary is Tertiary). The full list is in `https://whatsapp-babel.vercel.app/tokens.json`.
 
-| Token | Figma | Light | Dark | Theme 2, light |
-| --- | --- | --- | --- | --- |
-| `theme.surface.primaryMessageBubbleMeBg` | Surface/Primary/Message-Bubble-me-bg | #d8fdd2 | #134d37 | #facce5 |
-| `theme.surface.messageBubbleFriendBg` | Surface/Message-Bubble-fried-bg | #ffffff | #1f272a | #ffffff |
-| `theme.surface.primaryDefault` | Surface/Primary/Defult | #1dab60 | #25be64 | #b80066 |
-| `theme.surface.outsideBg` | Surface/Outside-bg | #ffffff | #0b1014 | #ffffff |
-| `theme.surface.chatsBg` | Surface/Chats-BG | #f5f2eb | #13181c | #f5ebf1 |
-| `theme.text.defaultMainText` | Text/Default/Main-Text | #0b1014 | #e2e8ea | #110d0f |
-| `theme.text.defaultOtherMainSecondary` | Text/Default/other-main-Secondary | #6d7779 | #929ea2 | #64505b |
-| `theme.text.primaryDefault` | Text/Primary/Default | #1dab60 | #25be64 | #b80066 |
-| `theme.icon.primaryBlue` | Icon/Primary/Blue | #1a78dc | #1a78dc | #1a78dc |
+| Token | Figma | Light | Dark | Theme 2, light | Theme 3, light |
+| --- | --- | --- | --- | --- | --- |
+| `theme.surface.primaryMessageBubbleMeBg` | Surface/Primary/Message-Bubble-me-bg | #d8fdd2 | #134d37 | #facce5 | #d5e6fe |
+| `theme.surface.messageBubbleFriendBg` | Surface/Message-Bubble-fried-bg | #ffffff | #1f272a | #ffffff | #ffffff |
+| `theme.surface.primaryDefault` | Surface/Primary/Defult | #1dab60 | #25be64 | #b80066 | #0064e0 |
+| `theme.surface.outsideBg` | Surface/Outside-bg | #ffffff | #0b1014 | #ffffff | #ffffff |
+| `theme.surface.chatsBg` | Surface/Chats-BG | #f5f2eb | #13181c | #f5ebf1 | #f5f2eb |
+| `theme.text.defaultMainText` | Text/Default/Main-Text | #0b1014 | #e2e8ea | #110d0f | #0b1014 |
+| `theme.text.defaultOtherMainSecondary` | Text/Default/other-main-Secondary | #6d7779 | #929ea2 | #64505b | #6d7779 |
+| `theme.text.primaryDefault` | Text/Primary/Default | #1dab60 | #25be64 | #b80066 | #0064e0 |
+| `theme.icon.primaryBlue` | Icon/Primary/Blue | #1a78dc | #1a78dc | #1a78dc | #1a78dc |
 
 ## Catalog
 
@@ -49,7 +49,7 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 - [CountBadge](https://whatsapp-babel.vercel.app/components/count-badge.md): How many messages wait for you, and whether one of them names you.
 - [Chip](https://whatsapp-babel.vercel.app/components/chip.md): Filters a list in place.
 - [Toggle](https://whatsapp-babel.vercel.app/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
-- [TextButton](https://whatsapp-babel.vercel.app/components/text-button.md): The quiet green button used in dialogs and under message cards.
+- [TextButton](https://whatsapp-babel.vercel.app/components/text-button.md): The quiet button in the theme color, used in dialogs and under message cards.
 - [Fab](https://whatsapp-babel.vercel.app/components/fab.md): Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
 - [MessageStatus](https://whatsapp-babel.vercel.app/components/message-status.md): Sending, sent, delivered, read.
 - [LanguageBadge](https://whatsapp-babel.vercel.app/components/language-badge.md): Says that a message was translated, from which language, and brings back the original.
@@ -86,6 +86,6 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 
 ## Check your work
 
-- Switch `ThemeProvider` between `brand="main"` and `brand="rose"`, and between `mode="light"` and `mode="dark"`. Nothing should keep its old color.
+- Switch `ThemeProvider` between `brand="main"` (green), `brand="rose"` (pink) and `brand="blue"`, and between `mode="light"` and `mode="dark"`. Nothing should keep its old color.
 - Make the text twice as long. Nothing should be cut.
 - Read the screen with TalkBack.

@@ -14,7 +14,7 @@ export function Tracer({ tokens, start, compact }: { tokens: Traced[]; start: st
   const groups = useMemo(() => Object.groupBy(tokens, t => t.code.split('.')[0]), [tokens])
   const steps = [
     { title: 'Brand', text: base ? short(base) : 'Not used', note: base ? value : 'This one skips the palette' },
-    { title: 'Alias', text: alias ? short(alias) : 'Not used', note: alias ? brand === 'main' ? 'Main theme (green)' : 'Theme 2 (pink)' : 'Written straight into the next step' },
+    { title: 'Alias', text: alias ? short(alias) : 'Not used', note: alias ? { main: 'Main theme (green)', rose: 'Theme 2 (pink)', blue: 'Theme 3 (blue)' }[brand] : 'Written straight into the next step' },
     { title: 'Mapped', text: token.name.split('/').slice(1).join(' / '), note: mode === 'light' ? 'Light mode' : 'Dark mode' },
     { title: 'Your code', text: `theme.${token.code}`, note: value }
   ]

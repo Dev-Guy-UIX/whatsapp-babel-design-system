@@ -303,3 +303,5 @@ Font/Roboto/Weight/Bold=Bold
 Font/Roboto/Weight/ExtraBold=Extra-Bold
 Font/Roboto/Weight/SemiBold=Semi-Bold
 Font/Roboto 2/Weight/ExtraBold=Extra-Bold
+Colors/Blue/150=#c6ddfe
+Colors/Blue/850=#0e2a50

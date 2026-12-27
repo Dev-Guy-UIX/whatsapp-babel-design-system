@@ -1,6 +1,7 @@
 'use client'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Wallpaper } from '@/native/Wallpaper'
+import type { Brand } from '@/native/tokens'
 import { figmaLink } from '@/src/data/components'
 import { Copy } from './copy'
 import { codeFor, demos, type Control, type Value, type Values } from './demos'
@@ -42,7 +43,7 @@ export function Playground({ slug, name, node, figmaName, variants, source, sour
   const [values, setValues] = useState(start)
   const [tab, setTab] = useState<'use' | 'source' | 'figma'>('use')
   const siteBrand = useBrand(), siteMode = useMode()
-  const [brand, setBrand] = useState<'main' | 'rose'>(), [mode, setMode] = useState<'light' | 'dark'>()
+  const [brand, setBrand] = useState<Brand>(), [mode, setMode] = useState<'light' | 'dark'>()
   const set = (prop: string, value: Value) => setValues(old => ({ ...old, [prop]: value }))
   const code = demo.controls.length ? codeFor(slug, name, values) : usage
   const b = brand ?? siteBrand, m = mode ?? siteMode
