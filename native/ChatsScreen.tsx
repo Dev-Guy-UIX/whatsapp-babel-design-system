@@ -13,9 +13,9 @@ import { useTheme } from './theme'
 import { TopBar } from './TopBar'
 import { space } from './tokens'
 
-type Chat = ChatRowProps & { lists?: string[] }
+export type Chat = ChatRowProps & { lists?: string[] }
 /* The list of the prototype. */
-const chats: Chat[] = [
+export const sampleChats: Chat[] = [
   { name: 'Ulrich UiX ⚜️ (You)', source: people.ulrich, preview: 'Congratulations, your Tickets to Config2026, we are hoping to see you', previewIcon: 'image-filled', time: 'Yesterday', status: 'read', pinned: true, lists: ['Favorites'] },
   { name: 'FOF Yaoundé 🎄', source: people.fofYaounde, community: 'Friends of Figma Yaoundé', by: 'you', preview: 'Guy’s I’m a speaker at Pycon, where I’m gonna be talking about design', previewIcon: 'image-filled', time: 'Yesterday', status: 'delivered', pinned: true, lists: ['Favorites', 'Mentors'] },
   { name: 'World Cup 2026', source: people.worldCup, group: 'Official VAR Room 🍻⚽🔥', preview: 'OK!!!!!!! I need the VAR’s take RIGHT NOW', previewIcon: 'image-filled', time: '13:15', unread: 1200, mentioned: true },
@@ -29,7 +29,14 @@ const chats: Chat[] = [
 const filters: { name: string; count?: number }[] = [{ name: 'All' }, { name: 'Unread', count: 120 }, { name: 'Favorites', count: 3 }, { name: 'Projects 🛠️', count: 35 }, { name: 'Mentors', count: 10 }]
 const more = ['New group', 'New community', 'Broadcast lists', 'Linked devices', 'Starred', 'Read all', 'Settings']
 
-export function ChatsScreen({ onOpenChat }: { onOpenChat?: (name: string) => void }) {
+export type ChatsScreenProps = {
+  chats?: Chat[]
+  onOpenChat?: (name: string) => void
+  /** Settings, in the menu of the three dots. */
+  onSettings?: () => void
+}
+
+export function ChatsScreen({ chats = sampleChats, onOpenChat, onSettings }: ChatsScreenProps) {
   const theme = useTheme()
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
@@ -69,7 +76,7 @@ export function ChatsScreen({ onOpenChat }: { onOpenChat?: (name: string) => voi
       </View>
       {menu && (
         <Pressable aria-label="Close the menu" onPress={() => setMenu(false)} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'flex-end', paddingTop: 44, paddingRight: 5 }}>
-          <View><Menu label="More" items={more.map(label => ({ label, fresh: label === 'Settings', onPress: () => setMenu(false) }))} /></View>
+          <View><Menu label="More" items={more.map(label => ({ label, fresh: label === 'Settings', onPress: () => { setMenu(false); if (label === 'Settings') onSettings?.() } }))} /></View>
         </Pressable>
       )}
     </View>

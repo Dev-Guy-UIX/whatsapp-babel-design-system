@@ -68,7 +68,7 @@ Do not make a new card for a new kind of file.
 import type { ReactNode } from 'react'
 import { Image, Pressable, View, type ImageSourcePropType } from 'react-native'
 import { Avatar } from './Avatar'
-import { useFrom } from './Bubble'
+import { useFrom, useHold } from './Bubble'
 import { Icon, type IconName } from './Icon'
 import { Text } from './Text'
 import { TextButton } from './TextButton'
@@ -98,6 +98,7 @@ export type AttachmentProps = {
 /** One card for documents, links, calls, events and contacts. In Figma these are nine separate types. */
 export function Attachment({ icon, image, title, details = [], description, link, contact, actions = [], width, onPress, children }: AttachmentProps) {
   const theme = useTheme()
+  const hold = useHold()
   const me = useFrom() === 'me'
   const quiet = theme.text.defaultOtherMainSecondary
   /* An event is a rounded card inside the bubble. Everything else reaches the edges. */
@@ -113,13 +114,13 @@ export function Attachment({ icon, image, title, details = [], description, link
   return (
     <View style={{ width: width ?? (contact ? 250 : link ? 236 : event ? 226 : image ? 164 : 144), maxWidth: '100%', marginBottom: actions.length ? -space[100] : 0 }}>
       {contact ? (
-        <Pressable role="button" onPress={onPress} disabled={!onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: space[200], paddingTop: space[200], paddingHorizontal: space[200] }}>
+        <Pressable role="button" onPress={onPress} {...hold} style={{ flexDirection: 'row', alignItems: 'center', gap: space[200], paddingTop: space[200], paddingHorizontal: space[200] }}>
           <Avatar name={title} source={image} size={48} />
           <Text variant="paragraphMd" numberOfLines={1} style={{ flex: 1 }}>{title}</Text>
           <Icon name="chevron-right-outline" size={12} color={theme.icon.defaultSecondary} />
         </Pressable>
       ) : (
-        <Pressable role="button" onPress={onPress} disabled={!onPress} style={{ margin: event ? space[100] : 0, borderRadius: event ? radius[800] : 0, borderTopRightRadius: event || !me ? radius[event ? 800 : 1000] : 0, borderTopLeftRadius: event || me ? radius[event ? 800 : 1000] : 0, overflow: 'hidden', flexDirection: link ? 'row' : 'column', backgroundColor: card }}>
+        <Pressable role="button" onPress={onPress} {...hold} style={{ margin: event ? space[100] : 0, borderRadius: event ? radius[800] : 0, borderTopRightRadius: event || !me ? radius[event ? 800 : 1000] : 0, borderTopLeftRadius: event || me ? radius[event ? 800 : 1000] : 0, overflow: 'hidden', flexDirection: link ? 'row' : 'column', backgroundColor: card }}>
           {image && <Image source={image} resizeMode="cover" style={link ? { width: 64, minHeight: 62 } : { width: '100%', height: 68 }} />}
           <View style={{ flexGrow: 1, flexShrink: 1, flexDirection: 'row', alignItems: event ? 'flex-start' : 'center', gap: event ? space[150] : space[200], paddingTop: space[200], paddingBottom: icon ? space[200] : space[100], paddingHorizontal: icon ? space[200] : space[150] }}>
             {icon && (

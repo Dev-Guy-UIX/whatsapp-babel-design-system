@@ -6,7 +6,7 @@ import { useTheme } from './theme'
 export type AvatarProps = {
   name: string
   source?: ImageSourcePropType
-  size?: 24 | 32 | 40 | 45 | 48
+  size?: 20 | 24 | 32 | 40 | 45 | 48 | 72
   /** The ring that says Babel is on for this chat. Only in the top bar. */
   babel?: boolean
   /** A community: a rounded picture on top of two cards. */

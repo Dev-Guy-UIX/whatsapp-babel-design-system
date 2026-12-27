@@ -233,6 +233,7 @@ fieldset .segments { border-radius: 19px }
 .sample-card h3 { margin-top: 14px }
 .sample-card h3 a { color: var(--ink); text-decoration: none }
 .sample-card h3 a:hover { text-decoration: underline }
+.phone-in textarea:focus-visible, .stage textarea:focus-visible, .run textarea:focus-visible, .play textarea:focus-visible { outline: 0 }
 .phone-in *, .mini *, .stage.screen * { scrollbar-width: none }
 .sample-live { height: 290px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; border-radius: 0 22px 22px 22px; background: var(--soft); overflow: hidden }
 .chat .sample-live { background: var(--surface-chatsBg); align-items: stretch; padding: 16px 8px }
@@ -320,6 +321,105 @@ fieldset .segments { border-radius: 19px }
 .search li[aria-selected='true'] { background: var(--brand-soft); color: var(--brand-ink) }
 .search small { opacity: .75; font-size: 14px }
 .search p { padding: 28px; color: var(--quiet) }
+
+/* ---------- try babel ---------- */
+.new { margin-left: 8px; padding: 1px 9px; border-radius: 0 9px 9px 9px; background: var(--brand); color: var(--text-primaryOnColor); font-size: 12px; font-weight: 600; font-style: normal; line-height: 18px }
+.try-page { gap: 24px }
+.try-side { display: grid; gap: 18px }
+.try-head { display: grid; gap: 6px }
+.try-head h1 { font-size: clamp(32px, 4vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -.03em }
+.try-head p { max-width: 60ch; color: var(--quiet); font-size: 16px }
+.try { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 28px; align-items: start }
+.try-list { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0 }
+.try-list button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 0 16px 16px 16px; text-align: left; color: var(--ink) }
+.try-list button:hover { background: var(--soft) }
+.try-list button[aria-current] { background: var(--brand-soft); color: var(--brand-ink) }
+.try-face { position: relative; flex: none; width: 48px; height: 48px }
+.try-face img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line) }
+.try-face i { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--panel) }
+.try-what { flex: 1; min-width: 0; display: grid; gap: 1px }
+.try-what strong { font-size: 15px; font-weight: 600; line-height: 1.3 }
+.try-what > span, .try-go { display: none }
+.try-what small { font-size: 13px; line-height: 1.35; color: var(--quiet) }
+[aria-current] .try-what small { color: inherit }
+.try-note { max-width: 60ch; padding: 0 10px; font-size: 14px; color: var(--quiet) }
+.try-stage { min-height: 560px }
+.run { display: flex; justify-content: center; align-items: flex-start; gap: 32px }
+.coach { order: 2; flex: 1 1 260px; max-width: 320px; min-width: 0; padding-top: 12px }
+.coach-you { width: fit-content; padding: 2px 11px; border-radius: 99px; background: var(--soft); font-size: 14px; color: var(--quiet) }
+.coach h2 { margin-top: 10px; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; text-wrap: balance }
+.coach ol { list-style: none; margin: 22px 0 14px; padding: 0 }
+.coach li { position: relative; display: flex; gap: 14px; padding-bottom: 16px; color: var(--quiet) }
+.coach li:not(:last-child)::before { content: ''; position: absolute; left: 12.5px; top: 28px; bottom: 2px; width: 1.5px; background: var(--line) }
+.coach li[data-on=done]::before { background: var(--brand) }
+.coach li > i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); font-style: normal; font-size: 13px; font-weight: 600 }
+.coach li[data-on=done] > i { background: var(--brand-soft); color: var(--brand-ink); box-shadow: none }
+.coach li[data-on=now] > i { background: var(--brand); color: var(--text-primaryOnColor); box-shadow: none }
+.coach li strong { display: block; padding-top: 2px; font-size: 15px; font-weight: 500; line-height: 1.45 }
+.coach li[data-on=now] strong { color: var(--ink); font-weight: 600 }
+.coach p:not([class]) { margin: 4px 0 12px; font-size: 16px; line-height: 1.5; color: var(--ink); animation: coach .35s cubic-bezier(.2,0,0,1) }
+.coach-end > strong { font-size: 20px; font-weight: 600 }
+.coach-end .coach-more { margin-top: 12px; font-size: 14px; color: var(--quiet) }
+.coach-type, .coach-quiet { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 8px 8px 0; padding: 0 16px; border-radius: 99px; font-size: 15px; font-weight: 600 }
+.coach-type { background: var(--text-primaryMain); color: var(--panel) }
+.coach-quiet { box-shadow: inset 0 0 0 1px var(--line); color: var(--ink) }
+.coach-quiet:hover { background: var(--soft) }
+.device { position: relative; flex: none; width: 368px; height: min(760px, calc(100dvh - 112px)); min-height: 560px; display: flex; flex-direction: column; padding: 0 9px 9px; border-radius: 44px; background: #0b1014; position: sticky; top: 80px }
+[data-mode=dark] .device:not(.full) { box-shadow: 0 0 0 1px var(--line) }
+.status { flex: none; display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 4px 20px 0; color: #f0f4f4; font-size: 13px; font-weight: 500 }
+.status span { display: flex; align-items: center; gap: 6px }
+.status b { width: 20px; height: 10px; border-radius: 3px; background: #f0f4f4 }
+.device-in { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 28px 28px 35px 35px; background: var(--panel) }
+.device-in * { scrollbar-width: none }
+.device-in [data-testid] { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none }
+.view { position: absolute; inset: 0; display: flex; flex-direction: column }
+.view[data-view=chat], .view[data-view=settings] { animation: push .3s cubic-bezier(.2,0,0,1) }
+.view[data-view=chats] { animation: back .3s cubic-bezier(.2,0,0,1) }
+.ring { position: absolute; z-index: 5; pointer-events: none; box-shadow: 0 0 0 2px var(--brand); animation: ring 1.5s ease-out infinite }
+.lead { position: absolute; z-index: 5; left: 50%; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: var(--brand); color: var(--text-primaryOnColor); font-size: 14px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 4px 14px #0003 }
+.lead.up { top: 62px } .lead.down { bottom: 84px }
+.lead::after { content: ''; position: absolute; inset: -8px }
+@keyframes push { from { transform: translateX(28px); opacity: 0 } }
+@keyframes back { from { transform: translateX(-28px); opacity: 0 } }
+@keyframes coach { from { transform: translateY(6px); opacity: 0 } }
+@keyframes ring { 0% { opacity: 0; transform: scale(1.12) } 35% { opacity: 1; transform: none } 75% { opacity: 1 } 100% { opacity: 0 } }
+.playing, .playing body { overflow: hidden; overscroll-behavior: none; background: #0b1014 }
+.play-full { position: fixed; inset: 0 0 auto; z-index: 100; height: 100dvh; background: #0b1014; color: #f0f4f4; outline: 0; animation: rise .36s cubic-bezier(.2,0,0,1) }
+@keyframes rise { from { opacity: 0 } }
+.play-full .run { height: 100%; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0 }
+.coach-top { flex: none; padding: max(10px, env(safe-area-inset-top)) 16px 12px; width: 100%; max-width: 620px; margin: 0 auto }
+.coach-bars { display: flex; gap: 4px }
+.coach-bars i { flex: 1; height: 3px; border-radius: 2px; background: #f0f4f433; overflow: hidden }
+.coach-bars i::after { content: ''; display: block; height: 100%; background: #f0f4f4; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,0,0,1) }
+.coach-bars i[data-on=done]::after { transform: none } .coach-bars i[data-on=now]::after { transform: scaleX(.4); background: #25be64 }
+.coach-line { display: flex; gap: 10px; margin-top: 10px }
+.coach-line > div { flex: 1; min-width: 0 }
+.coach-line strong { font-size: 13px; font-weight: 500; color: #a5b0b4 }
+.coach-line p { margin: 1px 0 0; font-size: 15px; line-height: 1.4; animation: coach .35s cubic-bezier(.2,0,0,1) }
+.coach-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px 0 0; border-radius: 50%; color: #f0f4f4 }
+.coach-help:not(:empty) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+.play-full .coach-type, .play-full .coach-quiet { margin: 0; min-height: 40px }
+.play-full .coach-type { background: #f0f4f4; color: #0b1014 } .play-full .coach-quiet { color: #f0f4f4; box-shadow: inset 0 0 0 1px #f0f4f455 }
+.play-full .coach-quiet:hover { background: #f0f4f41a }
+.play-full.short .coach-line strong, .play-full.short .coach-help { display: none } .play-full.short .coach-line p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px }
+.device.full { position: relative; top: 0; flex: 1; width: 100%; max-width: 620px; height: auto; min-height: 0; margin: 0 auto; padding: 0 }
+.device.full .device-in { border-radius: 28px 28px 0 0 }
+.try-band { padding: 36px; border-radius: 0 32px 32px 32px; background: var(--brand-soft); color: var(--brand-ink) }
+.try-band > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; margin: 0 }
+.try-band h2 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em } .try-band p { grid-row: 2; max-width: 56ch; font-size: 17px } .try-band .main-button { grid-row: 1 / 3; grid-column: 2 }
+.try-band ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px }
+.try-band li a { display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px; border-radius: 0 16px 16px 16px; color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.3 }
+.try-band li a:hover { background: color-mix(in srgb, var(--panel) 45%, transparent) }
+.try-band img { flex: none; border-radius: 50% } .try-band small { display: block; font-size: 13px; font-weight: 400 }
+@media (min-width: 1000px) and (max-width: 1240px) { .try { grid-template-columns: 1fr } .try-list { grid-template-columns: repeat(4, minmax(0, 1fr)) } .try-stage { order: -1 } }
+@media (max-width: 999px) {
+  .try { grid-template-columns: 1fr } .try-stage { display: none }
+  .try-list { gap: 10px } .try-list button { align-items: flex-start; padding: 14px; background: var(--soft) }
+  .try-what > span { display: block; margin: 2px 0 4px; font-size: 15px; line-height: 1.45; color: var(--ink) } .try-go { display: grid; align-self: center }
+}
+@media (min-width: 640px) and (max-width: 999px) { .try-list { grid-template-columns: 1fr 1fr } }
+@media (max-width: 900px) { .try-band { padding: 26px 22px } .try-band > div:first-child { grid-template-columns: 1fr } .try-band .main-button { grid-row: 3; grid-column: 1; margin-top: 8px } .try-band ul { grid-template-columns: 1fr 1fr } }
+@media (max-width: 480px) { .try-band ul { grid-template-columns: 1fr } }
 
 @media (max-width: 1080px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding: 36px 28px 0 }

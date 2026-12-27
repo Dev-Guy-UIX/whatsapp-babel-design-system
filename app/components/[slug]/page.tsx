@@ -53,7 +53,7 @@ export default async function Page({ params }: Props) {
           <a href={figmaLink(c.figma.node)} target="_blank" rel="noreferrer">Open in Figma</a>
           <Copy text={prompt} label="Copy a prompt for your AI" className="take" />
         </div>
-        {doc.needs.length > 0 && <p className="needs">It imports {doc.needs.map((n, i) => { const other = components.find(x => x.file === n); return <span key={n}>{i ? i === doc.needs.length - 1 ? ' and ' : ', ' : ''}{other ? <Link href={`/components/${other.slug}`}>{n}</Link> : <a href={`/native/${n}.${['tokens', 'motion', 'people', 'icon-data'].includes(n) ? 'ts' : 'tsx'}`}>{n}</a>}</span> })}.</p>}
+        {doc.needs.length > 0 && <p className="needs">It imports {doc.needs.map((n, i) => { const other = components.find(x => x.file === n); return <span key={n}>{i ? i === doc.needs.length - 1 ? ' and ' : ', ' : ''}{other ? <Link href={`/components/${other.slug}`}>{n}</Link> : <a href={`/native/${n}.${['tokens', 'motion', 'people', 'pictures', 'icon-data'].includes(n) ? 'ts' : 'tsx'}`}>{n}</a>}</span> })}.</p>}
       </section>
       <Link className="next" href={`/components/${next.slug}`}><small>Next</small>{next.name}</Link>
     </article>

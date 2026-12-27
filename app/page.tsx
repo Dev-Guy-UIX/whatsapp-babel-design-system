@@ -5,6 +5,7 @@ import { Assembly, Sample } from '@/components/samples'
 import { Tracer } from '@/components/tracer'
 import { Icon, type IconName } from '@/components/icon'
 import { components, figmaFile } from '@/src/data/components'
+import { list as scenarios } from '@/src/try/list'
 import facts from '@/src/data/facts.json'
 import list from '@/src/data/icons.json'
 import { colors } from '@/src/tokens'
@@ -19,11 +20,15 @@ export default function Home() {
         <div>
           <h1><Wordmark /><span className="sr">WhatsApp Babel </span><span className="hero-sub">Design System</span></h1>
           <p>The parts of a chat app where everyone writes in their own language. Take any of them as a Figma design or as React Native code for Android.</p>
-          <div className="hero-links"><Link className="main-button" href="/components">See the components</Link><a className="quiet-button" href={figmaFile} target="_blank" rel="noreferrer">Open the Figma file</a></div>
+          <div className="hero-links"><Link className="main-button" href="/try">Try Babel in real time</Link><Link className="quiet-button" href="/components">See the components</Link></div>
           <ul className="numbers"><li><strong>{components.length}</strong> components</li><li><strong>{facts.icons}</strong> icons</li><li><strong>{facts.variables}</strong> variables</li></ul>
         </div>
-        <div className="hero-phone"><Phone /><p>This chat is the React Native code, running. Press “From Portuguese” to read what Marcos wrote.</p></div>
+        <div className="hero-phone"><Phone /><p>This chat is the React Native code, running. Write to Marcos, record a voice note, or press and hold a message.</p></div>
       </header>
+      <section className="try-band">
+        <div><h2>Feel it before you build it</h2><p>Eight real situations, from a love story to a supply run. You get a chat, a goal, and people who answer in their own language.</p><Link className="main-button" href="/try">Choose a chat</Link></div>
+        <ul>{scenarios.map(s => <li key={s.id}><Link href={`/try#${s.id}`}><img src={s.picture} width={56} height={56} alt="" loading="lazy" /><span>{s.title}<small>{s.languages}</small></span></Link></li>)}</ul>
+      </section>
       <section>
         <h2>Change the theme once, everywhere</h2>
         <p>Every color passes through four steps. Going from green to pink or blue moves one of them, dark mode moves another. Try them and look around: this page is wearing the tokens too.</p>

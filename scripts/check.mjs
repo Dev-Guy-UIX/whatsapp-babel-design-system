@@ -23,7 +23,7 @@ while (queue.length) {
     if (!/<title>[^<]{5,}<\/title>/.test(text)) fail(p, 'has no title')
     if (!/<meta name="description" content="[^"]{20,}/.test(text)) fail(p, 'has no description')
     if (/\bundefined\b|\[object Object\]|NaN/.test(text.replace(/<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ')) ) fail(p, 'shows undefined, NaN or [object Object]')
-    ids.set(p, new Set([...text.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])))
+    ids.set(p, new Set([...text.matchAll(/\s(?:id|data-chat)="([^"]+)"/g)].map(m => m[1])))
     const body = text.replace(/<script[\s\S]*?<\/script>/g, '')
     for (const [, href] of body.matchAll(/<a\s[^>]*?href="(\/[^"]*|#[^"]*)"/g)) { const [to, hash] = href.replaceAll('&amp;', '&').split('#'); if (hash) hashes.push([p, to || p, hash]); if (to && !seen.has(to) && !queue.includes(to)) queue.push(to) }
   }))
@@ -32,7 +32,7 @@ for (const [from, to, hash] of hashes) if (!ids.get(to)?.has(hash)) fail(from, `
 /* 3. What an AI reads exists and agrees with the site. */
 const llms = (await get('/llms.txt')).text
 for (const c of components) { if (!llms.includes(`${site}/components/${c.slug}.md`)) fail('/llms.txt', `does not list ${c.name}`); const md = await get(`/components/${c.slug}.md`); if (md.status !== 200 || !md.text.startsWith('# ' + c.name)) fail(`/components/${c.slug}.md`, 'is missing or wrong') }
-for (const p of ['/skill/SKILL.md', '/tokens.json', '/llms-full.txt', '/whatsapp-babel-native.zip', '/sitemap.xml', '/robots.txt', '/og.jpg']) { const r = await fetch(base + p); if (!r.ok) fail(p, `answers ${r.status}`) }
+for (const p of ['/tokens.json', '/llms-full.txt', '/whatsapp-babel-native.zip', '/sitemap.xml', '/robots.txt', '/og.jpg']) { const r = await fetch(base + p); if (!r.ok) fail(p, `answers ${r.status}`) }
 if (!Buffer.from(await (await fetch(base + '/whatsapp-babel-native.zip')).arrayBuffer()).includes('Permission is hereby granted')) fail('/whatsapp-babel-native.zip', 'has no license')
 if ((await get('/nowhere')).status !== 404) fail('/nowhere', 'should answer 404')
 

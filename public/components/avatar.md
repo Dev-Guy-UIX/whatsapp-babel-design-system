@@ -27,7 +27,7 @@ Do not use the ring outside the top bar of a translated chat.
 | --- | --- | --- | --- |
 | name (required) | `string` |  |  |
 | source | `ImageSourcePropType` |  |  |
-| size | `24 \| 32 \| 40 \| 45 \| 48` | `40` |  |
+| size | `20 \| 24 \| 32 \| 40 \| 45 \| 48 \| 72` | `40` |  |
 | babel | `boolean` |  | The ring that says Babel is on for this chat. Only in the top bar. |
 | community | `boolean` |  | A community: a rounded picture on top of two cards. |
 | nested | `boolean` |  | A group that belongs to a community: a small round face over a square one. |
@@ -55,7 +55,7 @@ import { useTheme } from './theme'
 export type AvatarProps = {
   name: string
   source?: ImageSourcePropType
-  size?: 24 | 32 | 40 | 45 | 48
+  size?: 20 | 24 | 32 | 40 | 45 | 48 | 72
   /** The ring that says Babel is on for this chat. Only in the top bar. */
   babel?: boolean
   /** A community: a rounded picture on top of two cards. */

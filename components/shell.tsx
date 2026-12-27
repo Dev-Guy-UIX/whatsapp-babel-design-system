@@ -37,7 +37,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {nav.map(group => (
           <div key={group.title}>
             <p>{group.title}</p>
-            <ul>{group.links.map(link => <li key={link.href}><Link href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</Link></li>)}</ul>
+            <ul>{group.links.map(link => <li key={link.href}><Link href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}{link.chip && <em className="new">{link.chip}</em>}</Link></li>)}</ul>
           </div>
         ))}
       </nav>

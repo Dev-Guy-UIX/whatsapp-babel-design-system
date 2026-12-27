@@ -1,6 +1,7 @@
-import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react'
-import { Pressable, View } from 'react-native'
+import { Children, createContext, isValidElement, useContext, useEffect, useRef, type ReactNode } from 'react'
+import { Pressable, View, type ImageSourcePropType } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { Avatar } from './Avatar'
 import { Icon, type IconName } from './Icon'
 import { LanguageBadge, type LanguageBadgeProps } from './LanguageBadge'
 import { MessageStatus, type Status } from './MessageStatus'
@@ -17,6 +18,7 @@ export const useFrom = () => useContext(FromContext)
 
 /* In Figma the text moves 8 to the left when a quote or a card comes before it. Those parts say so with leads. */
 const LedContext = createContext(false)
+const GroupContext = createContext(false)
 
 export type BubbleProps = {
   from?: From
@@ -24,39 +26,60 @@ export type BubbleProps = {
   grouped?: boolean
   reaction?: string
   reactionCount?: number
+  /** In a group: who is speaking. Their face sits beside the bubble, their name on top of it. */
+  sender?: { name: string; role?: string; source?: ImageSourcePropType }
   /** Something went wrong. Shows a button beside the bubble. */
   onRetry?: () => void
   onLongPress?: () => void
   width?: number
+  /** Only the content, without a bubble around it. For stickers. */
+  bare?: boolean
   children: ReactNode
 }
 
 /** The shell: color, corners, tail, shadow. What goes inside is up to you. */
-export function Bubble({ from = 'friend', grouped, reaction, reactionCount, onRetry, onLongPress, width, children }: BubbleProps) {
+/** A long press on something that can be pressed inside a bubble still belongs to the bubble. */
+const HoldContext = createContext<(() => void) | undefined>(undefined)
+export const useHold = () => { const onLongPress = useContext(HoldContext); return { onLongPress, delayLongPress: 320 } }
+
+export function Bubble({ from = 'friend', grouped, reaction, reactionCount, sender, onRetry, onLongPress, width, bare, children }: BubbleProps) {
   const theme = useTheme()
   const me = from === 'me'
   const fill = me ? theme.surface.primaryMessageBubbleMeBg : theme.surface.messageBubbleFriendBg
   const round = radius[1000]
+  const mounted = useRef(false)
+  useEffect(() => { mounted.current = true }, [])
+  const tail = !grouped && !bare
   const first = Children.toArray(children)[0]
   const led = isValidElement(first) && Boolean((first.type as { leads?: boolean }).leads)
   return (
     <FromContext.Provider value={from}>
-      <View style={{ maxWidth: onRetry ? 304 : 276, alignSelf: me ? 'flex-end' : 'flex-start', flexDirection: me ? 'row-reverse' : 'row', alignItems: 'center', gap: space[200], marginLeft: me ? 0 : 4, marginBottom: reaction ? 20 : 0 }}>
+      <View style={{ maxWidth: (onRetry ? 304 : 276) + (sender ? 27 : 0), alignSelf: me ? 'flex-end' : 'flex-start', flexDirection: me ? 'row-reverse' : 'row', alignItems: 'center', gap: space[200], marginLeft: me ? 0 : 4, marginBottom: reaction ? 20 : 0 }}>
+        {sender && <View style={{ width: 20, alignSelf: 'flex-start', marginRight: -1 }}>{!grouped && <Avatar name={sender.name} source={sender.source} size={20} />}</View>}
         <View style={{ flexShrink: 1 }}>
           <Pressable
             onLongPress={onLongPress}
-            style={{ width, minWidth: 100, maxWidth: '100%', paddingBottom: space[100], backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
+            delayLongPress={320}
+            /* On a computer, a right click does the same. */
+            {...(onLongPress ? { onContextMenu: (event: { preventDefault: () => void }) => { event.preventDefault(); onLongPress() } } as object : null)}
+            style={bare ? null : { width, minWidth: 100, maxWidth: '100%', paddingBottom: space[100], backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
           >
-            <LedContext.Provider value={led}>{children}</LedContext.Provider>
+            {sender && !grouped && !bare && (
+              <View style={{ gap: space[50], paddingTop: space[150], paddingHorizontal: space[200] }}>
+                <Text variant="paragraph2Xs" numberOfLines={1} color={theme.icon.secondaryLoadingMessage}>{sender.name}</Text>
+                {sender.role && <Text variant="paragraph2Xs" numberOfLines={1} color={theme.text.defaultOtherMainSecondary}>{sender.role}</Text>}
+              </View>
+            )}
+            <GroupContext.Provider value={Boolean(sender)}><LedContext.Provider value={led}><HoldContext.Provider value={onLongPress}>{children}</HoldContext.Provider></LedContext.Provider></GroupContext.Provider>
           </Pressable>
-          {!grouped && (
+          {tail && (
             <View aria-hidden style={{ position: 'absolute', top: 0, [me ? 'right' : 'left']: -6.5, transform: [{ scaleX: me ? -1 : 1 }] }}>
               <Svg width={7} height={7} viewBox="0 0 7 7"><Path d="M7 7L0 0H7V7Z" fill={fill} /></Svg>
             </View>
           )}
           {reaction && (
             <View style={{ position: 'absolute', bottom: -20, [me ? 'right' : 'left']: 8 }}>
-              <ReactionPill emoji={reaction} count={reactionCount} />
+              <ReactionPill emoji={reaction} count={reactionCount} fresh={mounted.current} />
             </View>
           )}
         </View>
@@ -71,8 +94,8 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, onRe
 }
 
 export function BubbleText({ children }: { children: ReactNode }) {
-  const me = useFrom() === 'me', led = useContext(LedContext)
-  return <Text style={{ paddingTop: me && led ? space[50] : space[100], paddingLeft: led ? space[200] : me ? space[250] : space[400], paddingRight: space[700] }}>{children}</Text>
+  const me = useFrom() === 'me', led = useContext(LedContext), inGroup = useContext(GroupContext)
+  return <Text style={{ paddingTop: me && led ? space[50] : space[100], paddingLeft: led || inGroup ? space[200] : me ? space[250] : space[400], paddingRight: space[700] }}>{children}</Text>
 }
 
 /** A message with nothing to read: opened once, or deleted. The time sits on the same line. */
