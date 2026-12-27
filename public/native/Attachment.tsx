@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Image, Pressable, View, type ImageSourcePropType } from 'react-native'
+import { Avatar } from './Avatar'
 import { useFrom } from './Bubble'
 import { Icon, type IconName } from './Icon'
 import { Text } from './Text'
@@ -8,47 +9,76 @@ import { useTheme } from './theme'
 import { borderWidth, radius, space } from './tokens'
 
 export type AttachmentProps = {
-  /** The round icon on the left, used by calls, events and contacts. */
+  /** The round icon on the left, used by calls and events. */
   icon?: IconName
   image?: ImageSourcePropType
   title: string
-  /** Short facts, joined with a dot: 2 pages, 1.5 MB, PDF. */
+  /** Short facts, separated by a dot: 2 pages, 1.5 MB, PDF. */
   details?: string[]
   description?: string
-  /** Buttons under the card, each on its own line. */
+  /** The address of a link. The picture moves to the left. */
+  link?: string
+  /** A person: a large face, and the buttons side by side. */
+  contact?: boolean
+  /** Buttons under the card. */
   actions?: { label: string; icon?: IconName; onPress?: () => void }[]
   width?: number
   onPress?: () => void
+  /** Goes inside the card. An event keeps its time there. */
   children?: ReactNode
 }
 
 /** One card for documents, links, calls, events and contacts. In Figma these are nine separate types. */
-export function Attachment({ icon, image, title, details = [], description, actions = [], width = 226, onPress, children }: AttachmentProps) {
+export function Attachment({ icon, image, title, details = [], description, link, contact, actions = [], width, onPress, children }: AttachmentProps) {
   const theme = useTheme()
   const me = useFrom() === 'me'
   const quiet = theme.text.defaultOtherMainSecondary
+  /* An event is a rounded card inside the bubble. Everything else reaches the edges. */
+  const event = actions.length > 0 && !contact
+  const card = me ? theme.surface.primaryMessageBubbleMeReplyBg : theme.surface.messageBubbleFriendReplyBg
+  const line = me ? theme.border.onColorButtonLinesMe : theme.border.onColorButtonLinesFriend
+  const facts = details.map((detail, i) => (
+    <View key={detail} style={{ flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
+      {i > 0 && <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: theme.icon.defaultSecondary }} />}
+      <Text variant="paragraph2Xs" color={quiet}>{detail}</Text>
+    </View>
+  ))
   return (
-    <View style={{ width, maxWidth: '100%' }}>
-      <Pressable role="button" onPress={onPress} disabled={!onPress} style={{ margin: space[100], marginBottom: 0, borderRadius: radius[800], overflow: 'hidden', backgroundColor: me ? theme.surface.primaryMessageBubbleMeReplyBg : theme.surface.messageBubbleFriendReplyBg }}>
-        {image && <Image source={image} resizeMode="cover" style={{ width: '100%', height: 116 }} />}
-        <View style={{ flexDirection: 'row', gap: space[200], padding: space[200] }}>
-          {icon && (
-            <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: me ? theme.surface.eventIconMe : theme.surface.messageBubbleFriendBg }}>
-              <Icon name={icon} size={20} color={theme.icon.defaultOtherMain} />
+    <View style={{ width: width ?? (contact ? 250 : link ? 236 : event ? 226 : image ? 164 : 144), maxWidth: '100%', marginBottom: actions.length ? -space[100] : 0 }}>
+      {contact ? (
+        <Pressable role="button" onPress={onPress} disabled={!onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: space[200], paddingTop: space[200], paddingHorizontal: space[200] }}>
+          <Avatar name={title} source={image} size={48} />
+          <Text variant="paragraphMd" numberOfLines={1} style={{ flex: 1 }}>{title}</Text>
+          <Icon name="chevron-right-outline" size={12} color={theme.icon.defaultSecondary} />
+        </Pressable>
+      ) : (
+        <Pressable role="button" onPress={onPress} disabled={!onPress} style={{ margin: event ? space[100] : 0, borderRadius: event ? radius[800] : 0, borderTopRightRadius: event || !me ? radius[event ? 800 : 1000] : 0, borderTopLeftRadius: event || me ? radius[event ? 800 : 1000] : 0, overflow: 'hidden', flexDirection: link ? 'row' : 'column', backgroundColor: card }}>
+          {image && <Image source={image} resizeMode="cover" style={link ? { width: 64, minHeight: 62 } : { width: '100%', height: 68 }} />}
+          <View style={{ flexGrow: 1, flexShrink: 1, flexDirection: 'row', alignItems: event ? 'flex-start' : 'center', gap: event ? space[150] : space[200], paddingTop: space[200], paddingBottom: icon ? space[200] : space[100], paddingHorizontal: icon ? space[200] : space[150] }}>
+            {icon && (
+              <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: !event ? theme.surface.neutralSurfaceWhite : me ? theme.surface.eventIconMe : theme.surface.messageBubbleFriendBg }}>
+                <Icon name={icon} size={20} color={event ? theme.icon.defaultOtherMainSecondary : theme.icon.onColorNeutralSurfaceDark} />
+              </View>
+            )}
+            <View style={{ flex: 1, gap: icon ? (event ? space[50] : 0) : space[100] }}>
+              <Text variant={event ? 'textXsSemiBold' : 'paragraphXs'} color={event ? theme.text.defaultOnColorBg : theme.text.defaultTertiary}>{title}</Text>
+              {description && <Text variant="paragraph2Xs" color={quiet}>{description}</Text>}
+              {facts.length > 0 && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[100] }}>{facts}</View>}
+              {link && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
+                  <Icon name="link-outline" size={14} /><Text variant="paragraph2Xs" numberOfLines={1} color={theme.text.defaultTertiary}>{link}</Text>
+                </View>
+              )}
             </View>
-          )}
-          <View style={{ flex: 1, gap: space[50] }}>
-            <Text variant="textXsSemiBold">{title}</Text>
-            {description && <Text variant="paragraph2Xs" color={quiet}>{description}</Text>}
-            {details.length > 0 && <Text variant="paragraph2Xs" color={quiet}>{details.join(' • ')}</Text>}
           </View>
-        </View>
-        {children}
-      </Pressable>
+          {event && children && <View style={{ paddingBottom: space[100] }}>{children}</View>}
+        </Pressable>
+      )}
+      {!event && children}
       {actions.length > 0 && (
-        <View style={{ marginTop: space[100] }}>
-          {actions.map(action => (
-            <View key={action.label} style={{ borderTopWidth: borderWidth[50], borderColor: me ? theme.border.onColorButtonLinesMe : theme.border.onColorButtonLinesFriend }}>
+        <View style={{ flexDirection: contact ? 'row' : 'column', marginTop: space[100] }}>
+          {actions.map((action, i) => (
+            <View key={action.label} style={{ flexGrow: contact ? 1 : 0, flexBasis: contact ? 0 : 'auto', borderTopWidth: borderWidth[50], borderLeftWidth: contact && i ? borderWidth[50] : 0, borderColor: line }}>
               <TextButton {...action} />
             </View>
           ))}
@@ -57,3 +87,4 @@ export function Attachment({ icon, image, title, details = [], description, acti
     </View>
   )
 }
+Attachment.leads = true

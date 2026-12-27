@@ -1,10 +1,12 @@
 import { Pressable, View } from 'react-native'
-import { useFrom } from './Bubble'
+import { BubbleFooter, useFrom } from './Bubble'
 import { Icon } from './Icon'
+import type { LanguageBadgeProps } from './LanguageBadge'
+import type { Status } from './MessageStatus'
 import { Text } from './Text'
 import { TextButton } from './TextButton'
 import { useTheme } from './theme'
-import { borderWidth, radius, space } from './tokens'
+import { borderWidth, radius, shadow, space } from './tokens'
 
 export type PollOption = { id: string; label: string; votes: number }
 export type PollProps = {
@@ -12,48 +14,62 @@ export type PollProps = {
   options: PollOption[]
   /** The ids you voted for. Your own vote is not included in votes. */
   selected?: string[]
+  /** Nobody sees who voted for what. */
+  anonymous?: boolean
   onVote?: (id: string) => void
   onViewVotes?: () => void
+  time: string
+  /** Only for your own polls. */
+  status?: Status
+  /** Add this when Babel translated the poll. */
+  translation?: LanguageBadgeProps
 }
 
-export function Poll({ question, options, selected = [], onVote, onViewVotes }: PollProps) {
+export function Poll({ question, options, selected = [], anonymous, onVote, onViewVotes, ...footer }: PollProps) {
   const theme = useTheme()
-  const from = useFrom()
+  const me = useFrom() === 'me'
   const counted = options.map(option => ({ ...option, votes: option.votes + (selected.includes(option.id) ? 1 : 0) }))
   const most = Math.max(1, ...counted.map(option => option.votes))
-  const quiet = theme.text.defaultOtherMainSecondary
+  const quiet = theme.text.defaultOtherMainSecondary, ink = theme.icon.defaultOtherMainSecondary
   return (
-    <View style={{ width: 250, maxWidth: '100%' }}>
-      <View style={{ gap: space[150], paddingTop: space[200], paddingHorizontal: space[250] }}>
-        <Text variant="textSmSemiBold">{question}</Text>
+    <View style={{ width: 250, maxWidth: '100%', marginBottom: -space[100] }}>
+      <Text variant="textXsSemiBold" style={{ paddingTop: space[200], paddingLeft: space[250], paddingRight: space[200] }}>{question}</Text>
+      <View style={{ gap: space[100], paddingTop: space[200], paddingHorizontal: space[200] }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
-          <Icon name="check-circle-filled" size={14} color={theme.icon.defaultOtherMainSecondary} />
-          <Text variant="paragraph2Xs" color={quiet}>Select one</Text>
+          <Icon name="check-circle-filled" size={14} color={ink} /><Text variant="paragraph2Xs" color={quiet}>Select one</Text>
         </View>
+        {anonymous && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+            <Icon name="eye-off-filled" size={16} color={ink} /><Text variant="paragraph2Xs" color={quiet}>Voter names hidden</Text>
+          </View>
+        )}
       </View>
-      <View role="radiogroup" aria-label={question} style={{ paddingVertical: space[100] }}>
+      <View role="radiogroup" aria-label={question} style={{ gap: space[600], paddingTop: space[300], paddingHorizontal: space[200], paddingBottom: space[300] }}>
         {counted.map(option => {
           const on = selected.includes(option.id)
           return (
-            <Pressable key={option.id} role="radio" aria-checked={on} aria-label={`${option.label}, ${option.votes} votes`} onPress={() => onVote?.(option.id)} style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space[200], paddingHorizontal: space[250] }}>
-              {on
-                ? <Icon name="check-circle-filled" size={20} color={theme.icon.primaryDefault} />
-                : <View style={{ width: 18, height: 18, margin: 1, borderRadius: 9, borderWidth: borderWidth[150], borderColor: theme.icon.defaultOtherMainSecondary }} />}
-              <View style={{ flex: 1, gap: space[100] }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                  <Text>{option.label}</Text>
-                  <Text variant="paragraph2Xs" color={quiet}>{option.votes}</Text>
+            <Pressable key={option.id} role="radio" aria-checked={on} aria-label={`${option.label}, ${option.votes} votes`} onPress={() => onVote?.(option.id)} hitSlop={{ top: 9, bottom: 9 }} style={{ flexDirection: 'row', gap: space[150] }}>
+              <View style={{ width: 26, height: 26, alignItems: 'center', justifyContent: 'center' }}>
+                {on
+                  ? <Icon name="check-circle-filled" size={24} color={theme.icon.primaryDefault} />
+                  : <View style={{ width: 21.5, height: 21.5, borderRadius: 11, borderWidth: borderWidth[200], borderColor: ink, opacity: 0.6 }} />}
+              </View>
+              <View style={{ flex: 1, gap: space[150] }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Text color={theme.text.defaultTertiary}>{option.label}</Text>
+                  <Text variant="paragraph2Xs" color={theme.text.defaultTertiary}>{option.votes}</Text>
                 </View>
-                <View style={{ height: 6, borderRadius: radius[300], overflow: 'hidden', backgroundColor: from === 'me' ? theme.surface.pollMe : theme.surface.pollFriend }}>
-                  <View style={{ height: 6, width: `${(option.votes / most) * 100}%`, borderRadius: radius[300], backgroundColor: theme.surface.primaryDefault }} />
+                <View style={{ height: 8, borderRadius: radius[2100], overflow: 'hidden', backgroundColor: me ? theme.surface.pollMe : theme.surface.pollFriend, boxShadow: shadow.poll }}>
+                  <View style={{ height: 8, width: `${(option.votes / most) * 100}%`, borderRadius: radius[2100], backgroundColor: theme.surface.primaryDefault }} />
                 </View>
               </View>
             </Pressable>
           )
         })}
       </View>
-      <View style={{ borderTopWidth: borderWidth[50], borderColor: from === 'me' ? theme.border.onColorButtonLinesMe : theme.border.onColorButtonLinesFriend, marginTop: space[100] }}>
-        <TextButton label="View votes" onPress={onViewVotes} />
+      <BubbleFooter {...footer} />
+      <View style={{ marginTop: space[300], borderTopWidth: borderWidth[50], borderColor: me ? theme.border.onColorButtonLinesMe : theme.border.onColorButtonLinesFriend }}>
+        <TextButton label="View Votes" onPress={onViewVotes} />
       </View>
     </View>
   )

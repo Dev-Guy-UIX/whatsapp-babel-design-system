@@ -29,7 +29,7 @@ Every component page has a plain markdown version: add `.md` to its address.
 ### Atoms
 
 - [Icon](https://whatsapp-babel.vercel.app/components/icon.md): All 164 drawings behind one name. Swap the name and the drawing changes, nothing else moves.
-- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. It can carry a small sign on its corner.
+- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. The Babel sign exists as an option and is off.
 - [CountBadge](https://whatsapp-babel.vercel.app/components/count-badge.md): How many messages wait for you, and whether one of them names you.
 - [Chip](https://whatsapp-babel.vercel.app/components/chip.md): Filters a list in place.
 - [Toggle](https://whatsapp-babel.vercel.app/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
@@ -58,8 +58,8 @@ Every component page has a plain markdown version: add `.md` to its address.
 
 ### Organisms
 
-- [TopBar](https://whatsapp-babel.vercel.app/components/top-bar.md): Who you are talking to, and whether Babel is translating.
-- [BottomNav](https://whatsapp-babel.vercel.app/components/bottom-nav.md): The four places of the app.
+- [TopBar](https://whatsapp-babel.vercel.app/components/top-bar.md): Who you are talking to, and how to call them.
+- [BottomNav](https://whatsapp-babel.vercel.app/components/bottom-nav.md): The five places of the app, in a bar that floats over the list.
 - [ChatRow](https://whatsapp-babel.vercel.app/components/chat-row.md): A whole conversation in one line.
 - [CallRow](https://whatsapp-babel.vercel.app/components/call-row.md): One call, which way it went, and a way to call back.
 

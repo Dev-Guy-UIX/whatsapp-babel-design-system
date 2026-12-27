@@ -23,9 +23,9 @@ export const components: ComponentDoc[] = [
     use: 'Anywhere a sign is faster than a word. Give it a label when it stands alone.', avoid: 'Do not label an icon that sits beside the same word. Screen readers would say it twice.',
     usage: `<Icon name="ai-translate-outline" size={24} label="Translate" />` },
   { slug: 'avatar', name: 'Avatar', file: 'Avatar', level: 'atoms', figma: { node: '4191:64326', name: 'Profilepicture', variants: 5 },
-    summary: 'A face, or initials when there is no picture. It can carry a small sign on its corner.',
-    use: 'Add the translate sign when Babel is on for that chat.', avoid: 'Do not use the corner for more than one meaning at a time.',
-    usage: `<Avatar name="Marcos" size={40} badge="translate-outline" />` },
+    summary: 'A face, or initials when there is no picture. The Babel sign exists as an option and is off.',
+    use: 'For people and groups, in rows, bars and voice messages.', avoid: 'Do not turn the Babel sign on where the screen already says it.',
+    usage: `<Avatar name="Marcos" size={40} />` },
   { slug: 'count-badge', name: 'CountBadge', file: 'CountBadge', level: 'atoms', figma: { node: '4004:31510', name: 'number of messages', variants: 1 },
     summary: 'How many messages wait for you, and whether one of them names you.',
     use: 'At the end of a chat row.', avoid: 'Do not show zero. No badge already says it.',
@@ -106,17 +106,17 @@ export const components: ComponentDoc[] = [
   { slug: 'attachment', name: 'Attachment', file: 'Attachment', level: 'molecules', figma: { node: '4147:28010', name: 'Message-bubble, Document', variants: 140 },
     summary: 'One card for documents, links, events, calls and contacts.', use: 'Give it an icon or a picture, a title, and the facts that help someone decide to open it.', avoid: 'Do not make a new card for a new kind of file.',
     usage: `<Bubble>
-  <Attachment icon="document-outline" title="Price list" details={['2 pages', '1.5 MB', 'PDF']} />
+  <Attachment title="Price list" details={['2 pages', '1.5 MB', 'PDF']} />
   <BubbleFooter time="10:20" />
 </Bubble>` },
   { slug: 'reaction-bar', name: 'ReactionBar', file: 'Reactions', level: 'molecules', figma: { node: '4221:75483', name: 'Reactions', variants: 1 },
     summary: 'Six feelings, one press away.', use: 'Above a message after a long press.', avoid: 'Do not keep it open once something is chosen.',
     usage: `<ReactionBar selected={mine} onSelect={react} onMore={openEmoji} />` },
   { slug: 'notice', name: 'Notice', file: 'Notice', level: 'molecules', figma: { node: '4147:31583', name: 'Alert', variants: 12 },
-    summary: 'The app speaking inside the chat.', use: 'Say what happened and what to do about it.', avoid: 'Do not use the warning tone to ask for attention only.',
+    summary: 'The app speaking inside the chat.', use: 'Say what happened and what to do about it.', avoid: 'Do not use the warning tone for news about translation. It is for privacy and safety.',
     finding: '25 things that can go wrong were mapped, each with its own words. This is where most of them are said.',
-    usage: `<Notice tone="warning" action={{ label: 'Try again', onPress: retry }}>
-  You are offline. New messages will be translated later.
+    usage: `<Notice action={{ label: 'Learn more', onPress: open }}>
+  Translation is now off for this chat. Messages show in their original language.
 </Notice>` },
   { slug: 'dialog', name: 'Dialog', file: 'Dialog', level: 'molecules', figma: { node: '4303:69769', name: 'Fail Modal', variants: 2 },
     summary: 'Stops everything for one decision.', use: 'When going on without an answer would lose something.', avoid: 'Do not use it for news. That is a Notice.',
@@ -139,14 +139,14 @@ export const components: ComponentDoc[] = [
     usage: `<MessageInput onSend={send} onRecord={record} />` },
 
   { slug: 'top-bar', name: 'TopBar', file: 'TopBar', level: 'organisms', figma: { node: '4150:50412', name: 'Top bar', variants: 7 },
-    summary: 'Who you are talking to, and whether Babel is translating.', use: 'Once at the top of a screen.', avoid: 'Do not add a fourth action. Use a Menu.',
-    usage: `<TopBar title="Marcos" subtitle="online" translating actions={actions} onBack={goBack} />` },
+    summary: 'Who you are talking to, and how to call them.', use: 'Once at the top of a screen.', avoid: 'Do not add a fourth action. Use a Menu.',
+    usage: `<TopBar title="Marcos" subtitle="Online" actions={actions} onBack={goBack} />` },
   { slug: 'bottom-nav', name: 'BottomNav', file: 'BottomNav', level: 'organisms', figma: { node: '4729:285307', name: 'Bottom Nav Bar', variants: 5 },
-    summary: 'The four places of the app.', use: 'On the first screen of each tab.', avoid: 'Do not show it inside a chat.',
+    summary: 'The five places of the app, in a bar that floats over the list.', use: 'On the first screen of each tab.', avoid: 'Do not show it inside a chat.',
     usage: `<BottomNav items={tabs} active={tab} onChange={setTab} />` },
   { slug: 'chat-row', name: 'ChatRow', file: 'ChatRow', level: 'organisms', figma: { node: '4191:64558', name: 'Individual chats', variants: 5 },
     summary: 'A whole conversation in one line.', use: 'In a list. Show the kind of message with an icon when it is not text.', avoid: 'Do not let the preview take two lines.',
-    usage: `<ChatRow name="Marcos" preview="I can send a sample" time="10:18" unread={2} translating />` },
+    usage: `<ChatRow name="Marcos" preview="I can send a sample" time="10:18" unread={2} />` },
   { slug: 'call-row', name: 'CallRow', file: 'CallRow', level: 'organisms', figma: { node: '5511:563273', name: 'Call history row', variants: 3 },
     summary: 'One call, which way it went, and a way to call back.', use: 'In the Calls tab.', avoid: 'Do not rely on red alone. The arrow and its label say missed too.',
     usage: `<CallRow name="Amina" when="Today, 09:11" direction="incoming" missed />` },

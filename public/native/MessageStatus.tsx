@@ -13,5 +13,5 @@ const icons: Record<Status, [IconName, string]> = {
 export function MessageStatus({ status, size = 16 }: { status: Status; size?: number }) {
   const theme = useTheme()
   const [name, label] = icons[status]
-  return <Icon name={name} label={label} size={size} color={status === 'read' ? theme.icon.primaryBlue : theme.icon.defaultOtherMainSecondary} />
+  return <Icon name={name} label={label} size={size} color={status === 'read' ? theme.icon.primaryBlueSecondary : theme.icon.defaultOtherMainSecondary} />
 }

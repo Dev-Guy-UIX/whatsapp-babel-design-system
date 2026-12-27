@@ -5,7 +5,7 @@ Says that a message was translated, from which language, and brings back the ori
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-32071 ("Reply content/AI translate", 1 variant)
 - Source: https://whatsapp-babel.vercel.app/native/LanguageBadge.tsx
-- Needs: Icon, Text, theme, tokens
+- Needs: Icon, Skeleton, Text, theme, tokens
 
 ## Use it
 
@@ -32,20 +32,22 @@ In week six it turned out that WhatsApp already translates. The question stopped
 | language (required) | `string` |  | The language the message was written in. |
 | showingOriginal | `boolean` |  | The person is reading the original instead of the translation. |
 | lowConfidence | `boolean` |  | Babel is unsure. The badge says so in words, never as a percentage. |
+| loading | `boolean` |  | The translation is on its way. |
 | onPress | `() => void` |  |  |
 
 ## Tokens
 
-- `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 - `theme.text.primaryDefault` is Mapped / Text/Primary/Default in Figma
 - `theme.icon.defaultOtherMainSecondary` is Mapped / Icon/Default/other-main-Secondary in Figma
+- `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 
 ## Source
 
 ```tsx
-import { Pressable } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { Icon } from './Icon'
+import { Spinner } from './Skeleton'
 import { Text } from './Text'
 import { useTheme } from './theme'
 import { space } from './tokens'
@@ -57,12 +59,21 @@ export type LanguageBadgeProps = {
   showingOriginal?: boolean
   /** Babel is unsure. The badge says so in words, never as a percentage. */
   lowConfidence?: boolean
+  /** The translation is on its way. */
+  loading?: boolean
   onPress?: () => void
 }
 
-export function LanguageBadge({ language, showingOriginal, lowConfidence, onPress }: LanguageBadgeProps) {
+export function LanguageBadge({ language, showingOriginal, lowConfidence, loading, onPress }: LanguageBadgeProps) {
   const theme = useTheme()
-  const color = lowConfidence ? theme.text.defaultOtherMainSecondary : theme.text.primaryDefault
+  if (loading) {
+    return (
+      <View role="status" style={{ flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
+        <Spinner color={theme.text.primaryDefault} /><Text variant="paragraph2Xs" color={theme.text.primaryDefault} style={{ fontStyle: 'italic' }}>Translating...</Text>
+      </View>
+    )
+  }
+  const ink = theme.icon.defaultOtherMainSecondary
   const label = lowConfidence ? 'Low confidence' : showingOriginal ? `${language}, original` : `From ${language}`
   return (
     <Pressable
@@ -71,10 +82,17 @@ export function LanguageBadge({ language, showingOriginal, lowConfidence, onPres
       onPress={onPress}
       disabled={!onPress}
       hitSlop={{ top: 16, bottom: 16, left: 8, right: 8 }}
-      style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[100] }}
+      style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: lowConfidence ? space[100] : space[50] }}
     >
-      <Icon name={lowConfidence ? 'exclamation-mark-triangle-outline' : 'ai-translate-outline'} size={lowConfidence ? 12 : 16} color={theme.icon.defaultOtherMainSecondary} />
-      <Text variant="paragraph2Xs" color={color}>{label}</Text>
+      {lowConfidence
+        ? <Icon name="exclamation-mark-triangle-outline" size={12} color={ink} />
+        : (
+          <View style={{ width: 24, height: 16 }}>
+            <Icon name="translate-outline" size={16} color={ink} />
+            <View style={{ position: 'absolute', left: 11.6, top: 1.8 }}><Icon name="ai-magic-filled" size={12.4} color={ink} /></View>
+          </View>
+        )}
+      <Text variant="paragraph2Xs" numberOfLines={1} color={lowConfidence ? theme.text.defaultOtherMainSecondary : theme.text.primaryDefault} style={{ flexShrink: 1 }}>{label}</Text>
     </Pressable>
   )
 }

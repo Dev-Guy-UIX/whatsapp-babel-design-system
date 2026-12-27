@@ -4,8 +4,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   turbopack: {
     root: import.meta.dirname,
-    /* The previews run the same React Native files a phone would. Only these two imports are swapped. */
-    resolveAlias: { 'react-native': 'react-native-web', 'react-native-svg': './src/svg-web.tsx' }
+    /* The previews run the same React Native files a phone would. Only these three imports are swapped. */
+    resolveAlias: { 'react-native': 'react-native-web', 'react-native-svg': './src/svg-web.tsx', './chat-doodle.png': './src/chat-doodle-web.cjs' }
   },
   async headers() {
     return [

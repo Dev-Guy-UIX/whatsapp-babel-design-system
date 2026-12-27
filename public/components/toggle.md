@@ -38,8 +38,8 @@ Five people pressed and held every single message to translate it and found it t
 
 - `theme.surface.primaryDefault` is Mapped / Surface/Primary/Defult in Figma
 - `theme.border.defaultToggle` is Mapped / Borders/Default/Toggle in Figma
+- `theme.surface.messageBubbleFriendReplyBg` is Mapped / Surface/Message-Bubble-frend-Reply-bg in Figma
 - `theme.icon.onColorDisplay` is Mapped / Icon/On-Color/Display in Figma
-- `theme.surface.outsideBg` is Mapped / Surface/Outside-bg in Figma
 - `radius.round` is Alias / Border-Radius / Round in Figma
 
 ## Source
@@ -76,10 +76,10 @@ export function Toggle({ value, onValueChange, label, disabled }: ToggleProps) {
       disabled={disabled}
       onPress={() => onValueChange?.(!value)}
       hitSlop={13}
-      style={{ width: 38, height: 22, padding: 1, justifyContent: 'center', borderRadius: radius.round, borderWidth: borderWidth[100], borderColor: line, backgroundColor: value ? theme.surface.primaryDefault : 'transparent', opacity: disabled ? 0.45 : 1 }}
+      style={{ width: 38, height: 22, padding: 0.5, justifyContent: 'center', borderRadius: radius.round, borderWidth: borderWidth[150], borderColor: line, backgroundColor: value ? theme.surface.primaryDefault : theme.surface.messageBubbleFriendReplyBg, opacity: disabled ? 0.45 : 1 }}
     >
-      <Animated.View style={{ width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: value ? theme.icon.onColorDisplay : line, transform: [{ translateX: slide.interpolate({ inputRange: [0, 1], outputRange: [0, 16] }) }] }}>
-        <Icon name={value ? 'check-outline' : 'minus-outline'} size={13} color={value ? theme.surface.primaryDefault : theme.surface.outsideBg} />
+      <Animated.View style={{ width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: value ? theme.icon.onColorDisplay : line, transform: [{ translateX: slide.interpolate({ inputRange: [0, 1], outputRange: [0, 16] }) }, { scale: slide.interpolate({ inputRange: [0, 1], outputRange: [14 / 18, 1] }) }] }}>
+        <Icon name={value ? 'check-outline' : 'minus-outline'} size={value ? 16 : 18} color={value ? theme.surface.primaryDefault : theme.surface.messageBubbleFriendReplyBg} />
       </Animated.View>
     </Pressable>
   )

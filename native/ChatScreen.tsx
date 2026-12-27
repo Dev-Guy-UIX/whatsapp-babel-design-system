@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { ScrollView, View } from 'react-native'
 import { Bubble, BubbleFooter, BubbleText } from './Bubble'
 import { DateTag } from './DateTag'
+import { Fab } from './Fab'
 import { MessageInput } from './MessageInput'
 import { Notice } from './Notice'
 import { ReplyQuote } from './ReplyQuote'
@@ -25,17 +26,18 @@ export function ChatScreen({ translating: startOn = true }: { translating?: bool
       <Wallpaper />
       <TopBar
         title="Marcos"
-        subtitle={translating ? 'Babel is translating this chat' : 'online'}
-        translating={translating}
+        subtitle="Online"
         actions={[
-          { icon: translating ? 'translate-outline' : 'ai-translate-outline', label: translating ? 'Turn Babel off for this chat' : 'Turn Babel on for this chat', onPress: () => setTranslating(value => !value) },
           { icon: 'video-outline', label: 'Video call' },
-          { icon: 'phone-outline', label: 'Call' }
+          { icon: 'phone-outline', label: 'Call' },
+          { icon: 'menu-line-vertical-outline', label: 'More' }
         ]}
       />
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[250], paddingVertical: space[300], paddingHorizontal: space[100] }}>
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: space[200], paddingVertical: space[300], paddingHorizontal: space[200] }}>
         <DateTag>September 28, 2026</DateTag>
-        {translating && <Notice action={{ label: 'Turn off', onPress: () => setTranslating(false) }}>Babel translates this chat for you. Marcos still sees what you wrote.</Notice>}
+        {translating
+          ? <Notice action={{ label: 'Turn off', onPress: () => setTranslating(false) }}>This chat is now using secure service from Meta to translate text and voice notes.</Notice>
+          : <Notice action={{ label: 'Turn on', onPress: () => setTranslating(true) }}>Translation is now off for this chat. Messages show in their original language.</Notice>}
         <Bubble>{incoming('Olá! Obrigado pelo interesse em nossos produtos. Como posso ajudar?', 'Hello! Thank you for your interest in our products. How can I help?', '10:14')}</Bubble>
         <Bubble from="me">
           <BubbleText>Hi Marcos, I’m Chidi from Lagos. I’m interested in buying green propolis in bulk.</BubbleText>
@@ -55,7 +57,10 @@ export function ChatScreen({ translating: startOn = true }: { translating?: bool
           </Bubble>
         ))}
       </ScrollView>
-      <View style={{ padding: space[150] }}><MessageInput onSend={text => setSent(list => [...list, text])} /></View>
+      <View style={{ padding: space[150] }}>
+        <View style={{ position: 'absolute', right: 32, bottom: 93 }}><Fab tone="chat" label="Ask Meta AI" /></View>
+        <MessageInput onSend={text => setSent(list => [...list, text])} />
+      </View>
     </View>
   )
 }

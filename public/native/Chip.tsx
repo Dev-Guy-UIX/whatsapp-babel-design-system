@@ -15,15 +15,15 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
       hitSlop={{ top: 14, bottom: 14 }}
       android_ripple={{ color: theme.surface.primaryDefaultOutsideTag }}
       style={{
-        paddingVertical: space[100],
-        paddingHorizontal: space[250],
+        paddingVertical: space[100] - 1,
+        paddingHorizontal: space[250] - 1,
         borderRadius: radius.round,
-        borderWidth: borderWidth[50],
-        borderColor: selected ? theme.border.primaryDefaultTagBorder : theme.border.defaultOtherMain,
+        borderWidth: borderWidth[100],
+        borderColor: selected ? theme.border.primaryDefaultTagBorder : theme.border.onColorMain,
         backgroundColor: selected ? theme.surface.primaryDefaultOutsideTag : 'transparent'
       }}
     >
-      <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMainSecondary}>{label}</Text>
+      <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMain}>{label}</Text>
     </Pressable>
   )
 }

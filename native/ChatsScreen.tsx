@@ -12,20 +12,20 @@ import { space } from './tokens'
 
 type Chat = ChatRowProps & { group?: boolean }
 const chats: Chat[] = [
-  { name: 'Marcos', preview: 'If you like, I can send a sample this week.', previewIcon: 'microphone-filled', time: '10:18', unread: 2, translating: true },
+  { name: 'Marcos', preview: 'If you like, I can send a sample this week.', previewIcon: 'microphone-filled', time: '10:18', unread: 2 },
   { name: 'Famille Douala', preview: 'Tantine: On mange à quelle heure ?', time: '09:59', unread: 14, mentioned: true, group: true },
-  { name: 'Amina', preview: 'Inshallah, see you on Sunday', time: '09:41', status: 'read', translating: true },
+  { name: 'Amina', preview: 'Inshallah, see you on Sunday', time: '09:41', status: 'read' },
   { name: 'Design crit', preview: 'Which bubble reads better?', previewIcon: 'poll-outline', time: '08:20', status: 'delivered', pinned: true, group: true },
   { name: 'Chidi', preview: 'Photo', previewIcon: 'image-outline', time: 'Yesterday', status: 'sent' }
 ]
-const filters = ['All', 'Unread', 'Groups', 'Babel']
+const filters = ['All', 'Unread', 'Groups']
 
 export function ChatsScreen({ onOpenChat }: { onOpenChat?: (name: string) => void }) {
   const theme = useTheme()
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState('chats')
-  const shown = chats.filter(chat => (filter === 'All' || (filter === 'Unread' && chat.unread) || (filter === 'Groups' && chat.group) || (filter === 'Babel' && chat.translating)) && chat.name.toLowerCase().includes(query.toLowerCase()))
+  const shown = chats.filter(chat => (filter === 'All' || (filter === 'Unread' && chat.unread) || (filter === 'Groups' && chat.group)) && chat.name.toLowerCase().includes(query.toLowerCase()))
   return (
     <View style={{ flex: 1, backgroundColor: theme.surface.outsideBg }}>
       <TopBar kind="tab" title="WhatsApp Babel" actions={[{ icon: 'camera-outline', label: 'Camera' }, { icon: 'menu-line-vertical-outline', label: 'More' }]} />
@@ -33,21 +33,22 @@ export function ChatsScreen({ onOpenChat }: { onOpenChat?: (name: string) => voi
         <SearchBar value={query} onChangeText={setQuery} />
         <View style={{ flexDirection: 'row', gap: space[150] }}>{filters.map(name => <Chip key={name} label={name} selected={name === filter} onPress={() => setFilter(name)} />)}</View>
       </View>
-      <ScrollView style={{ flex: 1 }}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 90 }}>
         {shown.map(({ group, ...chat }) => <ChatRow key={chat.name} {...chat} onPress={() => onOpenChat?.(chat.name)} />)}
         {!shown.length && <Text color={theme.text.defaultOtherMainSecondary} style={{ textAlign: 'center', padding: space[800] }}>No chats here. Try another filter.</Text>}
       </ScrollView>
-      <View style={{ position: 'absolute', right: 16, bottom: 88 }}><Fab label="New chat" /></View>
-      <BottomNav
+      <View style={{ position: 'absolute', right: 16, bottom: 94 }}><Fab label="New chat" /></View>
+      <View style={{ position: 'absolute', left: 10, right: 10, bottom: 12 }}><BottomNav
         active={tab}
         onChange={setTab}
         items={[
           { id: 'chats', label: 'Chats', icon: 'chat-outline', activeIcon: 'chat-filled', badge: 16 },
-          { id: 'updates', label: 'Updates', icon: 'updates-outline', activeIcon: 'updates-filled', badge: 'dot' },
-          { id: 'communities', label: 'Communities', icon: 'user-groups-outline', activeIcon: 'user-groups-filled' },
-          { id: 'calls', label: 'Calls', icon: 'phone-outline', activeIcon: 'phone-filled' }
+          { id: 'updates', label: 'Updates', icon: 'updates-outline', activeIcon: 'updates-filled' },
+          { id: 'communities', label: 'Communities', icon: 'user-groups-outline', activeIcon: 'user-groups-filled', badge: 'dot' },
+          { id: 'calls', label: 'Calls', icon: 'phone-outline', activeIcon: 'phone-filled', badge: 5 },
+          { id: 'you', label: 'You' }
         ]}
-      />
+      /></View>
     </View>
   )
 }

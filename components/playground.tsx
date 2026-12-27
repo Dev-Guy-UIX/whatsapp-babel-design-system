@@ -1,5 +1,6 @@
 'use client'
 import { useMemo, useState, type ReactNode } from 'react'
+import { Wallpaper } from '@/native/Wallpaper'
 import { figmaLink } from '@/src/data/components'
 import { Copy } from './copy'
 import { codeFor, demos, type Control, type Value, type Values } from './demos'
@@ -50,6 +51,7 @@ export function Playground({ slug, name, node, figmaName, variants, source, sour
     <section className="play" aria-label={`Try ${name}`}>
       <div className="play-top">
         <div className={`stage ${demo.stage === 'phone' ? 'screen' : demo.stage ?? 'plain'}`} data-brand={b} data-mode={m}>
+          {demo.stage === 'chat' && <Wallpaper />}
           <div className="stage-tools">
             <div className="segments" role="group" aria-label="Mapped mode of the preview">{(['light', 'dark'] as const).map(x => <button key={x} type="button" aria-pressed={m === x} onClick={() => setMode(x)}>{x === 'light' ? 'Light' : 'Dark'}</button>)}</div>
             <div className="segments" role="group" aria-label="Alias theme of the preview">{(['main', 'rose'] as const).map(x => <button key={x} type="button" aria-pressed={b === x} onClick={() => setBrand(x)}>{x === 'main' ? 'Main' : 'Theme 2'}</button>)}</div>

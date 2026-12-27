@@ -55,7 +55,7 @@ The voice bubble went through several tested versions until it felt like WhatsAp
 ## Source
 
 ```tsx
-import { createContext, useContext, type ReactNode } from 'react'
+import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Icon } from './Icon'
@@ -71,6 +71,9 @@ export type From = 'me' | 'friend'
 const FromContext = createContext<From>('friend')
 /** Parts ask the bubble who is speaking, so nobody has to repeat it. */
 export const useFrom = () => useContext(FromContext)
+
+/* In Figma the text moves 8 to the left when a quote or a card comes before it. Those parts say so with leads. */
+const LedContext = createContext(false)
 
 export type BubbleProps = {
   from?: From
@@ -91,15 +94,17 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, onRe
   const me = from === 'me'
   const fill = me ? theme.surface.primaryMessageBubbleMeBg : theme.surface.messageBubbleFriendBg
   const round = radius[1000]
+  const first = Children.toArray(children)[0]
+  const led = isValidElement(first) && Boolean((first.type as { leads?: boolean }).leads)
   return (
     <FromContext.Provider value={from}>
-      <View style={{ maxWidth: '86%', alignSelf: me ? 'flex-end' : 'flex-start', flexDirection: me ? 'row-reverse' : 'row', alignItems: 'center', gap: space[200], marginHorizontal: 7, marginBottom: reaction ? 18 : 0 }}>
+      <View style={{ maxWidth: onRetry ? 304 : 276, alignSelf: me ? 'flex-end' : 'flex-start', flexDirection: me ? 'row-reverse' : 'row', alignItems: 'center', gap: space[200], marginLeft: me ? 0 : 4, marginBottom: reaction ? 20 : 0 }}>
         <View style={{ flexShrink: 1 }}>
           <Pressable
             onLongPress={onLongPress}
             style={{ width, minWidth: 100, maxWidth: '100%', paddingBottom: space[100], backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
           >
-            {children}
+            <LedContext.Provider value={led}>{children}</LedContext.Provider>
           </Pressable>
           {!grouped && (
             <View aria-hidden style={{ position: 'absolute', top: 0, [me ? 'right' : 'left']: -6.5, transform: [{ scaleX: me ? -1 : 1 }] }}>
@@ -107,7 +112,7 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, onRe
             </View>
           )}
           {reaction && (
-            <View style={{ position: 'absolute', bottom: -19, [me ? 'right' : 'left']: 8 }}>
+            <View style={{ position: 'absolute', bottom: -20, [me ? 'right' : 'left']: 8 }}>
               <ReactionPill emoji={reaction} count={reactionCount} />
             </View>
           )}
@@ -123,7 +128,8 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, onRe
 }
 
 export function BubbleText({ children }: { children: ReactNode }) {
-  return <Text style={{ paddingTop: space[150], paddingHorizontal: space[250] }}>{children}</Text>
+  const me = useFrom() === 'me', led = useContext(LedContext)
+  return <Text style={{ paddingTop: me && led ? space[50] : space[100], paddingLeft: led ? space[200] : me ? space[250] : space[400], paddingRight: space[700] }}>{children}</Text>
 }
 
 export type BubbleFooterProps = {
@@ -136,8 +142,9 @@ export type BubbleFooterProps = {
 
 export function BubbleFooter({ time, status, translation }: BubbleFooterProps) {
   const theme = useTheme()
+  const me = useFrom() === 'me', led = useContext(LedContext)
   return (
-    <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[300], paddingLeft: space[250], paddingRight: space[200], marginTop: space[50] }}>
+    <View style={{ minHeight: me || (translation && !translation.lowConfidence && !translation.loading) ? 16 : 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 5, paddingLeft: led && !me ? space[300] : space[200], paddingRight: space[200], marginTop: me ? -space[50] : space[100] }}>
       {translation ? <LanguageBadge {...translation} /> : <View />}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
         <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{time}</Text>

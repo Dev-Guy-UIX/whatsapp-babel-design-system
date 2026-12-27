@@ -31,16 +31,17 @@ Do not rely on red alone. The arrow and its label say missed too.
 | direction (required) | `'incoming' \| 'outgoing'` |  |  |
 | missed | `boolean` |  |  |
 | video | `boolean` |  |  |
+| note | `string` |  | Why it was missed, such as Silenced by Do Not Disturb. |
 | onCall | `() => void` |  |  |
 
 ## Tokens
 
 - `theme.text.errorDefault` is Mapped / Text/Error/Default in Figma
-- `theme.text.defaultOnColorBg` is Mapped / Text/Default/On-Color-bg in Figma
+- `theme.text.defaultMainText` is Mapped / Text/Default/Main-Text in Figma
 - `theme.icon.errorDefault` is Mapped / Icon/Error/Default in Figma
 - `theme.icon.primaryDefault` is Mapped / Icon/Primary/Default in Figma
-- `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
-- `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
+- `theme.text.defaultSecondary` is Mapped / Text/Default/Secondary in Figma
+- `type.paragraphSm` is Font/Paragraph/Paragraph/Sm in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 
 ## Source
@@ -60,23 +61,26 @@ export type CallRowProps = {
   direction: 'incoming' | 'outgoing'
   missed?: boolean
   video?: boolean
+  /** Why it was missed, such as Silenced by Do Not Disturb. */
+  note?: string
   onCall?: () => void
 }
 
-export function CallRow({ name, source, when, direction, missed, video, onCall }: CallRowProps) {
+export function CallRow({ name, source, when, direction, missed, video, note, onCall }: CallRowProps) {
   const theme = useTheme()
   return (
-    <View style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[250], paddingVertical: space[200], paddingHorizontal: space[300] }}>
+    <View style={{ minHeight: 59, flexDirection: 'row', alignItems: 'center', gap: space[300], paddingVertical: space[200], paddingHorizontal: 13 }}>
       <Avatar name={name} source={source} />
-      <View style={{ flex: 1, minWidth: 0, gap: space[50] }}>
-        <Text variant="textXsSemiBold" numberOfLines={1} color={missed ? theme.text.errorDefault : theme.text.defaultOnColorBg}>{name}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
-          <Icon name={direction === 'incoming' ? 'call-incoming-outline' : 'call-outgoing-outline'} label={missed ? 'Missed' : direction} size={12} color={missed ? theme.icon.errorDefault : theme.icon.primaryDefault} />
-          <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{when}</Text>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Text variant="paragraphSm" numberOfLines={1} color={missed ? theme.text.errorDefault : theme.text.defaultMainText}>{name}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+          <Icon name={direction === 'incoming' ? 'call-incoming-outline' : 'call-outgoing-outline'} label={missed ? 'Missed' : direction} size={10} color={missed ? theme.icon.errorDefault : theme.icon.primaryDefault} />
+          <Text variant="paragraph2Xs" color={theme.text.defaultSecondary}>{when}</Text>
         </View>
+        {note && <Text variant="paragraph2Xs" color={theme.text.defaultSecondary}>{note}</Text>}
       </View>
-      <Pressable role="button" aria-label={`${video ? 'Video call' : 'Call'} ${name}`} onPress={onCall} hitSlop={14}>
-        <Icon name={video ? 'video-outline' : 'phone-outline'} size={20} />
+      <Pressable role="button" aria-label={`${video ? 'Video call' : 'Call'} ${name}`} onPress={onCall} hitSlop={15}>
+        <Icon name={video ? 'video-outline' : 'phone-outline'} size={18} />
       </Pressable>
     </View>
   )

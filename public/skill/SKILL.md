@@ -11,7 +11,7 @@ An independent design study by Ulrich UiX that adds translation to WhatsApp on A
 
 1. Find the component in the catalog below and read its page: `https://whatsapp-babel.vercel.app/components/<name>.md`.
 2. If you start from a Figma frame, match layers by name. Figma instance names map to the components in the catalog, and Figma variable names map to tokens (see below).
-3. If the files are not in the project yet, download `https://whatsapp-babel.vercel.app/whatsapp-babel-native.zip`. They need React Native 0.76 or later and `react-native-svg`.
+3. If the files are not in the project yet, download `https://whatsapp-babel.vercel.app/whatsapp-babel-native.zip`. They need React Native 0.77 or later and `react-native-svg`.
 
 ## Rules
 
@@ -45,7 +45,7 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 ### Atoms
 
 - [Icon](https://whatsapp-babel.vercel.app/components/icon.md): All 164 drawings behind one name. Swap the name and the drawing changes, nothing else moves.
-- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. It can carry a small sign on its corner.
+- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. The Babel sign exists as an option and is off.
 - [CountBadge](https://whatsapp-babel.vercel.app/components/count-badge.md): How many messages wait for you, and whether one of them names you.
 - [Chip](https://whatsapp-babel.vercel.app/components/chip.md): Filters a list in place.
 - [Toggle](https://whatsapp-babel.vercel.app/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
@@ -74,8 +74,8 @@ A Figma name like `Surface/Primary/Default-outside-tag` becomes `theme.surface.p
 
 ### Organisms
 
-- [TopBar](https://whatsapp-babel.vercel.app/components/top-bar.md): Who you are talking to, and whether Babel is translating.
-- [BottomNav](https://whatsapp-babel.vercel.app/components/bottom-nav.md): The four places of the app.
+- [TopBar](https://whatsapp-babel.vercel.app/components/top-bar.md): Who you are talking to, and how to call them.
+- [BottomNav](https://whatsapp-babel.vercel.app/components/bottom-nav.md): The five places of the app, in a bar that floats over the list.
 - [ChatRow](https://whatsapp-babel.vercel.app/components/chat-row.md): A whole conversation in one line.
 - [CallRow](https://whatsapp-babel.vercel.app/components/call-row.md): One call, which way it went, and a way to call back.
 

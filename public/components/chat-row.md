@@ -18,7 +18,7 @@ Do not let the preview take two lines.
 ## Example
 
 ```tsx
-<ChatRow name="Marcos" preview="I can send a sample" time="10:18" unread={2} translating />
+<ChatRow name="Marcos" preview="I can send a sample" time="10:18" unread={2} />
 ```
 
 ## Props
@@ -34,7 +34,6 @@ Do not let the preview take two lines.
 | unread | `number` | `0` |  |
 | mentioned | `boolean` |  |  |
 | pinned | `boolean` |  |  |
-| translating | `boolean` |  | Babel is translating this chat. |
 | onPress | `() => void` |  |  |
 
 ## Tokens
@@ -71,26 +70,26 @@ export type ChatRowProps = {
   unread?: number
   mentioned?: boolean
   pinned?: boolean
-  /** Babel is translating this chat. */
-  translating?: boolean
   onPress?: () => void
 }
 
-export function ChatRow({ name, source, preview, previewIcon, time, status, unread = 0, mentioned, pinned, translating, onPress }: ChatRowProps) {
+export function ChatRow({ name, source, preview, previewIcon, time, status, unread = 0, mentioned, pinned, onPress }: ChatRowProps) {
   const theme = useTheme()
   const quiet = theme.text.defaultOtherMainSecondary
   return (
-    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[250], paddingVertical: space[200], paddingHorizontal: space[300], backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
-      <Avatar name={name} source={source} badge={translating ? 'translate-outline' : undefined} />
+    <Pressable role="button" onPress={onPress} android_ripple={{ color: theme.surface.inputOutside }} style={({ pressed }) => ({ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[200], paddingVertical: space[200], paddingHorizontal: 11, backgroundColor: pressed ? theme.surface.inputOutside : 'transparent' })}>
+      <Avatar name={name} source={source} />
       <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[200] }}>
           <Text variant="textXsSemiBold" numberOfLines={1} color={theme.text.defaultOnColorBg} style={{ flexShrink: 1 }}>{name}</Text>
           <Text variant="paragraph2Xs" color={unread ? theme.text.primaryDefault : quiet}>{time}</Text>
         </View>
-        <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+        <View style={{ minHeight: 16, flexDirection: 'row', alignItems: 'center', gap: space[150] }}>
+          <View style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
           {status && <MessageStatus status={status} />}
-          {previewIcon && <Icon name={previewIcon} size={14} color={theme.icon.defaultOtherMainSecondary} />}
+          {previewIcon && <Icon name={previewIcon} size={12} color={theme.icon.defaultOtherMainSecondary} />}
           <Text numberOfLines={1} color={quiet} style={{ flex: 1 }}>{preview}</Text>
+          </View>
           {pinned && <Icon name="pin-filled" size={14} color={theme.icon.defaultOtherMainSecondary} label="Pinned" />}
           {unread > 0 && <CountBadge count={unread} mentioned={mentioned} />}
         </View>

@@ -32,7 +32,7 @@ Do not use it for system messages. That is a Notice.
 - `theme.surface.outsideBg` is Mapped / Surface/Outside-bg in Figma
 - `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
-- `shadow.poll` is Shadow/Pool in Figma
+- `shadow.bubble` is Shadow/Bubble chat bubble in Figma
 - `radius.600` is Alias / Border-Radius / 600 in Figma
 
 ## Source
@@ -46,7 +46,7 @@ import { radius, shadow, space } from './tokens'
 export function DateTag({ children }: { children: string }) {
   const theme = useTheme()
   return (
-    <View style={{ alignSelf: 'center', paddingVertical: space[150], paddingHorizontal: space[200], borderRadius: radius[600], backgroundColor: theme.surface.outsideBg, boxShadow: shadow.poll }}>
+    <View style={{ alignSelf: 'center', paddingVertical: space[150], paddingHorizontal: space[200], borderRadius: radius[600], backgroundColor: theme.surface.outsideBg, boxShadow: shadow.bubble }}>
       <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{children}</Text>
     </View>
   )

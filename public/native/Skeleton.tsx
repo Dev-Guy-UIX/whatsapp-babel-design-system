@@ -1,30 +1,54 @@
 import { useEffect, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
+import Svg, { Path } from 'react-native-svg'
 import { useNativeDriver, useReducedMotion } from './motion'
 import { useTheme } from './theme'
 import { radius, space } from './tokens'
 
-export type SkeletonProps = { lines?: 1 | 2 | 3; from?: 'me' | 'friend'; width?: number }
+export type SkeletonProps = {
+  lines?: 1 | 2 | 3
+  from?: 'me' | 'friend'
+  /** How long the last bar is. */
+  last?: `${number}%`
+  width?: number
+}
 
-/** Holds the place of a transcript or a translation while it is on its way. */
-export function Skeleton({ lines = 2, from = 'friend', width = 180 }: SkeletonProps) {
+/** Holds the place of a transcript or a translation while it is on its way. A light passes over the bars, as in Figma. */
+export function Skeleton({ lines = 2, from = 'friend', last = lines === 2 ? '52%' : '34%', width = 180 }: SkeletonProps) {
   const theme = useTheme()
   const reduced = useReducedMotion()
-  const pulse = useRef(new Animated.Value(1)).current
+  const light = useRef(new Animated.Value(0)).current
   useEffect(() => {
     if (reduced) return
-    const loop = Animated.loop(Animated.sequence([
-      Animated.timing(pulse, { toValue: 0.45, duration: 700, useNativeDriver }),
-      Animated.timing(pulse, { toValue: 1, duration: 700, useNativeDriver })
-    ]))
+    const loop = Animated.loop(Animated.timing(light, { toValue: 1, duration: 1400, useNativeDriver }))
     loop.start()
-    return () => { loop.stop(); pulse.setValue(1) }
-  }, [reduced, pulse])
+    return () => { loop.stop(); light.setValue(0) }
+  }, [reduced, light])
   return (
-    <View role="progressbar" aria-label="Loading" style={{ width, maxWidth: '100%', gap: space[100] }}>
+    <View role="progressbar" aria-label="Loading" style={{ width, maxWidth: '100%', gap: space[150], paddingTop: space[100] }}>
       {Array.from({ length: lines }, (_, i) => (
-        <Animated.View key={i} style={{ height: 12, width: i === lines - 1 && lines > 1 ? '60%' : '100%', borderRadius: radius[300], backgroundColor: from === 'me' ? theme.surface.loadingMe : theme.surface.loadingFriend, opacity: pulse }} />
+        <View key={i} style={{ height: 12, width: i < lines - 1 || lines === 1 ? '100%' : last, borderRadius: radius[300], overflow: 'hidden', backgroundColor: from === 'me' ? theme.surface.loadingMe : theme.surface.loadingFriend }}>
+          {!reduced && [60, 40, 20].map(size => (
+            <Animated.View key={size} style={{ position: 'absolute', top: -10, height: 32, width: size, left: -30 - size / 2, opacity: 0.2, backgroundColor: theme.surface.loadingFlash, transform: [{ translateX: light.interpolate({ inputRange: [0, 1], outputRange: [0, width + 60] }) }, { rotate: '20deg' }] }} />
+          ))}
+        </View>
       ))}
     </View>
+  )
+}
+
+export function Spinner({ color }: { color: string }) {
+  const reduced = useReducedMotion()
+  const turn = useRef(new Animated.Value(0)).current
+  useEffect(() => {
+    if (reduced) return
+    const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: 900, easing: Easing.linear, useNativeDriver }))
+    loop.start()
+    return () => loop.stop()
+  }, [reduced, turn])
+  return (
+    <Animated.View aria-hidden style={{ width: 10, height: 10, transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+      <Svg width={10} height={10} viewBox="0 0 10 10" fill="none"><Path d="M3.1 8.8A4.3 4.3 0 1 1 6.9 8.8" stroke={color} strokeWidth={1.4} /></Svg>
+    </Animated.View>
   )
 }

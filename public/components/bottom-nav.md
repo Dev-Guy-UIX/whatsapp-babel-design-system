@@ -1,11 +1,11 @@
 # BottomNav
 
-The four places of the app.
+The five places of the app, in a bar that floats over the list.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4729-285307 ("Bottom Nav Bar", 5 variants)
 - Source: https://whatsapp-babel.vercel.app/native/BottomNav.tsx
-- Needs: Icon, motion, Text, theme, tokens
+- Needs: Avatar, Icon, motion, Text, theme, tokens
 
 ## Use it
 
@@ -33,35 +33,46 @@ Do not show it inside a chat.
 
 - `theme.border.defaultMain` is Mapped / Borders/Default/Main in Figma
 - `theme.surface.outsideBg` is Mapped / Surface/Outside-bg in Figma
-- `theme.icon.primaryMain` is Mapped / Icon/Primary/main in Figma
-- `theme.icon.defaultTertiary` is Mapped / Icon/Default/Tetiary in Figma
+- `theme.border.onColorNavBarActiveIcon` is Mapped / Borders/On-Color/Nav-Bar-Active-Icon in Figma
 - `theme.surface.primaryDefaultOutsideTag` is Mapped / Surface/Primary/Default-outside-tag in Figma
+- `theme.icon.primaryMain` is Mapped / Icon/Primary/main in Figma
+- `theme.icon.defaultDisplay` is Mapped / Icon/Default/Display in Figma
 - `theme.surface.primaryDefault` is Mapped / Surface/Primary/Defult in Figma
 - `theme.text.onColorDisplay` is Mapped / Text/On-Color/Display in Figma
 - `theme.text.defaultOnColorBg` is Mapped / Text/Default/On-Color-bg in Figma
 - `type.paragraph3Xs` is Font/Paragraph/Paragraph/3Xs in Figma
-- `type.text2XsSemiBold` is Font/Text/Text 2Xs/Semi-Bold in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
+- `radius.2100` is Alias / Border-Radius / 2100 in Figma
 - `radius.round` is Alias / Border-Radius / Round in Figma
 
 ## Source
 
 ```tsx
 import { useEffect, useRef } from 'react'
-import { Animated, Pressable, View } from 'react-native'
+import { Animated, Pressable, View, type ImageSourcePropType } from 'react-native'
+import { Avatar } from './Avatar'
 import { Icon, type IconName } from './Icon'
 import { duration, easing, useNativeDriver, useReducedMotion } from './motion'
 import { Text } from './Text'
 import { useTheme } from './theme'
 import { borderWidth, radius, space } from './tokens'
 
-export type NavItem = { id: string; label: string; icon: IconName; activeIcon?: IconName; badge?: number | 'dot' }
+export type NavItem = {
+  id: string
+  label: string
+  /** Leave it out for your own tab: it shows your face. */
+  icon?: IconName
+  activeIcon?: IconName
+  source?: ImageSourcePropType
+  badge?: number | 'dot'
+}
 export type BottomNavProps = { items: NavItem[]; active: string; onChange?: (id: string) => void }
 
+/** A rounded bar that floats over the list. Give it 10 of space on each side. */
 export function BottomNav({ items, active, onChange }: BottomNavProps) {
   const theme = useTheme()
   return (
-    <View role="tablist" style={{ flexDirection: 'row', paddingVertical: space[250], paddingHorizontal: space[200], borderTopWidth: borderWidth[50], borderColor: theme.border.defaultMain, backgroundColor: theme.surface.outsideBg }}>
+    <View role="tablist" style={{ minHeight: 69, flexDirection: 'row', justifyContent: 'space-between', paddingVertical: space[300], paddingHorizontal: space[450], borderRadius: radius[2100], borderTopWidth: borderWidth[50], borderColor: theme.border.defaultMain, backgroundColor: theme.surface.outsideBg }}>
       {items.map(item => <NavTab key={item.id} item={item} active={item.id === active} onPress={() => onChange?.(item.id)} />)}
     </View>
   )
@@ -74,19 +85,23 @@ function NavTab({ item, active, onPress }: { item: NavItem; active: boolean; onP
   useEffect(() => {
     Animated.timing(grow, { toValue: active ? 1 : 0, duration: reduced ? 0 : duration.base, easing: easing.out, useNativeDriver }).start()
   }, [active, reduced, grow])
-  const ink = active ? theme.icon.primaryMain : theme.icon.defaultTertiary
+  const { icon, badge } = item, dot = badge === 'dot', width = icon ? 52 : 56, height = icon ? 28 : 32
   return (
-    <Pressable role="tab" aria-selected={active} onPress={onPress} style={{ flex: 1, minHeight: 48, alignItems: 'center', gap: space[100] }}>
-      <View style={{ width: 52, height: 28, alignItems: 'center', justifyContent: 'center' }}>
-        <Animated.View style={{ position: 'absolute', width: 52, height: 28, borderRadius: radius.round, backgroundColor: theme.surface.primaryDefaultOutsideTag, opacity: grow, transform: [{ scaleX: grow.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }} />
-        <Icon name={active ? item.activeIcon ?? item.icon : item.icon} size={20} color={ink} />
-        {item.badge !== undefined && (
-          <View aria-label={item.badge === 'dot' ? 'New' : `${item.badge} new`} style={{ position: 'absolute', left: 30, top: 1, minWidth: item.badge === 'dot' ? 8 : 14, height: item.badge === 'dot' ? 8 : 14, borderRadius: 7, paddingHorizontal: item.badge === 'dot' ? 0 : 3, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.primaryDefault }}>
-            {item.badge !== 'dot' && <Text variant="paragraph3Xs" color={theme.text.onColorDisplay}>{item.badge > 99 ? '99+' : item.badge}</Text>}
+    <Pressable role="tab" aria-selected={active} onPress={onPress} hitSlop={{ top: 8, bottom: 8 }} style={{ height: 45, minWidth: 0, alignItems: 'center' }}>
+      <View style={{ width, height, alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View style={{ position: 'absolute', width, height, borderRadius: radius.round, borderTopWidth: borderWidth[50], borderColor: theme.border.onColorNavBarActiveIcon, backgroundColor: theme.surface.primaryDefaultOutsideTag, opacity: grow, transform: [{ scaleX: grow.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }} />
+        {icon
+          ? <View><Icon name={active ? item.activeIcon ?? icon : icon} size={20} color={active ? theme.icon.primaryMain : theme.icon.defaultDisplay} cutout={theme.surface.primaryDefaultOutsideTag} /></View>
+          : <Avatar name={item.label} source={item.source} size={24} />}
+        {badge !== undefined && (
+          <View aria-label={dot ? 'New' : `${badge} new`} style={{ position: 'absolute', left: dot ? 34 : 28, top: dot ? 3 : 2, minWidth: dot ? 10 : 12, height: dot ? 10 : 12, borderRadius: 6, paddingHorizontal: dot ? 0 : 3.75, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.primaryDefault }}>
+            {!dot && <Text variant="paragraph3Xs" color={theme.text.onColorDisplay} style={{ fontSize: 7.5, lineHeight: 9 }}>{badge > 99 ? '99+' : badge}</Text>}
           </View>
         )}
       </View>
-      <Text variant={active ? 'text2XsSemiBold' : 'paragraph2Xs'} color={theme.text.defaultOnColorBg}>{item.label}</Text>
+      <Text variant="paragraph2Xs" numberOfLines={1} color={theme.text.defaultOnColorBg} style={{ position: 'absolute', top: 33 }}>{item.label}</Text>
+      {/* Keeps the tab as wide as its word. */}
+      <Text aria-hidden variant="paragraph2Xs" numberOfLines={1} style={{ height: 0, opacity: 0 }}>{item.label}</Text>
     </Pressable>
   )
 }

@@ -33,9 +33,9 @@ export function TranslatedText({ original, translation, language, time, status, 
   return (
     <>
       {loading
-        ? <View style={{ paddingTop: space[200], paddingHorizontal: space[250], paddingBottom: space[50] }}><Skeleton from={from} /></View>
+        ? <View style={{ paddingTop: space[100], paddingHorizontal: space[200] }}><Skeleton lines={3} from={from} width={126} /></View>
         : <Animated.View style={{ opacity: fade }}><BubbleText>{showingOriginal ? original : translation}</BubbleText></Animated.View>}
-      <BubbleFooter time={time} status={status} translation={loading ? undefined : { language, showingOriginal, lowConfidence, onPress: () => setShowingOriginal(value => !value) }} />
+      <BubbleFooter time={time} status={status} translation={{ language, loading, showingOriginal, lowConfidence, onPress: () => setShowingOriginal(value => !value) }} />
     </>
   )
 }

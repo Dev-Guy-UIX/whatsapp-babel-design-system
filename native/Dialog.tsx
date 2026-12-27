@@ -16,10 +16,10 @@ export type DialogProps = {
 export function Dialog({ title, children, confirm, cancel }: DialogProps) {
   const theme = useTheme()
   return (
-    <View role="alertdialog" aria-label={title} style={{ width: 304, maxWidth: '100%', gap: space[400], paddingTop: space[400], paddingHorizontal: space[500], paddingBottom: space[300], borderRadius: radius[1000], backgroundColor: theme.surface.outsideMenuList, boxShadow: `0px 8px 32px 0px ${theme.effect.shadowDefaultModal}` }}>
+    <View role="alertdialog" aria-label={title} style={{ width: 304, maxWidth: '100%', gap: space[400], paddingTop: space[400], paddingHorizontal: space[500], paddingBottom: space[550], borderRadius: radius[1000], backgroundColor: theme.surface.outsideMenuList, boxShadow: '0px 0px 22.5px 1.5px rgba(0, 0, 0, 0.1)' }}>
       <Text variant="paragraphLg" role="heading" color={theme.text.defaultOnColorBg}>{title}</Text>
       <Text color={theme.text.defaultOtherMain}>{children}</Text>
-      <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginVertical: -space[100], marginRight: space[200] }}>
         {cancel && <TextButton {...cancel} />}
         <TextButton {...confirm} />
       </View>

@@ -132,7 +132,8 @@ small.low { font-weight: 600; color: var(--ink) }
 .play > * { margin: 0 !important }
 .play-top { display: grid; grid-template-columns: minmax(0, 1fr) 280px }
 .stage { position: relative; min-width: 0; min-height: 400px; display: flex; flex-direction: column; background: var(--panel); color: var(--ink) }
-.stage.chat { background: var(--surface-chatsBg) }
+.stage.chat { background: var(--surface-chatsBg); overflow: hidden }
+.stage-tools, .stage-in, .sample-live, .assembly-stage { position: relative }
 .stage.screen { background: var(--sheet) }
 .stage-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px }
 .stage-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px 56px; min-width: 0 }

@@ -33,9 +33,9 @@ Do not use it to open another screen.
 
 - `theme.surface.primaryDefaultOutsideTag` is Mapped / Surface/Primary/Default-outside-tag in Figma
 - `theme.border.primaryDefaultTagBorder` is Mapped / Borders/Primary/Default-tag-border in Figma
-- `theme.border.defaultOtherMain` is Mapped / Borders/Default/other-main in Figma
+- `theme.border.onColorMain` is Mapped / Borders/On-Color/Main in Figma
 - `theme.text.primaryMain` is Mapped / Text/Primary/main in Figma
-- `theme.text.defaultOtherMainSecondary` is Mapped / Text/Default/other-main-Secondary in Figma
+- `theme.text.defaultOtherMain` is Mapped / Text/Default/other-main in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 - `radius.round` is Alias / Border-Radius / Round in Figma
 
@@ -59,15 +59,15 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
       hitSlop={{ top: 14, bottom: 14 }}
       android_ripple={{ color: theme.surface.primaryDefaultOutsideTag }}
       style={{
-        paddingVertical: space[100],
-        paddingHorizontal: space[250],
+        paddingVertical: space[100] - 1,
+        paddingHorizontal: space[250] - 1,
         borderRadius: radius.round,
-        borderWidth: borderWidth[50],
-        borderColor: selected ? theme.border.primaryDefaultTagBorder : theme.border.defaultOtherMain,
+        borderWidth: borderWidth[100],
+        borderColor: selected ? theme.border.primaryDefaultTagBorder : theme.border.onColorMain,
         backgroundColor: selected ? theme.surface.primaryDefaultOutsideTag : 'transparent'
       }}
     >
-      <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMainSecondary}>{label}</Text>
+      <Text variant="paragraph2Xs" color={selected ? theme.text.primaryMain : theme.text.defaultOtherMain}>{label}</Text>
     </Pressable>
   )
 }

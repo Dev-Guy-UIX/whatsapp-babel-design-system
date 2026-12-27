@@ -140,7 +140,7 @@ ${about}
 
 1. Find the component in the catalog below and read its page: \`${site}/components/<name>.md\`.
 2. If you start from a Figma frame, match layers by name. Figma instance names map to the components in the catalog, and Figma variable names map to tokens (see below).
-3. If the files are not in the project yet, download \`${site}/whatsapp-babel-native.zip\`. They need React Native 0.76 or later and \`react-native-svg\`.
+3. If the files are not in the project yet, download \`${site}/whatsapp-babel-native.zip\`. They need React Native 0.77 or later and \`react-native-svg\`.
 
 ## Rules
 
@@ -165,8 +165,10 @@ ${catalog}
 
 /* ---------- raw files and one zip ---------- */
 for (const [name, source] of Object.entries(sources)) write('public/native/' + name, source)
-const readme = `# WhatsApp Babel, React Native\n\n${about}\n\nNeeds React Native 0.76 or later and react-native-svg.\n\n    npm install react-native-svg\n\nPut this folder in your project, then:\n\n    import { ThemeProvider, ChatScreen } from './whatsapp-babel'\n\n    export default function App() {\n      return <ThemeProvider mode="light"><ChatScreen /></ThemeProvider>\n    }\n\nDocs: ${site}\nSource: https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system\nCase study: https://ulrich-uix.dev/projects/whatsapp-babel/\nFigma: ${figmaFile}\n\nMIT License, see LICENSE. It does not cover the WhatsApp name, logo or brand.\n`
-const entries = [['whatsapp-babel/README.md', readme], ['whatsapp-babel/LICENSE', read('LICENSE').replaceAll('\r\n', '\n')], ...Object.entries(sources).map(([n, s]) => ['whatsapp-babel/' + n, s]), ['whatsapp-babel/SKILL.md', read('public/skill/SKILL.md')]]
+const doodle = fs.readFileSync(path.join(root, 'native/chat-doodle.png'))
+write('public/native/chat-doodle.png', doodle)
+const readme = `# WhatsApp Babel, React Native\n\n${about}\n\nNeeds React Native 0.77 or later and react-native-svg.\n\n    npm install react-native-svg\n\nPut this folder in your project, then:\n\n    import { ThemeProvider, ChatScreen } from './whatsapp-babel'\n\n    export default function App() {\n      return <ThemeProvider mode="light"><ChatScreen /></ThemeProvider>\n    }\n\nDocs: ${site}\nSource: https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system\nCase study: https://ulrich-uix.dev/projects/whatsapp-babel/\nFigma: ${figmaFile}\n\nMIT License, see LICENSE. It does not cover the WhatsApp name, logo or brand, or the chat wallpaper drawing (chat-doodle.png), which contains the WhatsApp logo.\n`
+const entries = [['whatsapp-babel/README.md', readme], ['whatsapp-babel/LICENSE', read('LICENSE').replaceAll('\r\n', '\n')], ...Object.entries(sources).map(([n, s]) => ['whatsapp-babel/' + n, s]), ['whatsapp-babel/chat-doodle.png', doodle], ['whatsapp-babel/SKILL.md', read('public/skill/SKILL.md')]]
 const u16 = n => Buffer.from([n & 255, n >> 8]), u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b }
 let offset = 0; const local = [], central = []
 for (const [name, text] of entries) {

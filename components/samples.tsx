@@ -10,7 +10,7 @@ export function Sample({ slug, name, summary }: { slug: string; name: string; su
   const [values, setValues] = useState<Values>(() => Object.fromEntries(demo.controls.map(c => [c.prop, slug === 'icon' && c.prop === 'size' ? 44 : c.value])))
   return (
     <li className={`sample-card ${demo.stage ?? 'plain'}`}>
-      <div className="sample-live">{demo.stage === 'phone' ? <div className="mini">{demo.render(values, () => {})}</div> : demo.render(values, (p: string, v: Value) => setValues(old => ({ ...old, [p]: v })))}</div>
+      <div className="sample-live">{demo.stage === 'chat' && <B.Wallpaper />}{demo.stage === 'phone' ? <div className="mini">{demo.render(values, () => {})}</div> : demo.render(values, (p: string, v: Value) => setValues(old => ({ ...old, [p]: v })))}</div>
       <h3><Link href={`/components/${slug}`}>{name}</Link></h3><p>{summary}</p>
     </li>
   )
@@ -25,6 +25,7 @@ export function Assembly() {
     <div className="assembly">
       <div className="assembly-parts" role="group" aria-label="Parts of the bubble">{part('reply', 'ReplyQuote')}{part('translated', 'TranslatedText')}{part('reaction', 'Reaction')}{part('mine', 'From me')}</div>
       <div className="assembly-stage">
+        <B.Wallpaper />
         <B.Bubble from={on.mine ? 'me' : 'friend'} reaction={on.reaction ? '👍' : undefined}>
           {on.reply && <B.ReplyQuote name={on.mine ? 'Marcos' : 'You'} text="Can you do CIF Lagos?" />}
           {on.translated ? <B.TranslatedText original="Sim, sem problema. Envio o contrato hoje." translation="Yes, no problem. I’ll send the contract today." language="Portuguese" time="10:21" /> : <><B.BubbleText>Yes, no problem. I’ll send the contract today.</B.BubbleText><B.BubbleFooter time="10:21" status={on.mine ? 'read' : undefined} /></>}
