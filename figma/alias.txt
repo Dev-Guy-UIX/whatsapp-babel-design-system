@@ -145,3 +145,4 @@ Colors/Primary-Detail/Button-Lines-Light=#c4e7bf~>Colors/Pink/200~>Colors/Blue/2
 Colors/Primary-Detail/Button-Lines-Dark=#2a5f4b~>Colors/Pink/600~>Colors/Blue/700
 Colors/Primary-Detail/Tag-Border-Light=#b4ceb2~>Colors/Pink/200~>Colors/Blue/300
 Colors/Primary-Detail/Tag-Border-Dark=#24433b~>Colors/Pink/800~>Colors/Blue/800
+Colors/Secondary-Detail/Reply-Name-Light=>Colors/Purple/400~>Colors/Cyan/800~>Colors/Purple/400
