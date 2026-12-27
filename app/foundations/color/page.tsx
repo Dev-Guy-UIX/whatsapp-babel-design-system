@@ -7,7 +7,7 @@ const spelled: Record<string, string> = { 'Lemom-Green': 'Lemon green', Fussia: 
 const ramps = Object.entries(Object.groupBy(tokens.brand.filter(t => t.name.startsWith('Colors/') && !t.name.includes('Foundation')), t => t.name.split('/')[1])).map(([name, list]) => ({ name: spelled[name] ?? name, steps: list!.map(t => ({ step: t.name.split('/')[2], value: t.value })).sort((a, b) => +a.step - +b.step) }))
 const inUse = ['Green', 'Pink', 'Slate', 'Slate secondary', 'Purple', 'Cyan', 'Blue', 'Red', 'Orange', 'Yellow']
 ramps.sort((a, b) => (inUse.indexOf(a.name) + 99) % 99 - (inUse.indexOf(b.name) + 99) % 99)
-const themes = [['main.light', 'Main, light'], ['main.dark', 'Main, dark'], ['rose.light', 'Theme 2, light'], ['rose.dark', 'Theme 2, dark']] as const
+const themes = [['main.light', 'Green (Main), light'], ['main.dark', 'Green (Main), dark'], ['rose.light', 'Pink (Theme 2), light'], ['rose.dark', 'Pink (Theme 2), dark']] as const
 const pairs = [
   ['Message in my bubble', 'text.defaultMainText', 'surface.primaryMessageBubbleMeBg'], ['Message in a friend’s bubble', 'text.defaultMainText', 'surface.messageBubbleFriendBg'],
   ['Time in my bubble', 'text.defaultOtherMainSecondary', 'surface.primaryMessageBubbleMeBg'], ['Time in a friend’s bubble', 'text.defaultOtherMainSecondary', 'surface.messageBubbleFriendBg'],

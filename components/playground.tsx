@@ -4,7 +4,7 @@ import { Wallpaper } from '@/native/Wallpaper'
 import { figmaLink } from '@/src/data/components'
 import { Copy } from './copy'
 import { codeFor, demos, type Control, type Value, type Values } from './demos'
-import { useBrand, useMode } from './theme-switch'
+import { ColorSegments, useBrand, useMode } from './theme-switch'
 
 /** Colors for the short JSX that changes while you play. Longer files are highlighted when the site is built. */
 function paint(code: string) {
@@ -53,8 +53,8 @@ export function Playground({ slug, name, node, figmaName, variants, source, sour
         <div className={`stage ${demo.stage === 'phone' ? 'screen' : demo.stage ?? 'plain'}`} data-brand={b} data-mode={m}>
           {demo.stage === 'chat' && <Wallpaper />}
           <div className="stage-tools">
-            <div className="segments" role="group" aria-label="Mapped mode of the preview">{(['light', 'dark'] as const).map(x => <button key={x} type="button" aria-pressed={m === x} onClick={() => setMode(x)}>{x === 'light' ? 'Light' : 'Dark'}</button>)}</div>
-            <div className="segments" role="group" aria-label="Alias theme of the preview">{(['main', 'rose'] as const).map(x => <button key={x} type="button" aria-pressed={b === x} onClick={() => setBrand(x)}>{x === 'main' ? 'Main' : 'Theme 2'}</button>)}</div>
+            <div className="segments" role="group" aria-label="Brightness of this preview">{(['light', 'dark'] as const).map(x => <button key={x} type="button" aria-pressed={m === x} onClick={() => setMode(x)}>{x === 'light' ? 'Light' : 'Dark'}</button>)}</div>
+            <ColorSegments label="Color of this preview" value={b} onChange={setBrand} />
           </div>
           <div className="stage-in">{demo.render(values, set)}</div>
         </div>

@@ -16,16 +16,47 @@ export function setTheme(key: 'brand' | 'mode', value: string) {
 /** Runs before the first paint, so a saved dark theme never flashes white. */
 export const themeScript = `try{var d=document.documentElement.dataset,b=localStorage.getItem('babel-brand'),m=localStorage.getItem('babel-mode');if(b==='rose')d.brand=b;if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))d.mode='dark'}catch(e){}`
 
+/** The names people see. In Figma these are Main theme and Theme 2. */
+export const colors = [['main', 'Green'], ['rose', 'Pink']] as const
+export const modes = [['light', 'Light'], ['dark', 'Dark']] as const
+
+/** One button that says what it is. Every choice in the panel is named and drawn with its own real colors. */
 export function ThemeSwitch() {
   const brand = useBrand(), mode = useMode()
   return (
-    <div className="switches">
-      <button type="button" className="round" onClick={() => setTheme('brand', brand === 'main' ? 'rose' : 'main')} aria-label={`Color theme: ${brand === 'main' ? 'green' : 'pink'}. Change it`} title="Change the Alias theme">
-        <span className="swap"><i /><i /></span>
+    <div className="theme">
+      <button type="button" className="theme-button" popoverTarget="theme-panel" aria-label={`Theme: ${brand === 'main' ? 'green' : 'pink'}, ${mode}`}>
+        <i aria-hidden /><span>Theme</span><Icon name="chevron-down-outline" size={14} />
       </button>
-      <button type="button" className="round" onClick={() => setTheme('mode', mode === 'light' ? 'dark' : 'light')} aria-label={mode === 'light' ? 'Use dark mode' : 'Use light mode'} title="Change the Mapped mode">
-        <Icon name="theme-star-outline" size={20} />
-      </button>
+      <div id="theme-panel" popover="auto" role="dialog" aria-label="Theme">
+        <fieldset>
+          <legend>Color</legend>
+          {colors.map(([value, label]) => <Choice key={value} group="site-color" label={label} on={brand === value} brand={value} mode={mode} onChoose={() => setTheme('brand', value)} />)}
+        </fieldset>
+        <fieldset>
+          <legend>Brightness</legend>
+          {modes.map(([value, label]) => <Choice key={value} group="site-brightness" label={label} on={mode === value} brand={brand} mode={value} onChoose={() => setTheme('mode', value)} />)}
+        </fieldset>
+        <p>Changes this site and every example in it.</p>
+      </div>
+    </div>
+  )
+}
+
+function Choice({ group, label, on, brand, mode, onChoose }: { group: string; label: string; on: boolean; brand: string; mode: string; onChoose: () => void }) {
+  return (
+    <label className="theme-choice">
+      <span className="theme-chat" data-brand={brand} data-mode={mode} aria-hidden><b /><b /></span>
+      <span className="theme-name"><input type="radio" name={group} checked={on} onChange={onChoose} />{label}</span>
+    </label>
+  )
+}
+
+/** Green or Pink, for one preview or for the whole site. */
+export function ColorSegments({ label, value, onChange }: { label: string; value: string; onChange: (value: 'main' | 'rose') => void }) {
+  return (
+    <div className="segments" role="group" aria-label={label}>
+      {colors.map(([id, name]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}><i className="dot" data-brand={id} data-mode="light" aria-hidden />{name}</button>)}
     </div>
   )
 }
