@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Pressable, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { Icon } from './Icon'
@@ -39,14 +40,15 @@ const petals = ['M11.8122 3.2894C12.7266 4.6872 12.6718 6.341 11.6899 6.9833C10.
 
 /** Icon/Meta-AI in its own colors: they belong to Meta AI, not to the theme. */
 function MetaAi() {
+  const id = useId()
   return (
     <Svg width={20} height={20} viewBox="0 0 20 20" fill="none">
       <Defs>
-        <LinearGradient id="meta-ai" gradientUnits="userSpaceOnUse" x1={10} y1={-5.8} x2={10} y2={21.4}>
+        <LinearGradient id={id} gradientUnits="userSpaceOnUse" x1={10} y1={-5.8} x2={10} y2={21.4}>
           <Stop offset={0} stopColor="rgb(196, 120, 220)" /><Stop offset={0.46} stopColor="rgb(222, 88, 245)" /><Stop offset={0.81} stopColor="rgb(76, 64, 172)" />
         </LinearGradient>
       </Defs>
-      {petals.map(petal => <Path key={petal} d={petal} fill="url(#meta-ai)" />)}
+      {petals.map(petal => <Path key={petal} d={petal} fill={`url(#${id})`} />)}
     </Svg>
   )
 }
