@@ -1,4 +1,4 @@
-import data from './data/tokens.json'
+import data from './data/tokens.json' with { type: 'json' }
 import type { Traced } from '@/components/tracer'
 
 type Data = {

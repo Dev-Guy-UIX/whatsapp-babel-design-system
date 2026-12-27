@@ -76,7 +76,7 @@ export function Sheet({ title, caption, image, imageSize = { width: 200, height:
               const main = i === actions.length - 1 && !action.outlined
               const color = main ? theme.text.primaryOnColor : i === actions.length - 1 ? theme.text.primaryDefault : theme.text.defaultTertiary
               return (
-                <Pressable key={action.label} role="button" onPress={() => leave.current(action.onPress ?? onClose)} hitSlop={{ top: 8, bottom: 8 }} style={({ pressed }) => ({ flex: 1, minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[100], paddingHorizontal: space[200], borderRadius: radius.round, borderWidth: main ? 0 : borderWidth[100], borderColor: theme.border.defaultMain, backgroundColor: main ? theme.surface.primaryDefault : 'transparent', opacity: pressed ? 0.8 : 1 })}>
+                <Pressable key={action.label} role="button" onPress={() => leave.current(action.onPress ?? onClose)} hitSlop={{ top: 8, bottom: 8 }} style={({ pressed }) => ({ flex: 1, minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[100], paddingHorizontal: space[200], borderRadius: radius.round, borderWidth: main ? 0 : borderWidth[100], borderColor: theme.border.defaultMain, backgroundColor: main ? theme.surface.primaryTextBg : 'transparent', opacity: pressed ? 0.8 : 1 })}>
                   {action.icon && <Icon name={action.icon} size={16} color={color} />}
                   <Text variant="textXsSemiBold" color={color}>{action.label}</Text>
                 </Pressable>

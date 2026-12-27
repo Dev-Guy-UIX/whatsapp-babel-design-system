@@ -8,6 +8,7 @@
   --ink: var(--text-defaultMainText);
   --quiet: var(--text-defaultOtherMainSecondary);
   --brand: var(--surface-primaryDefault);
+  --brand-fill: var(--surface-primaryTextBg);
   --brand-soft: var(--surface-primaryDefaultOutsideTag);
   --brand-ink: var(--text-primaryMain);
   --sheet: var(--surface-mainSecondaryCommunityIcon);
@@ -323,7 +324,7 @@ fieldset .segments { border-radius: 19px }
 .search p { padding: 28px; color: var(--quiet) }
 
 /* ---------- try babel ---------- */
-.new { margin-left: 8px; padding: 1px 9px; border-radius: 0 9px 9px 9px; background: var(--brand); color: var(--text-primaryOnColor); font-size: 12px; font-weight: 600; font-style: normal; line-height: 18px }
+.new { margin-left: 8px; padding: 1px 9px; border-radius: 0 9px 9px 9px; background: var(--brand-fill); color: var(--text-primaryOnColor); font-size: 12px; font-weight: 600; font-style: normal; line-height: 18px }
 .try-page { gap: 24px }
 .try-side { display: grid; gap: 18px }
 .try-head { display: grid; gap: 6px }
@@ -354,7 +355,7 @@ fieldset .segments { border-radius: 19px }
 .coach li[data-on=done]::before { background: var(--brand) }
 .coach li > i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); font-style: normal; font-size: 13px; font-weight: 600 }
 .coach li[data-on=done] > i { background: var(--brand-soft); color: var(--brand-ink); box-shadow: none }
-.coach li[data-on=now] > i { background: var(--brand); color: var(--text-primaryOnColor); box-shadow: none }
+.coach li[data-on=now] > i { background: var(--brand-fill); color: var(--text-primaryOnColor); box-shadow: none }
 .coach li strong { display: block; padding-top: 2px; font-size: 15px; font-weight: 500; line-height: 1.45 }
 .coach li[data-on=now] strong { color: var(--ink); font-weight: 600 }
 .coach p:not([class]) { margin: 4px 0 12px; font-size: 16px; line-height: 1.5; color: var(--ink); animation: coach .35s cubic-bezier(.2,0,0,1) }
@@ -376,7 +377,7 @@ fieldset .segments { border-radius: 19px }
 .view[data-view=chat], .view[data-view=settings] { animation: push .3s cubic-bezier(.2,0,0,1) }
 .view[data-view=chats] { animation: back .3s cubic-bezier(.2,0,0,1) }
 .ring { position: absolute; z-index: 5; pointer-events: none; box-shadow: 0 0 0 2px var(--brand); animation: ring 1.5s ease-out infinite }
-.lead { position: absolute; z-index: 5; left: 50%; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: var(--brand); color: var(--text-primaryOnColor); font-size: 14px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 4px 14px #0003 }
+.lead { position: absolute; z-index: 5; left: 50%; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: var(--brand-fill); color: var(--text-primaryOnColor); font-size: 14px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 4px 14px #0003 }
 .lead.up { top: 62px } .lead.down { bottom: 84px }
 .lead::after { content: ''; position: absolute; inset: -8px }
 @keyframes push { from { transform: translateX(28px); opacity: 0 } }

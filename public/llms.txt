@@ -6,7 +6,7 @@ Every component page has a plain markdown version: add `.md` to its address.
 
 ## Start here
 
-- [Design tokens](https://whatsapp-babel.vercel.app/tokens.json): all 841 Figma variables with their modes, in the W3C format
+- [Design tokens](https://whatsapp-babel.vercel.app/tokens.json): all 850 Figma variables with their modes, in the W3C format
 - [Everything in one file](https://whatsapp-babel.vercel.app/llms-full.txt)
 - [All React Native files](https://whatsapp-babel.vercel.app/whatsapp-babel-native.zip)
 - [Figma file](https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study)
