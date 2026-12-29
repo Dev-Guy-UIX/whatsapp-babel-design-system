@@ -41,7 +41,7 @@ export type ChatMessage = {
   phase?: 'original' | 'loading' | 'unavailable'
   /** Babel is not sure, and why. */
   unsure?: string
-  reply?: { name: string; text: string; original?: string; icon?: IconName; hint?: boolean }
+  reply?: { name: string; text: string; original?: string; icon?: IconName; hint?: boolean; image?: ImageSourcePropType }
   reaction?: string
   reactions?: number
   forwarded?: boolean
@@ -49,6 +49,7 @@ export type ChatMessage = {
   voice?: { length: number; heard?: boolean }
   poll?: { question: string; original?: string; options: (PollOption & { original?: string })[]; selected?: string[] }
   file?: { image?: ImageSourcePropType; title: string; details: string[] }
+  link?: { image?: ImageSourcePropType; title: string; description?: string; link: string; large?: boolean }
   event?: { title: string; description: string; actions: string[] }
   photos?: { sources: ImageSourcePropType[]; label: string; more?: number; video?: string; height?: number }
   sticker?: { source: ImageSourcePropType; label: string }
@@ -131,7 +132,7 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
   const nameOf = (message: ChatMessage) => message.from === 'me' ? 'You' : people[message.from ?? '']?.name ?? bar.title
   const act = (message: ChatMessage, action: MessageAction) => {
     setHeld(undefined)
-    if (action === 'reply') setReply({ id: message.id, name: nameOf(message), text: message.voice ? `Voice message (${clock(message.voice.length)})` : (on && !message.phase ? message.text : message.original ?? message.text) ?? message.poll?.question ?? message.file?.title ?? message.photos?.label ?? message.event?.title ?? '', voice: Boolean(message.voice) })
+    if (action === 'reply') setReply({ id: message.id, name: nameOf(message), text: message.voice ? `Voice message (${clock(message.voice.length)})` : (on && !message.phase ? message.text : message.original ?? message.text) ?? message.poll?.question ?? message.file?.title ?? message.photos?.label ?? message.sticker?.label ?? message.link?.title ?? message.event?.title ?? '', voice: Boolean(message.voice), image: message.photos?.sources[0] ?? message.sticker?.source ?? message.file?.image ?? message.link?.image })
     if (action === 'original') setOriginals(list => list.includes(message.id) ? list.filter(id => id !== message.id) : [...list, message.id])
     onAction?.(message.id, action)
   }
@@ -218,25 +219,29 @@ function Row({ message: m, grouped, group, people, on, loading: all, title, sour
   const translation = ready ? { language: m.language ?? '', lowConfidence: Boolean(m.unsure), reason: m.unsure } : loading ? { language: m.language ?? '', loading } : undefined
   const pick = (text: string, other?: string) => foreign && !ready && other !== undefined ? other : text
   const shell = { from: me ? 'me' as const : 'friend' as const, grouped, reaction: m.reaction, reactionCount: m.reactions, onLongPress: onHold, sender: group && person ? person : undefined }
-  if (m.sticker) return <Bubble {...shell} bare><Sticker {...m.sticker} time={time} /></Bubble>
+  if (m.sticker && !m.reply) return <Bubble {...shell} bare><Sticker {...m.sticker} time={time} status={m.status} /></Bubble>
   if (m.hint) return <Bubble {...shell}><BubbleHint icon={m.hint.icon} time={time} status={m.status}>{m.hint.text}</BubbleHint></Bubble>
   const footer = <BubbleFooter time={time} status={m.status} translation={translation} />
   const words = m.text === undefined && m.original === undefined ? null
     : foreign && on && m.phase !== 'original' && m.phase !== 'unavailable'
       ? <TranslatedText original={m.original!} translation={m.text ?? ''} language={m.language ?? ''} time={time} loading={loading} showOriginal={original} lowConfidence={Boolean(m.unsure)} reason={m.unsure} />
       : <><BubbleText>{pick(m.text ?? '', m.original)}</BubbleText><BubbleFooter time={time} status={m.status} translation={on && m.phase === 'unavailable' ? { language: m.language ?? '', lowConfidence: true, reason: 'Translation unavailable', onPress: onRetry } : undefined} /></>
+  /* One photo or video without words has its time on the picture. */
+  const alone = m.photos?.sources.length === 1 && !words
   return (
     <Bubble {...shell}>
-      {m.reply && <ReplyQuote name={m.reply.name} text={!on && m.reply.original ? m.reply.original : m.reply.text} icon={m.reply.icon} hint={m.reply.hint} />}
+      {m.reply && <ReplyQuote name={m.reply.name} text={!on && m.reply.original ? m.reply.original : m.reply.text} icon={m.reply.icon} hint={m.reply.hint} image={m.reply.image} />}
       {m.forwarded && <BubbleForwarded />}
       {m.voice && <VoiceMessage name={person?.name ?? (me ? 'You' : title)} source={me ? people.me?.source : person?.source ?? source} length={m.voice.length} heard={m.voice.heard} time={time} status={m.status} state={me || !on ? 'none' : m.phase === 'unavailable' ? 'failed' : loading ? 'loading' : ready ? 'ready' : 'none'} language={m.language} transcript={m.original} translation={m.text} showOriginal={original} lowConfidence={Boolean(m.unsure)} reason={m.unsure} onRetry={onRetry} onPlay={onPlay} />}
       {m.poll && (loading
         ? <><View style={{ padding: 8 }}><Skeleton lines={3} width={230} /></View>{footer}</>
         : <Poll question={pick(m.poll.question, m.poll.original)} options={m.poll.options.map(({ original: other, ...option }) => ({ ...option, label: pick(option.label, other) }))} selected={m.poll.selected} onVote={onVote} time={time} status={m.status} translation={translation} />)}
       {m.file && <Attachment {...m.file} width={236} />}
+      {m.link && <Attachment {...m.link} />}
+      {m.sticker && <Sticker {...m.sticker} />}
       {m.event && <Attachment icon="calendar-outline" title={m.event.title} description={m.event.description} width={248} actions={m.event.actions.map(label => ({ label }))}>{footer}</Attachment>}
-      {m.photos && <Media sources={m.photos.sources} label={m.photos.label} more={m.photos.more} video={m.photos.video} height={m.photos.height} />}
-      {!m.voice && !m.poll && !m.event && (words ?? footer)}
+      {m.photos && <Media sources={m.photos.sources} label={m.photos.label} more={m.photos.more} video={m.photos.video} height={m.photos.height} time={alone ? time : undefined} status={m.status} />}
+      {!m.voice && !m.poll && !m.event && !alone && (words ?? footer)}
     </Bubble>
   )
 }

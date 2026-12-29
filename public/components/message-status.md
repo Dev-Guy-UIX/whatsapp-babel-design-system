@@ -27,6 +27,7 @@ Do not recolor it. Blue means read, and people already know that.
 | --- | --- | --- | --- |
 | status (required) | `Status` |  |  |
 | size | `number` | `16` |  |
+| color | `string` |  | On top of a picture, where the usual gray would be lost. Read stays blue. |
 
 ## Tokens
 
@@ -48,9 +49,16 @@ const icons: Record<Status, [IconName, string]> = {
   read: ['checks-outline', 'Read']
 }
 
-export function MessageStatus({ status, size = 16 }: { status: Status; size?: number }) {
+export type MessageStatusProps = {
+  status: Status
+  size?: number
+  /** On top of a picture, where the usual gray would be lost. Read stays blue. */
+  color?: string
+}
+
+export function MessageStatus({ status, size = 16, color }: MessageStatusProps) {
   const theme = useTheme()
   const [name, label] = icons[status]
-  return <Icon name={name} label={label} size={size} color={status === 'read' ? theme.icon.primaryBlueSecondary : theme.icon.defaultOtherMainSecondary} />
+  return <Icon name={name} label={label} size={size} color={status === 'read' ? theme.icon.primaryBlueSecondary : color ?? theme.icon.defaultOtherMainSecondary} />
 }
 ```

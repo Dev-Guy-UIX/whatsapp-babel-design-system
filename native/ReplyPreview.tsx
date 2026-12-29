@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { Animated, Pressable, View } from 'react-native'
+import { Animated, Image, Pressable, View, type ImageSourcePropType } from 'react-native'
 import { Icon } from './Icon'
 import { duration, easing, useReducedMotion } from './motion'
 import { Text } from './Text'
 import { useTheme } from './theme'
 import { radius, space } from './tokens'
 
-export type ReplyTo = { id: string; name: string; text: string; voice?: boolean }
+export type ReplyTo = { id: string; name: string; text: string; voice?: boolean; image?: ImageSourcePropType }
 
 /** The message you are answering, on top of the text field or the recorder. */
 export function ReplyPreview({ reply, onClose }: { reply: ReplyTo; onClose?: () => void }) {
@@ -26,6 +26,7 @@ export function ReplyPreview({ reply, onClose }: { reply: ReplyTo; onClose?: () 
             <Text variant="paragraph2Xs" numberOfLines={2} color={theme.text.defaultOtherMainSecondary} style={{ flexShrink: 1 }}>{reply.text}</Text>
           </View>
         </View>
+        {reply.image && <Image source={reply.image} aria-hidden resizeMode="cover" style={{ width: 42, height: 'auto', alignSelf: 'stretch' }} />}
         <Pressable role="button" aria-label="Stop answering this message" onPress={onClose} hitSlop={16} style={{ position: 'absolute', top: 6, right: 8, width: 14, height: 14, borderRadius: 7, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.icon.defaultClose }}>
           <Icon name="cross-outline" size={8} color={theme.icon.defaultSecondary} />
         </Pressable>

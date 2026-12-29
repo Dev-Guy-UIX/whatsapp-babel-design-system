@@ -1,14 +1,15 @@
 import { useId, type ReactNode } from 'react'
 import { Image, Pressable, View, type ImageSourcePropType } from 'react-native'
-import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-import { useHold } from './Bubble'
+import Svg, { Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
+import { useAtTop, useFrom, useHold } from './Bubble'
 import { Icon } from './Icon'
+import { MessageStatus, type Status } from './MessageStatus'
 import { Text } from './Text'
 import { useTheme } from './theme'
-import { radius, space } from './tokens'
+import { radius, shadow, space } from './tokens'
 
 export type MediaProps = {
-  /** One picture fills the bubble. From four on, they sit in a grid of two by two. */
+  /** One picture fills the bubble. Two sit on top of each other, three make two and one, and from four on they are two by two. */
   sources: ImageSourcePropType[]
   /** What the pictures show. Read by screen readers. */
   label: string
@@ -17,26 +18,34 @@ export type MediaProps = {
   /** The length of a video, such as 0:10. */
   video?: string
   height?: number
+  /** For one picture without words: the time sits on the picture, and no BubbleFooter follows. */
+  time?: string
+  /** Only for your own messages, beside the time. */
+  status?: Status
   onPress?: () => void
   /** The words under the picture. */
   children?: ReactNode
 }
 
-/** Photos and videos. They almost touch the edge of the bubble. */
-export function Media({ sources, label, more = 0, video, height = 242, onPress, children }: MediaProps) {
+/** Photos and videos. They reach the edges of the bubble, and the bubble cuts their corners. */
+export function Media({ sources, label, more = 0, video, height = 242, time, status, onPress, children }: MediaProps) {
   const theme = useTheme()
   const hold = useHold()
-  const grid = sources.length > 3
+  const atTop = useAtTop(), me = useFrom() === 'me'
+  const shown = sources.slice(0, 4)
+  /* How much of the row each picture takes. */
+  const wide = (i: number) => shown.length === 2 || (shown.length === 3 && i === 2)
+  const onPicture = Boolean(time) && !children && shown.length === 1
   return (
     <View style={{ width: '100%', minWidth: 200 }}>
-      <Pressable role="button" aria-label={video ? `Play the video: ${label}` : label} onPress={onPress} {...hold} style={{ margin: space[100], marginBottom: children ? 0 : space[50], borderRadius: radius[800], overflow: 'hidden' }}>
-        {grid
+      <Pressable role="button" aria-label={video ? `Play the video: ${label}` : label} onPress={onPress} {...hold} style={{ marginTop: atTop ? 0 : space[100], marginBottom: me && !onPicture ? space[100] : 0 }}>
+        {shown.length > 1
           ? (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 2 }}>
-              {sources.slice(0, 4).map((source, i) => (
-                <View key={i} style={{ flexGrow: 1, flexBasis: '48%', aspectRatio: 1, borderRadius: radius[500], overflow: 'hidden', backgroundColor: theme.surface.neutralSurfaceWhite }}>
+              {shown.map((source, i) => (
+                <View key={i} style={{ flexGrow: 1, flexBasis: wide(i) ? '100%' : '48%', aspectRatio: wide(i) ? 2 : 1, overflow: 'hidden', backgroundColor: theme.surface.neutralSurfaceWhite }}>
                   <Image source={source} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
-                  {i === 3 && more > 0 && <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.surfaceSpeed }}><Text variant="paragraph2x" color={theme.text.defaultNeutralTextWhite}>+{more}</Text></View>}
+                  {i === shown.length - 1 && more > 0 && <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.surfaceSpeed }}><Text variant="paragraph2x" color={theme.text.defaultNeutralTextWhite}>+{more}</Text></View>}
                 </View>
               ))}
             </View>
@@ -44,16 +53,22 @@ export function Media({ sources, label, more = 0, video, height = 242, onPress, 
           : (
             <View style={{ height, backgroundColor: theme.surface.neutralSurfaceWhite }}>
               <Image source={sources[0]} resizeMode="cover" style={{ width: '100%', height }} />
+              {video && <Shade />}{onPicture && <CornerShade />}
               {video && (
                 <>
-                  <Shade />
                   <View style={{ position: 'absolute', top: height / 2 - 20, left: '50%', marginLeft: -20, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.videoPlayer }}>
                     <Svg width={20} height={20} viewBox="0 0 24 24"><Path d="M5.5 4.2C5.5 3.42 6.34 2.94 7.01 3.33L20.5 11.13C21.17 11.52 21.17 12.48 20.5 12.87L7.01 20.67C6.34 21.06 5.5 20.58 5.5 19.8Z" fill={theme.icon.defaultVideoPlayer} /></Svg>
                   </View>
-                  <View style={{ position: 'absolute', left: 8, bottom: 6, flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
-                    <Icon name="video-filled" size={14} color={theme.icon.defaultVideoText} /><Text variant="paragraph2Xs" color={theme.text.defaultVideo} style={{ textShadowColor: 'rgba(0, 0, 0, 0.45)', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 3 }}>{video}</Text>
+                  <View style={{ position: 'absolute', left: 10, bottom: 6, height: 16, flexDirection: 'row', alignItems: 'center', gap: space[100] }}>
+                    <Icon name="video-filled" size={14} color={theme.icon.defaultVideoText} /><Text variant="paragraph2Xs" color={theme.text.defaultVideo} style={legible}>{video}</Text>
                   </View>
                 </>
+              )}
+              {onPicture && (
+                <View style={{ position: 'absolute', right: 10, bottom: 6, height: 16, flexDirection: 'row', alignItems: 'center', gap: space[50] }}>
+                  <Text variant="paragraph2Xs" color={theme.text.defaultVideo} style={legible}>{time}</Text>
+                  {status && <MessageStatus status={status} color={theme.icon.defaultVideoText} />}
+                </View>
               )}
             </View>
           )}
@@ -63,9 +78,11 @@ export function Media({ sources, label, more = 0, video, height = 242, onPress, 
   )
 }
 Media.leads = true
-Media.frame = 250
+Media.frame = 242
 
-/** Just enough shade to read the length of a video. It eases in, so there is no line where it starts. */
+const legible = { textShadowColor: 'rgba(0, 0, 0, 0.45)', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 3 }
+
+/** Just enough shade to read the time, and the length of a video. It eases in, so there is no line where it starts. */
 function Shade() {
   const id = useId()
   return (
@@ -78,13 +95,39 @@ function Shade() {
   )
 }
 
-/** A sticker has no bubble. Its time sits under it. */
-export function Sticker({ source, label, time }: { source: ImageSourcePropType; label: string; time: string }) {
+/** The same for a photo, only in the corner where the time is, so the photo stays as it was taken. */
+function CornerShade() {
+  const id = useId()
+  return (
+    <View aria-hidden style={{ position: 'absolute', right: 0, bottom: 0, width: 155, height: 71, pointerEvents: 'none' }}>
+      <Svg width={155} height={71}>
+        <Defs><RadialGradient id={id} cx="1" cy="1" r="1" fx="1" fy="1">{[0.6, 0.55, 0.42, 0.26, 0.12, 0.03, 0].map((opacity, i) => <Stop key={i} offset={i / 6} stopColor="rgb(0, 0, 0)" stopOpacity={opacity} />)}</RadialGradient></Defs>
+        <Rect width={155} height={71} fill={`url(#${id})`} />
+      </Svg>
+    </View>
+  )
+}
+
+export type StickerProps = {
+  source: ImageSourcePropType
+  label: string
+  /** Its own small time, under the sticker. Leave it out inside a bubble, where a BubbleFooter has it. */
+  time?: string
+  status?: Status
+}
+
+/** A sticker has no bubble, unless it answers a message. Then it sits in the middle, under the quote. */
+export function Sticker({ source, label, time, status }: StickerProps) {
   const theme = useTheme()
+  const me = useFrom() === 'me'
+  if (!time) return <Image source={source} aria-label={label} resizeMode="contain" style={{ width: 124, height: 125, alignSelf: 'center', marginTop: space[100], marginBottom: me ? space[100] : 0, marginHorizontal: space[400] }} />
   return (
     <View style={{ width: 124, gap: space[50] }}>
       <Image source={source} aria-label={label} resizeMode="contain" style={{ width: 124, height: 125 }} />
-      <View style={{ alignSelf: 'flex-end', paddingVertical: space[50], paddingHorizontal: space[150], borderRadius: radius[600], backgroundColor: theme.surface.messageBubbleFriendBg }}><Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{time}</Text></View>
+      <View style={{ alignSelf: 'flex-end', minHeight: 20, flexDirection: 'row', alignItems: 'center', gap: space[50], paddingVertical: space[50], paddingHorizontal: space[150], borderRadius: radius[700], backgroundColor: me ? theme.surface.primaryMessageBubbleMeBg : theme.surface.messageBubbleFriendBg, boxShadow: shadow.bubble }}>
+        <Text variant="paragraph2Xs" color={theme.text.defaultOtherMainSecondary}>{time}</Text>
+        {status && <MessageStatus status={status} />}
+      </View>
     </View>
   )
 }
