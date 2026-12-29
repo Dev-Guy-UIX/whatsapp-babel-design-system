@@ -4,7 +4,7 @@ One question, a few answers, and where everybody stands.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-28215 ("Message-bubble, Pool", 18 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Poll.tsx
+- Source: https://babel.ulrich-uix.dev/native/Poll.tsx
 - Needs: Bubble, Icon, LanguageBadge, MessageStatus, Text, TextButton, theme, tokens
 
 ## Use it

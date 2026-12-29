@@ -4,7 +4,7 @@ A working chat from a list of messages: translate, reply, react, vote, record.
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310826 ("Chat", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Conversation.tsx
+- Source: https://babel.ulrich-uix.dev/native/Conversation.tsx
 - Needs: Attachment, Bubble, DateTag, Dialog, Fab, Fade, Icon, Media, Menu, MessageInput, MessageStatus, motion, Notice, Poll, Reactions, ReplyQuote, ReplyPreview, Skeleton, theme, TopBar, TranslatedText, VoiceMessage, Wallpaper, tokens
 
 ## Use it

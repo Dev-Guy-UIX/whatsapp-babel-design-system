@@ -4,7 +4,7 @@ The first screen: search, filters, chats, tabs.
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-307886 ("Chat list", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/ChatsScreen.tsx
+- Source: https://babel.ulrich-uix.dev/native/ChatsScreen.tsx
 - Needs: BottomNav, ChatRow, Chip, Fab, Fade, Menu, people, SearchBar, Text, theme, TopBar, tokens
 
 ## Use it

@@ -4,7 +4,7 @@ The shape of a voice, and how far you are in it.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-27449 ("sound wave", 9 variants)
-- Source: https://whatsapp-babel.vercel.app/native/SoundWave.tsx
+- Source: https://babel.ulrich-uix.dev/native/SoundWave.tsx
 - Needs: theme
 
 ## Use it

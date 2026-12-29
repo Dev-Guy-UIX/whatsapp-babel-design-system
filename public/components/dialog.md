@@ -4,7 +4,7 @@ Stops everything for one decision.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-69769 ("Fail Modal", 2 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Dialog.tsx
+- Source: https://babel.ulrich-uix.dev/native/Dialog.tsx
 - Needs: Text, TextButton, theme, tokens
 
 ## Use it

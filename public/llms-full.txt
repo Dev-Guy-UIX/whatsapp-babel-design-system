@@ -19,7 +19,7 @@ All 164 drawings behind one name. Swap the name and the drawing changes, nothing
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64452 ("Icons", 164 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Icon.tsx
+- Source: https://babel.ulrich-uix.dev/native/Icon.tsx
 - Needs: icon-data, theme
 
 ### Use it
@@ -110,7 +110,7 @@ A face, or initials when there is no picture. In a chat with Babel on, it carrie
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64326 ("Profilepicture", 5 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Avatar.tsx
+- Source: https://babel.ulrich-uix.dev/native/Avatar.tsx
 - Needs: Icon, Text, theme
 
 ### Use it
@@ -215,7 +215,7 @@ How many messages wait for you, and whether one of them names you.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4004-31510 ("number of messages", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/CountBadge.tsx
+- Source: https://babel.ulrich-uix.dev/native/CountBadge.tsx
 - Needs: Icon, Text, theme, tokens
 
 ### Use it
@@ -289,7 +289,7 @@ Filters a list in place.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4004-30472 ("tag", 3 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Chip.tsx
+- Source: https://babel.ulrich-uix.dev/native/Chip.tsx
 - Needs: Text, theme, tokens
 
 ### Use it
@@ -371,7 +371,7 @@ On or off, right away. A check and a minus say which, so color is never alone.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4007-38491 ("Toggle", 2 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Toggle.tsx
+- Source: https://babel.ulrich-uix.dev/native/Toggle.tsx
 - Needs: Icon, motion, theme, tokens
 
 ### Use it
@@ -461,7 +461,7 @@ The quiet button in the theme color, used in dialogs and under message cards.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4141-22829 ("Button", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/TextButton.tsx
+- Source: https://babel.ulrich-uix.dev/native/TextButton.tsx
 - Needs: Icon, Text, theme, tokens
 
 ### Use it
@@ -532,7 +532,7 @@ Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64271 ("Main FAB", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Fab.tsx
+- Source: https://babel.ulrich-uix.dev/native/Fab.tsx
 - Needs: Icon, theme, tokens
 
 ### Use it
@@ -640,7 +640,7 @@ Sending, sent, delivered, read.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-31021 ("Message Status", 3 variants)
-- Source: https://whatsapp-babel.vercel.app/native/MessageStatus.tsx
+- Source: https://babel.ulrich-uix.dev/native/MessageStatus.tsx
 - Needs: Icon, theme
 
 ### Use it
@@ -699,7 +699,7 @@ Says that a message was translated, from which language, and brings back the ori
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-32071 ("Reply content/AI translate", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/LanguageBadge.tsx
+- Source: https://babel.ulrich-uix.dev/native/LanguageBadge.tsx
 - Needs: Icon, Skeleton, Text, theme, tokens
 
 ### Use it
@@ -809,7 +809,7 @@ The shape of a voice, and how far you are in it.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-27449 ("sound wave", 9 variants)
-- Source: https://whatsapp-babel.vercel.app/native/SoundWave.tsx
+- Source: https://babel.ulrich-uix.dev/native/SoundWave.tsx
 - Needs: theme
 
 ### Use it
@@ -878,7 +878,7 @@ Keeps the place of words that are on their way, so the chat does not jump.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-105228 ("Lauding bar", 24 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Skeleton.tsx
+- Source: https://babel.ulrich-uix.dev/native/Skeleton.tsx
 - Needs: motion, theme, tokens
 
 ### Use it
@@ -978,7 +978,7 @@ Marks the start of a day in a chat.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4221-55585 ("Date", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/DateTag.tsx
+- Source: https://babel.ulrich-uix.dev/native/DateTag.tsx
 - Needs: Text, theme, tokens
 
 ### Use it
@@ -1035,7 +1035,7 @@ The shell around every message: side, color, corners, tail, shadow. You choose w
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4110-25729 ("Message-bubble", 344 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Bubble.tsx
+- Source: https://babel.ulrich-uix.dev/native/Bubble.tsx
 - Needs: Avatar, Icon, LanguageBadge, MessageStatus, Reactions, Text, theme, tokens
 
 ### Use it
@@ -1251,7 +1251,7 @@ The message you are answering, small, at the top of your answer.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-31737 ("Reply content", 50 variants)
-- Source: https://whatsapp-babel.vercel.app/native/ReplyQuote.tsx
+- Source: https://babel.ulrich-uix.dev/native/ReplyQuote.tsx
 - Needs: Bubble, Icon, Text, theme, tokens
 
 ### Use it
@@ -1341,7 +1341,7 @@ A message in your language, with the original one tap away.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4370-227851 ("Message-bubble, Low T confidence", 64 variants)
-- Source: https://whatsapp-babel.vercel.app/native/TranslatedText.tsx
+- Source: https://babel.ulrich-uix.dev/native/TranslatedText.tsx
 - Needs: Bubble, MessageStatus, motion, Skeleton, tokens
 
 ### Use it
@@ -1448,7 +1448,7 @@ A real voice, what it means, and the words that were heard.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-113482 ("Message-bubble, Voice-note-Read", 90 variants)
-- Source: https://whatsapp-babel.vercel.app/native/VoiceMessage.tsx
+- Source: https://babel.ulrich-uix.dev/native/VoiceMessage.tsx
 - Needs: Avatar, Bubble, Icon, LanguageBadge, MessageStatus, motion, Skeleton, SoundWave, Text, theme, tokens
 
 ### Use it
@@ -1677,7 +1677,7 @@ One question, a few answers, and where everybody stands.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-28215 ("Message-bubble, Pool", 18 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Poll.tsx
+- Source: https://babel.ulrich-uix.dev/native/Poll.tsx
 - Needs: Bubble, Icon, LanguageBadge, MessageStatus, Text, TextButton, theme, tokens
 
 ### Use it
@@ -1815,7 +1815,7 @@ One card for documents, links, events, calls and contacts.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-28010 ("Message-bubble, Document", 140 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Attachment.tsx
+- Source: https://babel.ulrich-uix.dev/native/Attachment.tsx
 - Needs: Avatar, Bubble, Icon, Text, TextButton, theme, tokens
 
 ### Use it
@@ -1977,7 +1977,7 @@ Seven feelings, one press away. The faces arrive one after the other, like a sma
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4221-75483 ("Reactions", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Reactions.tsx
+- Source: https://babel.ulrich-uix.dev/native/Reactions.tsx
 - Needs: Icon, motion, Text, theme, tokens
 
 ### Use it
@@ -2123,7 +2123,7 @@ The app speaking inside the chat.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-31583 ("Alert", 12 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Notice.tsx
+- Source: https://babel.ulrich-uix.dev/native/Notice.tsx
 - Needs: Icon, Text, theme, tokens
 
 ### Use it
@@ -2213,7 +2213,7 @@ Stops everything for one decision.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-69769 ("Fail Modal", 2 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Dialog.tsx
+- Source: https://babel.ulrich-uix.dev/native/Dialog.tsx
 - Needs: Text, TextButton, theme, tokens
 
 ### Use it
@@ -2294,7 +2294,7 @@ A short list of things to do.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4597-200278 ("Menu list", 2 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Menu.tsx
+- Source: https://babel.ulrich-uix.dev/native/Menu.tsx
 - Needs: Icon, Text, theme, tokens
 
 ### Use it
@@ -2375,7 +2375,7 @@ Finds a chat while you type.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-61309 ("search-bar", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/SearchBar.tsx
+- Source: https://babel.ulrich-uix.dev/native/SearchBar.tsx
 - Needs: Icon, theme, tokens
 
 ### Use it
@@ -2438,7 +2438,7 @@ Write or speak. The microphone turns into a send button as soon as there are wor
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-31754 ("Text inputs", 44 variants)
-- Source: https://whatsapp-babel.vercel.app/native/MessageInput.tsx
+- Source: https://babel.ulrich-uix.dev/native/MessageInput.tsx
 - Needs: Icon, motion, ReplyPreview, Text, theme, VoiceRecorder, tokens
 
 ### Use it
@@ -2623,7 +2623,7 @@ Record, pause, listen, go on, send. The bars follow the voice.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-31754 ("Text inputs, Voice", 44 variants)
-- Source: https://whatsapp-babel.vercel.app/native/VoiceRecorder.tsx
+- Source: https://babel.ulrich-uix.dev/native/VoiceRecorder.tsx
 - Needs: Icon, motion, ReplyPreview, Text, theme, tokens
 
 ### Use it
@@ -2781,7 +2781,7 @@ A photo, a video, or four of many.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4111-27091 ("Media", 6 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Media.tsx
+- Source: https://babel.ulrich-uix.dev/native/Media.tsx
 - Needs: Bubble, Icon, Text, theme, tokens
 
 ### Use it
@@ -2933,7 +2933,7 @@ Who is this? What you share with a number you have not saved.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4562-149510 ("Contact not saved modal", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/ContactCard.tsx
+- Source: https://babel.ulrich-uix.dev/native/ContactCard.tsx
 - Needs: Avatar, Icon, Text, theme, tokens
 
 ### Use it
@@ -3035,7 +3035,7 @@ Hundreds of unread messages in a few lines, in your language.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4562-148898 (".summary-text", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Summary.tsx
+- Source: https://babel.ulrich-uix.dev/native/Summary.tsx
 - Needs: Icon, Skeleton, Text, theme, tokens
 
 ### Use it
@@ -3151,7 +3151,7 @@ An offer or an explanation that slides in from below.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4506-140276 ("modal", 8 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Sheet.tsx
+- Source: https://babel.ulrich-uix.dev/native/Sheet.tsx
 - Needs: Icon, motion, Text, theme, tokens
 
 ### Use it
@@ -3316,7 +3316,7 @@ Who you are talking to, and how to call them.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4150-50412 ("Top bar", 7 variants)
-- Source: https://whatsapp-babel.vercel.app/native/TopBar.tsx
+- Source: https://babel.ulrich-uix.dev/native/TopBar.tsx
 - Needs: Avatar, Icon, Text, theme, tokens
 
 ### Use it
@@ -3423,7 +3423,7 @@ The five places of the app, in a bar that floats over the list.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4729-285307 ("Bottom Nav Bar", 5 variants)
-- Source: https://whatsapp-babel.vercel.app/native/BottomNav.tsx
+- Source: https://babel.ulrich-uix.dev/native/BottomNav.tsx
 - Needs: Avatar, Icon, motion, Text, theme, tokens
 
 ### Use it
@@ -3534,7 +3534,7 @@ A whole conversation in one line.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64558 ("Individual chats", 5 variants)
-- Source: https://whatsapp-babel.vercel.app/native/ChatRow.tsx
+- Source: https://babel.ulrich-uix.dev/native/ChatRow.tsx
 - Needs: Avatar, CountBadge, Icon, MessageStatus, Text, theme, tokens
 
 ### Use it
@@ -3659,7 +3659,7 @@ One call, which way it went, and a way to call back.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=5511-563273 ("Call history row", 3 variants)
-- Source: https://whatsapp-babel.vercel.app/native/CallRow.tsx
+- Source: https://babel.ulrich-uix.dev/native/CallRow.tsx
 - Needs: Avatar, Icon, Text, theme, tokens
 
 ### Use it
@@ -3750,7 +3750,7 @@ The chat of the prototype. The button above the send button turns Babel on and o
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310826 ("Chat screen, translated", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/ChatScreen.tsx
+- Source: https://babel.ulrich-uix.dev/native/ChatScreen.tsx
 - Needs: Conversation, people
 
 ### Use it
@@ -3844,7 +3844,7 @@ A working chat from a list of messages: translate, reply, react, vote, record.
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310826 ("Chat", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Conversation.tsx
+- Source: https://babel.ulrich-uix.dev/native/Conversation.tsx
 - Needs: Attachment, Bubble, DateTag, Dialog, Fab, Fade, Icon, Media, Menu, MessageInput, MessageStatus, motion, Notice, Poll, Reactions, ReplyQuote, ReplyPreview, Skeleton, theme, TopBar, TranslatedText, VoiceMessage, Wallpaper, tokens
 
 ### Use it
@@ -4243,7 +4243,7 @@ The language you read, and how Babel behaves.
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310311 ("Translation settings", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/BabelSettings.tsx
+- Source: https://babel.ulrich-uix.dev/native/BabelSettings.tsx
 - Needs: Icon, pictures, Text, theme, Toggle, TopBar, tokens
 
 ### Use it
@@ -4370,7 +4370,7 @@ The first screen: search, filters, chats, tabs.
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-307886 ("Chat list", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/ChatsScreen.tsx
+- Source: https://babel.ulrich-uix.dev/native/ChatsScreen.tsx
 - Needs: BottomNav, ChatRow, Chip, Fab, Fade, Menu, people, SearchBar, Text, theme, TopBar, tokens
 
 ### Use it

@@ -4,7 +4,7 @@ Who you are talking to, and how to call them.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4150-50412 ("Top bar", 7 variants)
-- Source: https://whatsapp-babel.vercel.app/native/TopBar.tsx
+- Source: https://babel.ulrich-uix.dev/native/TopBar.tsx
 - Needs: Avatar, Icon, Text, theme, tokens
 
 ## Use it

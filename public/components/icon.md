@@ -4,7 +4,7 @@ All 164 drawings behind one name. Swap the name and the drawing changes, nothing
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64452 ("Icons", 164 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Icon.tsx
+- Source: https://babel.ulrich-uix.dev/native/Icon.tsx
 - Needs: icon-data, theme
 
 ## Use it

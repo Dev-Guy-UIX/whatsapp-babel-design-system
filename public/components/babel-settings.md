@@ -4,7 +4,7 @@ The language you read, and how Babel behaves.
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310311 ("Translation settings", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/BabelSettings.tsx
+- Source: https://babel.ulrich-uix.dev/native/BabelSettings.tsx
 - Needs: Icon, pictures, Text, theme, Toggle, TopBar, tokens
 
 ## Use it

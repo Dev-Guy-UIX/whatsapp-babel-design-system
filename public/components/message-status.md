@@ -4,7 +4,7 @@ Sending, sent, delivered, read.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-31021 ("Message Status", 3 variants)
-- Source: https://whatsapp-babel.vercel.app/native/MessageStatus.tsx
+- Source: https://babel.ulrich-uix.dev/native/MessageStatus.tsx
 - Needs: Icon, theme
 
 ## Use it

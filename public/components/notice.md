@@ -4,7 +4,7 @@ The app speaking inside the chat.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-31583 ("Alert", 12 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Notice.tsx
+- Source: https://babel.ulrich-uix.dev/native/Notice.tsx
 - Needs: Icon, Text, theme, tokens
 
 ## Use it

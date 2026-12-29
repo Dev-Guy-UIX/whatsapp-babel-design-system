@@ -4,7 +4,7 @@ A whole conversation in one line.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64558 ("Individual chats", 5 variants)
-- Source: https://whatsapp-babel.vercel.app/native/ChatRow.tsx
+- Source: https://babel.ulrich-uix.dev/native/ChatRow.tsx
 - Needs: Avatar, CountBadge, Icon, MessageStatus, Text, theme, tokens
 
 ## Use it

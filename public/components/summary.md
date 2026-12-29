@@ -4,7 +4,7 @@ Hundreds of unread messages in a few lines, in your language.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4562-148898 (".summary-text", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Summary.tsx
+- Source: https://babel.ulrich-uix.dev/native/Summary.tsx
 - Needs: Icon, Skeleton, Text, theme, tokens
 
 ## Use it

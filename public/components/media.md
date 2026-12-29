@@ -4,7 +4,7 @@ A photo, a video, or four of many.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4111-27091 ("Media", 6 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Media.tsx
+- Source: https://babel.ulrich-uix.dev/native/Media.tsx
 - Needs: Bubble, Icon, Text, theme, tokens
 
 ## Use it

@@ -4,7 +4,7 @@ A short list of things to do.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4597-200278 ("Menu list", 2 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Menu.tsx
+- Source: https://babel.ulrich-uix.dev/native/Menu.tsx
 - Needs: Icon, Text, theme, tokens
 
 ## Use it

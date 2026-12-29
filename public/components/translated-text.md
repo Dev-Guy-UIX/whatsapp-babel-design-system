@@ -4,7 +4,7 @@ A message in your language, with the original one tap away.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4370-227851 ("Message-bubble, Low T confidence", 64 variants)
-- Source: https://whatsapp-babel.vercel.app/native/TranslatedText.tsx
+- Source: https://babel.ulrich-uix.dev/native/TranslatedText.tsx
 - Needs: Bubble, MessageStatus, motion, Skeleton, tokens
 
 ## Use it

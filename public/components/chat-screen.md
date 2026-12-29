@@ -4,7 +4,7 @@ The chat of the prototype. The button above the send button turns Babel on and o
 
 - Level: templates
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4829-310826 ("Chat screen, translated", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/ChatScreen.tsx
+- Source: https://babel.ulrich-uix.dev/native/ChatScreen.tsx
 - Needs: Conversation, people
 
 ## Use it

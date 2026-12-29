@@ -4,7 +4,7 @@ One call, which way it went, and a way to call back.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=5511-563273 ("Call history row", 3 variants)
-- Source: https://whatsapp-babel.vercel.app/native/CallRow.tsx
+- Source: https://babel.ulrich-uix.dev/native/CallRow.tsx
 - Needs: Avatar, Icon, Text, theme, tokens
 
 ## Use it

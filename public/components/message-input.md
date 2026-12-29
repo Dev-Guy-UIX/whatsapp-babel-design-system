@@ -4,7 +4,7 @@ Write or speak. The microphone turns into a send button as soon as there are wor
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-31754 ("Text inputs", 44 variants)
-- Source: https://whatsapp-babel.vercel.app/native/MessageInput.tsx
+- Source: https://babel.ulrich-uix.dev/native/MessageInput.tsx
 - Needs: Icon, motion, ReplyPreview, Text, theme, VoiceRecorder, tokens
 
 ## Use it

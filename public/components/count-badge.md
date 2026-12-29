@@ -4,7 +4,7 @@ How many messages wait for you, and whether one of them names you.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4004-31510 ("number of messages", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/CountBadge.tsx
+- Source: https://babel.ulrich-uix.dev/native/CountBadge.tsx
 - Needs: Icon, Text, theme, tokens
 
 ## Use it

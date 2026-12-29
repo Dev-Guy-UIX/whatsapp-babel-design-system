@@ -4,7 +4,7 @@ Says that a message was translated, from which language, and brings back the ori
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-32071 ("Reply content/AI translate", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/LanguageBadge.tsx
+- Source: https://babel.ulrich-uix.dev/native/LanguageBadge.tsx
 - Needs: Icon, Skeleton, Text, theme, tokens
 
 ## Use it

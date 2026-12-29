@@ -4,7 +4,7 @@ The quiet button in the theme color, used in dialogs and under message cards.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4141-22829 ("Button", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/TextButton.tsx
+- Source: https://babel.ulrich-uix.dev/native/TextButton.tsx
 - Needs: Icon, Text, theme, tokens
 
 ## Use it

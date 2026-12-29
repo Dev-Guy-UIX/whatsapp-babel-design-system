@@ -4,7 +4,7 @@ Finds a chat while you type.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-61309 ("search-bar", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/SearchBar.tsx
+- Source: https://babel.ulrich-uix.dev/native/SearchBar.tsx
 - Needs: Icon, theme, tokens
 
 ## Use it

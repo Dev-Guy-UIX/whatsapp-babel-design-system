@@ -202,4 +202,4 @@ export const components: ComponentDoc[] = [
 ]
 export const figmaFile = 'https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study'
 export const figmaLink = (node: string) => `${figmaFile}?node-id=${node.replace(':', '-')}`
-export const site = 'https://whatsapp-babel.vercel.app'
+export const site = 'https://babel.ulrich-uix.dev'

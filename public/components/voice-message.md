@@ -4,7 +4,7 @@ A real voice, what it means, and the words that were heard.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-113482 ("Message-bubble, Voice-note-Read", 90 variants)
-- Source: https://whatsapp-babel.vercel.app/native/VoiceMessage.tsx
+- Source: https://babel.ulrich-uix.dev/native/VoiceMessage.tsx
 - Needs: Avatar, Bubble, Icon, LanguageBadge, MessageStatus, motion, Skeleton, SoundWave, Text, theme, tokens
 
 ## Use it

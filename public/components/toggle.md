@@ -4,7 +4,7 @@ On or off, right away. A check and a minus say which, so color is never alone.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4007-38491 ("Toggle", 2 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Toggle.tsx
+- Source: https://babel.ulrich-uix.dev/native/Toggle.tsx
 - Needs: Icon, motion, theme, tokens
 
 ## Use it
