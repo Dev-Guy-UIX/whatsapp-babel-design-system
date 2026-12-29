@@ -4,7 +4,7 @@ Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64271 ("Main FAB", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/Fab.tsx
+- Source: https://babel.ulrich-uix.dev/native/Fab.tsx
 - Needs: Icon, theme, tokens
 
 ## Use it

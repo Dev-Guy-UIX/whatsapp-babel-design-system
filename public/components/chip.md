@@ -4,7 +4,7 @@ Filters a list in place.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4004-30472 ("tag", 3 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Chip.tsx
+- Source: https://babel.ulrich-uix.dev/native/Chip.tsx
 - Needs: Text, theme, tokens
 
 ## Use it

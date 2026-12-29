@@ -4,7 +4,7 @@ Record, pause, listen, go on, send. The bars follow the voice.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-31754 ("Text inputs, Voice", 44 variants)
-- Source: https://whatsapp-babel.vercel.app/native/VoiceRecorder.tsx
+- Source: https://babel.ulrich-uix.dev/native/VoiceRecorder.tsx
 - Needs: Icon, motion, ReplyPreview, Text, theme, tokens
 
 ## Use it

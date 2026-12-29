@@ -4,7 +4,7 @@ A face, or initials when there is no picture. In a chat with Babel on, it carrie
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4191-64326 ("Profilepicture", 5 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Avatar.tsx
+- Source: https://babel.ulrich-uix.dev/native/Avatar.tsx
 - Needs: Icon, Text, theme
 
 ## Use it

@@ -4,7 +4,7 @@ Who is this? What you share with a number you have not saved.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4562-149510 ("Contact not saved modal", 1 variant)
-- Source: https://whatsapp-babel.vercel.app/native/ContactCard.tsx
+- Source: https://babel.ulrich-uix.dev/native/ContactCard.tsx
 - Needs: Avatar, Icon, Text, theme, tokens
 
 ## Use it

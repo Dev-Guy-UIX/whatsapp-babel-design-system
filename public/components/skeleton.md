@@ -4,7 +4,7 @@ Keeps the place of words that are on their way, so the chat does not jump.
 
 - Level: atoms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4303-105228 ("Lauding bar", 24 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Skeleton.tsx
+- Source: https://babel.ulrich-uix.dev/native/Skeleton.tsx
 - Needs: motion, theme, tokens
 
 ## Use it

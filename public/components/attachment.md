@@ -4,7 +4,7 @@ One card for documents, links, events, calls and contacts.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4147-28010 ("Message-bubble, Document", 140 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Attachment.tsx
+- Source: https://babel.ulrich-uix.dev/native/Attachment.tsx
 - Needs: Avatar, Bubble, Icon, Text, TextButton, theme, tokens
 
 ## Use it

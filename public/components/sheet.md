@@ -4,7 +4,7 @@ An offer or an explanation that slides in from below.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4506-140276 ("modal", 8 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Sheet.tsx
+- Source: https://babel.ulrich-uix.dev/native/Sheet.tsx
 - Needs: Icon, motion, Text, theme, tokens
 
 ## Use it

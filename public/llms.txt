@@ -6,9 +6,9 @@ Every component page has a plain markdown version: add `.md` to its address.
 
 ## Start here
 
-- [Design tokens](https://whatsapp-babel.vercel.app/tokens.json): all 850 Figma variables with their modes, in the W3C format
-- [Everything in one file](https://whatsapp-babel.vercel.app/llms-full.txt)
-- [All React Native files](https://whatsapp-babel.vercel.app/whatsapp-babel-native.zip)
+- [Design tokens](https://babel.ulrich-uix.dev/tokens.json): all 850 Figma variables with their modes, in the W3C format
+- [Everything in one file](https://babel.ulrich-uix.dev/llms-full.txt)
+- [All React Native files](https://babel.ulrich-uix.dev/whatsapp-babel-native.zip)
 - [Figma file](https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study)
 - [Source on GitHub, MIT License](https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system)
 
@@ -27,49 +27,49 @@ Every component page has a plain markdown version: add `.md` to its address.
 
 ### Atoms
 
-- [Icon](https://whatsapp-babel.vercel.app/components/icon.md): All 164 drawings behind one name. Swap the name and the drawing changes, nothing else moves.
-- [Avatar](https://whatsapp-babel.vercel.app/components/avatar.md): A face, or initials when there is no picture. In a chat with Babel on, it carries the ring with two arrows.
-- [CountBadge](https://whatsapp-babel.vercel.app/components/count-badge.md): How many messages wait for you, and whether one of them names you.
-- [Chip](https://whatsapp-babel.vercel.app/components/chip.md): Filters a list in place.
-- [Toggle](https://whatsapp-babel.vercel.app/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
-- [TextButton](https://whatsapp-babel.vercel.app/components/text-button.md): The quiet button in the theme color, used in dialogs and under message cards.
-- [Fab](https://whatsapp-babel.vercel.app/components/fab.md): Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
-- [MessageStatus](https://whatsapp-babel.vercel.app/components/message-status.md): Sending, sent, delivered, read.
-- [LanguageBadge](https://whatsapp-babel.vercel.app/components/language-badge.md): Says that a message was translated, from which language, and brings back the original.
-- [SoundWave](https://whatsapp-babel.vercel.app/components/sound-wave.md): The shape of a voice, and how far you are in it.
-- [Skeleton](https://whatsapp-babel.vercel.app/components/skeleton.md): Keeps the place of words that are on their way, so the chat does not jump.
-- [DateTag](https://whatsapp-babel.vercel.app/components/date-tag.md): Marks the start of a day in a chat.
+- [Icon](https://babel.ulrich-uix.dev/components/icon.md): All 164 drawings behind one name. Swap the name and the drawing changes, nothing else moves.
+- [Avatar](https://babel.ulrich-uix.dev/components/avatar.md): A face, or initials when there is no picture. In a chat with Babel on, it carries the ring with two arrows.
+- [CountBadge](https://babel.ulrich-uix.dev/components/count-badge.md): How many messages wait for you, and whether one of them names you.
+- [Chip](https://babel.ulrich-uix.dev/components/chip.md): Filters a list in place.
+- [Toggle](https://babel.ulrich-uix.dev/components/toggle.md): On or off, right away. A check and a minus say which, so color is never alone.
+- [TextButton](https://babel.ulrich-uix.dev/components/text-button.md): The quiet button in the theme color, used in dialogs and under message cards.
+- [Fab](https://babel.ulrich-uix.dev/components/fab.md): Three floating buttons: start a chat, ask Meta AI, and turn on Babel.
+- [MessageStatus](https://babel.ulrich-uix.dev/components/message-status.md): Sending, sent, delivered, read.
+- [LanguageBadge](https://babel.ulrich-uix.dev/components/language-badge.md): Says that a message was translated, from which language, and brings back the original.
+- [SoundWave](https://babel.ulrich-uix.dev/components/sound-wave.md): The shape of a voice, and how far you are in it.
+- [Skeleton](https://babel.ulrich-uix.dev/components/skeleton.md): Keeps the place of words that are on their way, so the chat does not jump.
+- [DateTag](https://babel.ulrich-uix.dev/components/date-tag.md): Marks the start of a day in a chat.
 
 ### Molecules
 
-- [Bubble](https://whatsapp-babel.vercel.app/components/bubble.md): The shell around every message: side, color, corners, tail, shadow. You choose what goes inside.
-- [ReplyQuote](https://whatsapp-babel.vercel.app/components/reply-quote.md): The message you are answering, small, at the top of your answer.
-- [TranslatedText](https://whatsapp-babel.vercel.app/components/translated-text.md): A message in your language, with the original one tap away.
-- [VoiceMessage](https://whatsapp-babel.vercel.app/components/voice-message.md): A real voice, what it means, and the words that were heard.
-- [Poll](https://whatsapp-babel.vercel.app/components/poll.md): One question, a few answers, and where everybody stands.
-- [Attachment](https://whatsapp-babel.vercel.app/components/attachment.md): One card for documents, links, events, calls and contacts.
-- [ReactionBar](https://whatsapp-babel.vercel.app/components/reaction-bar.md): Seven feelings, one press away. The faces arrive one after the other, like a small wave.
-- [Notice](https://whatsapp-babel.vercel.app/components/notice.md): The app speaking inside the chat.
-- [Dialog](https://whatsapp-babel.vercel.app/components/dialog.md): Stops everything for one decision.
-- [Menu](https://whatsapp-babel.vercel.app/components/menu.md): A short list of things to do.
-- [SearchBar](https://whatsapp-babel.vercel.app/components/search-bar.md): Finds a chat while you type.
-- [MessageInput](https://whatsapp-babel.vercel.app/components/message-input.md): Write or speak. The microphone turns into a send button as soon as there are words.
-- [VoiceRecorder](https://whatsapp-babel.vercel.app/components/voice-recorder.md): Record, pause, listen, go on, send. The bars follow the voice.
-- [Media](https://whatsapp-babel.vercel.app/components/media.md): A photo, a video, or four of many.
-- [ContactCard](https://whatsapp-babel.vercel.app/components/contact-card.md): Who is this? What you share with a number you have not saved.
-- [Summary](https://whatsapp-babel.vercel.app/components/summary.md): Hundreds of unread messages in a few lines, in your language.
-- [Sheet](https://whatsapp-babel.vercel.app/components/sheet.md): An offer or an explanation that slides in from below.
+- [Bubble](https://babel.ulrich-uix.dev/components/bubble.md): The shell around every message: side, color, corners, tail, shadow. You choose what goes inside.
+- [ReplyQuote](https://babel.ulrich-uix.dev/components/reply-quote.md): The message you are answering, small, at the top of your answer.
+- [TranslatedText](https://babel.ulrich-uix.dev/components/translated-text.md): A message in your language, with the original one tap away.
+- [VoiceMessage](https://babel.ulrich-uix.dev/components/voice-message.md): A real voice, what it means, and the words that were heard.
+- [Poll](https://babel.ulrich-uix.dev/components/poll.md): One question, a few answers, and where everybody stands.
+- [Attachment](https://babel.ulrich-uix.dev/components/attachment.md): One card for documents, links, events, calls and contacts.
+- [ReactionBar](https://babel.ulrich-uix.dev/components/reaction-bar.md): Seven feelings, one press away. The faces arrive one after the other, like a small wave.
+- [Notice](https://babel.ulrich-uix.dev/components/notice.md): The app speaking inside the chat.
+- [Dialog](https://babel.ulrich-uix.dev/components/dialog.md): Stops everything for one decision.
+- [Menu](https://babel.ulrich-uix.dev/components/menu.md): A short list of things to do.
+- [SearchBar](https://babel.ulrich-uix.dev/components/search-bar.md): Finds a chat while you type.
+- [MessageInput](https://babel.ulrich-uix.dev/components/message-input.md): Write or speak. The microphone turns into a send button as soon as there are words.
+- [VoiceRecorder](https://babel.ulrich-uix.dev/components/voice-recorder.md): Record, pause, listen, go on, send. The bars follow the voice.
+- [Media](https://babel.ulrich-uix.dev/components/media.md): A photo, a video, or four of many.
+- [ContactCard](https://babel.ulrich-uix.dev/components/contact-card.md): Who is this? What you share with a number you have not saved.
+- [Summary](https://babel.ulrich-uix.dev/components/summary.md): Hundreds of unread messages in a few lines, in your language.
+- [Sheet](https://babel.ulrich-uix.dev/components/sheet.md): An offer or an explanation that slides in from below.
 
 ### Organisms
 
-- [TopBar](https://whatsapp-babel.vercel.app/components/top-bar.md): Who you are talking to, and how to call them.
-- [BottomNav](https://whatsapp-babel.vercel.app/components/bottom-nav.md): The five places of the app, in a bar that floats over the list.
-- [ChatRow](https://whatsapp-babel.vercel.app/components/chat-row.md): A whole conversation in one line.
-- [CallRow](https://whatsapp-babel.vercel.app/components/call-row.md): One call, which way it went, and a way to call back.
+- [TopBar](https://babel.ulrich-uix.dev/components/top-bar.md): Who you are talking to, and how to call them.
+- [BottomNav](https://babel.ulrich-uix.dev/components/bottom-nav.md): The five places of the app, in a bar that floats over the list.
+- [ChatRow](https://babel.ulrich-uix.dev/components/chat-row.md): A whole conversation in one line.
+- [CallRow](https://babel.ulrich-uix.dev/components/call-row.md): One call, which way it went, and a way to call back.
 
 ### Templates
 
-- [ChatScreen](https://whatsapp-babel.vercel.app/components/chat-screen.md): The chat of the prototype. The button above the send button turns Babel on and off.
-- [Conversation](https://whatsapp-babel.vercel.app/components/conversation.md): A working chat from a list of messages: translate, reply, react, vote, record.
-- [BabelSettings](https://whatsapp-babel.vercel.app/components/babel-settings.md): The language you read, and how Babel behaves.
-- [ChatsScreen](https://whatsapp-babel.vercel.app/components/chats-screen.md): The first screen: search, filters, chats, tabs.
+- [ChatScreen](https://babel.ulrich-uix.dev/components/chat-screen.md): The chat of the prototype. The button above the send button turns Babel on and off.
+- [Conversation](https://babel.ulrich-uix.dev/components/conversation.md): A working chat from a list of messages: translate, reply, react, vote, record.
+- [BabelSettings](https://babel.ulrich-uix.dev/components/babel-settings.md): The language you read, and how Babel behaves.
+- [ChatsScreen](https://babel.ulrich-uix.dev/components/chats-screen.md): The first screen: search, filters, chats, tabs.

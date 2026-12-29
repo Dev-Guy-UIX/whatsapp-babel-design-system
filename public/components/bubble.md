@@ -4,7 +4,7 @@ The shell around every message: side, color, corners, tail, shadow. You choose w
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4110-25729 ("Message-bubble", 344 variants)
-- Source: https://whatsapp-babel.vercel.app/native/Bubble.tsx
+- Source: https://babel.ulrich-uix.dev/native/Bubble.tsx
 - Needs: Avatar, Icon, LanguageBadge, MessageStatus, Reactions, Text, theme, tokens
 
 ## Use it

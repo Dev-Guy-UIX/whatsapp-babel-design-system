@@ -4,7 +4,7 @@ The five places of the app, in a bar that floats over the list.
 
 - Level: organisms
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4729-285307 ("Bottom Nav Bar", 5 variants)
-- Source: https://whatsapp-babel.vercel.app/native/BottomNav.tsx
+- Source: https://babel.ulrich-uix.dev/native/BottomNav.tsx
 - Needs: Avatar, Icon, motion, Text, theme, tokens
 
 ## Use it

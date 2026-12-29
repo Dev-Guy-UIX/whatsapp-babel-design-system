@@ -4,7 +4,7 @@ The message you are answering, small, at the top of your answer.
 
 - Level: molecules
 - Figma: https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study?node-id=4076-31737 ("Reply content", 50 variants)
-- Source: https://whatsapp-babel.vercel.app/native/ReplyQuote.tsx
+- Source: https://babel.ulrich-uix.dev/native/ReplyQuote.tsx
 - Needs: Bubble, Icon, Text, theme, tokens
 
 ## Use it
