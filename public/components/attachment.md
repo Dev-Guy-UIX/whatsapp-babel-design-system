@@ -34,6 +34,7 @@ Do not make a new card for a new kind of file.
 | details | `string[]` | `[]` | Short facts, separated by a dot: 2 pages, 1.5 MB, PDF. |
 | description | `string` |  |  |
 | link | `string` |  | The address of a link. The picture moves to the left. |
+| large | `boolean` |  | For a link with a good picture: it goes on top, over the whole card. |
 | contact | `boolean` |  | A person: a large face, and the buttons side by side. |
 | actions | `{ label: string; icon?: IconName; onPress?: () => void }[]` | `[]` | Buttons under the card. |
 | width | `number` |  |  |
@@ -60,7 +61,7 @@ Do not make a new card for a new kind of file.
 - `type.textXsSemiBold` is Font/Text/Text Xs/Semi-Bold in Figma
 - `type.paragraphXs` is Font/Paragraph/Paragraph/Xs in Figma
 - `radius.800` is Alias / Border-Radius / 800 in Figma
-- `radius.event` is Alias / Border-Radius / event in Figma
+- `radius.inset` is Alias / Border-Radius / inset in Figma
 
 ## Source
 
@@ -85,6 +86,8 @@ export type AttachmentProps = {
   description?: string
   /** The address of a link. The picture moves to the left. */
   link?: string
+  /** For a link with a good picture: it goes on top, over the whole card. */
+  large?: boolean
   /** A person: a large face, and the buttons side by side. */
   contact?: boolean
   /** Buttons under the card. */
@@ -96,13 +99,13 @@ export type AttachmentProps = {
 }
 
 /** One card for documents, links, calls, events and contacts. In Figma these are nine separate types. */
-export function Attachment({ icon, image, title, details = [], description, link, contact, actions = [], width, onPress, children }: AttachmentProps) {
+export function Attachment({ icon, image, title, details = [], description, link, large, contact, actions = [], width, onPress, children }: AttachmentProps) {
   const theme = useTheme()
   const hold = useHold()
   const me = useFrom() === 'me'
   const quiet = theme.text.defaultOtherMainSecondary
-  /* An event is a rounded card inside the bubble. Everything else reaches the edges. */
-  const event = actions.length > 0 && !contact
+  /* Events, documents and links are a rounded card inside the bubble, with the same thin edge all around. A call reaches the edges. */
+  const event = actions.length > 0 && !contact, inset = event || !icon, beside = Boolean(link) && !large
   const card = me ? theme.surface.primaryMessageBubbleMeReplyBg : theme.surface.messageBubbleFriendReplyBg
   const line = me ? theme.border.onColorButtonLinesMe : theme.border.onColorButtonLinesFriend
   const facts = details.map((detail, i) => (
@@ -112,7 +115,7 @@ export function Attachment({ icon, image, title, details = [], description, link
     </View>
   ))
   return (
-    <View style={{ width: width ?? (contact ? 250 : link ? 236 : event ? 226 : image ? 164 : 144), maxWidth: '100%', marginBottom: actions.length ? -space[100] : 0 }}>
+    <View style={{ width: width ?? (contact ? 250 : link ? (large ? 242 : 236) : event ? 226 : icon ? 144 : 172), maxWidth: '100%', marginBottom: actions.length ? -space[100] : 0 }}>
       {contact ? (
         <Pressable role="button" onPress={onPress} {...hold} style={{ flexDirection: 'row', alignItems: 'center', gap: space[200], paddingTop: space[200], paddingHorizontal: space[200] }}>
           <Avatar name={title} source={image} size={48} />
@@ -120,9 +123,9 @@ export function Attachment({ icon, image, title, details = [], description, link
           <Icon name="chevron-right-outline" size={12} color={theme.icon.defaultSecondary} />
         </Pressable>
       ) : (
-        <Pressable role="button" onPress={onPress} {...hold} style={{ margin: event ? space[100] : 0, borderRadius: event ? radius[800] : 0, borderTopRightRadius: event || !me ? radius[event ? 800 : 1000] : 0, borderTopLeftRadius: event || me ? radius[event ? 800 : 1000] : 0, overflow: 'hidden', flexDirection: link ? 'row' : 'column', backgroundColor: card }}>
-          {image && <Image source={image} resizeMode="cover" style={link ? { width: 64, minHeight: 62 } : { width: '100%', height: 68 }} />}
-          <View style={{ flexGrow: 1, flexShrink: 1, flexDirection: 'row', alignItems: event ? 'flex-start' : 'center', gap: event ? space[150] : space[200], paddingTop: space[200], paddingBottom: icon ? space[200] : space[100], paddingHorizontal: icon ? space[200] : space[150] }}>
+        <Pressable role="button" onPress={onPress} {...hold} style={{ margin: inset ? space[100] : 0, marginBottom: event || (inset && me) ? space[100] : 0, borderRadius: inset ? radius[800] : 0, borderTopRightRadius: inset || !me ? radius[inset ? 800 : 1000] : 0, borderTopLeftRadius: inset || me ? radius[inset ? 800 : 1000] : 0, overflow: 'hidden', flexDirection: beside ? 'row' : 'column', backgroundColor: card }}>
+          {image && <Image source={image} resizeMode="cover" style={beside ? { width: 64, minHeight: 62, height: 'auto' } : { width: '100%', height: 'auto', aspectRatio: link ? 1.6 : 2.4 }} />}
+          <View style={{ flexGrow: 1, flexShrink: 1, flexDirection: 'row', alignItems: event ? 'flex-start' : 'center', gap: event ? space[150] : space[200], paddingTop: space[200], paddingBottom: icon || inset ? space[200] : space[100], paddingHorizontal: icon || inset ? space[200] : space[150] }}>
             {icon && (
               <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: !event ? theme.surface.neutralSurfaceWhite : me ? theme.surface.eventIconMe : theme.surface.messageBubbleFriendBg }}>
                 <Icon name={icon} size={20} color={event ? theme.icon.defaultOtherMainSecondary : theme.icon.onColorNeutralSurfaceDark} />

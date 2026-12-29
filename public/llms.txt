@@ -55,7 +55,7 @@ Every component page has a plain markdown version: add `.md` to its address.
 - [SearchBar](https://babel.ulrich-uix.dev/components/search-bar.md): Finds a chat while you type.
 - [MessageInput](https://babel.ulrich-uix.dev/components/message-input.md): Write or speak. The microphone turns into a send button as soon as there are words.
 - [VoiceRecorder](https://babel.ulrich-uix.dev/components/voice-recorder.md): Record, pause, listen, go on, send. The bars follow the voice.
-- [Media](https://babel.ulrich-uix.dev/components/media.md): A photo, a video, or four of many.
+- [Media](https://babel.ulrich-uix.dev/components/media.md): Photos, videos and stickers. A picture reaches every edge of its bubble.
 - [ContactCard](https://babel.ulrich-uix.dev/components/contact-card.md): Who is this? What you share with a number you have not saved.
 - [Summary](https://babel.ulrich-uix.dev/components/summary.md): Hundreds of unread messages in a few lines, in your language.
 - [Sheet](https://babel.ulrich-uix.dev/components/sheet.md): An offer or an explanation that slides in from below.

@@ -83,7 +83,7 @@ export class Director {
     if (this.waiting?.test(act)) { const { done } = this.waiting; this.waiting = undefined; done(act) }
     else this.acts.push(act)
   }
-  private quote = (reply?: ReplyTo) => reply && { name: reply.name, text: reply.text, icon: reply.voice ? 'microphone-outline' as const : undefined }
+  private quote = (reply?: ReplyTo) => reply && { name: reply.name, text: reply.text, icon: reply.voice ? 'microphone-outline' as const : undefined, image: reply.image }
   private sent = (id: string) => { [['sent', 350], ['delivered', 800]].forEach(([status, ms]) => setTimeout(() => { const m = this.state.messages.find(m => m.id === id); if (m && m.status !== 'read') this.change(id, { status: status as 'sent' }) }, ms as number)) }
   /* What was suggested is done, so the button for it goes. */
   private answered = () => { clearInterval(this.typed); this.set({ draft: '', coach: { ...this.state.coach, say: undefined, point: undefined } }) }

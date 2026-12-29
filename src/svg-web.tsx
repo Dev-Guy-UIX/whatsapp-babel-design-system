@@ -11,5 +11,5 @@ const tag = (Name: string) => function SvgTag({ fill, stroke, style, ...props }:
 const Root = tag('svg')
 export default function Svg(props: Props) { return <Root focusable="false" {...props} style={{ display: 'block', flexShrink: 0, ...(props.style as CSSProperties) }} /> }
 export { Svg }
-export const Path = tag('path'), G = tag('g'), Rect = tag('rect'), Circle = tag('circle'), Defs = tag('defs'), Pattern = tag('pattern'), ClipPath = tag('clipPath'), LinearGradient = tag('linearGradient')
+export const Path = tag('path'), G = tag('g'), Rect = tag('rect'), Circle = tag('circle'), Defs = tag('defs'), Pattern = tag('pattern'), ClipPath = tag('clipPath'), LinearGradient = tag('linearGradient'), RadialGradient = tag('radialGradient')
 export const Stop = ({ stopColor, ...props }: Props) => <stop {...(props as SVGProps<SVGStopElement>)} style={{ stopColor: stopColor as string }} />

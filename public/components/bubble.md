@@ -55,6 +55,7 @@ The voice bubble went through several tested versions until it felt like WhatsAp
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 - `shadow.bubble` is Shadow/Bubble chat bubble in Figma
 - `radius.1000` is Alias / Border-Radius / 1000 in Figma
+- `radius.700` is Alias / Border-Radius / 700 in Figma
 
 ## Source
 
@@ -80,6 +81,11 @@ export const useFrom = () => useContext(FromContext)
 /* In Figma the text moves 8 to the left when a quote or a card comes before it. Those parts say so with leads. */
 const LedContext = createContext(false)
 const GroupContext = createContext(false)
+/* True when nothing sits above the first part: no name, no quote. A picture then starts at the very top. */
+const TopContext = createContext(false)
+export const useAtTop = () => useContext(TopContext)
+/* What a part says about itself: how wide its picture is, and whether the words after it move to the left. */
+type Part = { frame?: number; leads?: boolean }
 
 export type BubbleProps = {
   from?: From
@@ -110,11 +116,15 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
   const round = radius[1000]
   const mounted = useRef(false)
   useEffect(() => { mounted.current = true }, [])
-  const tail = !grouped && !bare
+  /* A sticker has no bubble, so only the name above it can have a tail. */
+  const tail = !grouped && (!bare || Boolean(sender))
   const parts = Children.toArray(children), first = parts[0]
   /* A picture decides how wide its bubble is. The words wrap under it, so it always reaches both sides. */
-  const frame = parts.map(part => isValidElement(part) ? (part.type as { frame?: number }).frame : undefined).find(Boolean)
-  const led = isValidElement(first) && Boolean((first.type as { leads?: boolean }).leads)
+  const frame = parts.map(part => isValidElement(part) ? (part.type as Part).frame : undefined).find(Boolean)
+  const led = isValidElement(first) && Boolean((first.type as Part).leads)
+  const named = Boolean(sender) && !grouped
+  /* A photo that carries its own time is the last thing in the bubble, and reaches the bottom too. */
+  const last = parts.at(-1), full = isValidElement<{ time?: string; children?: ReactNode }>(last) && Boolean((last.type as Part).frame) && Boolean(last.props.time) && !last.props.children
   return (
     <FromContext.Provider value={from}>
       <View style={{ maxWidth: (onRetry ? 304 : 276) + (sender ? 27 : 0), alignSelf: me ? 'flex-end' : 'flex-start', flexDirection: me ? 'row-reverse' : 'row', alignItems: 'center', gap: space[200], marginLeft: me ? 0 : 4, marginBottom: reaction ? 20 : 0 }}>
@@ -125,19 +135,24 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
             delayLongPress={320}
             /* On a computer, a right click does the same. */
             {...(onLongPress ? { onContextMenu: (event: { preventDefault: () => void }) => { event.preventDefault(); onLongPress() } } as object : null)}
-            style={bare ? null : { width: width ?? frame, minWidth: 100, maxWidth: '100%', paddingBottom: space[100], backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
+            style={bare ? null : { width: width ?? frame, minWidth: 100, maxWidth: '100%', paddingBottom: full ? 0 : space[100], overflow: frame ? 'hidden' : 'visible', backgroundColor: fill, boxShadow: shadow.bubble, borderTopLeftRadius: me || grouped ? round : 0, borderTopRightRadius: me && !grouped ? 0 : round, borderBottomLeftRadius: round, borderBottomRightRadius: round }}
           >
-            {sender && !grouped && !bare && (
+            {sender && named && bare && (
+              <View style={{ alignSelf: 'flex-start', marginBottom: space[50], paddingVertical: space[100], paddingHorizontal: space[200], backgroundColor: fill, boxShadow: shadow.bubble, borderRadius: radius[700], borderTopLeftRadius: 0 }}>
+                <Text variant="paragraph2Xs" numberOfLines={1} color={theme.icon.secondaryLoadingMessage}>{sender.name}</Text>
+              </View>
+            )}
+            {sender && named && !bare && (
               <View style={{ gap: space[50], paddingTop: space[150], paddingHorizontal: space[200] }}>
                 <Text variant="paragraph2Xs" numberOfLines={1} color={theme.icon.secondaryLoadingMessage}>{sender.name}</Text>
                 {sender.role && <Text variant="paragraph2Xs" numberOfLines={1} color={theme.text.defaultOtherMainSecondary}>{sender.role}</Text>}
               </View>
             )}
-            <GroupContext.Provider value={Boolean(sender)}><LedContext.Provider value={led}><HoldContext.Provider value={onLongPress}>{children}</HoldContext.Provider></LedContext.Provider></GroupContext.Provider>
+            <GroupContext.Provider value={Boolean(sender)}><TopContext.Provider value={!named && isValidElement(first) && Boolean((first.type as Part).frame)}><LedContext.Provider value={led}><HoldContext.Provider value={onLongPress}>{children}</HoldContext.Provider></LedContext.Provider></TopContext.Provider></GroupContext.Provider>
           </Pressable>
           {tail && (
-            <View aria-hidden style={{ position: 'absolute', top: 0, [me ? 'right' : 'left']: -6.5, transform: [{ scaleX: me ? -1 : 1 }] }}>
-              <Svg width={7} height={7} viewBox="0 0 7 7"><Path d="M7 7L0 0H7V7Z" fill={fill} /></Svg>
+            <View aria-hidden style={{ position: 'absolute', top: 0, [me ? 'right' : 'left']: -6, transform: [{ scaleX: me ? -1 : 1 }] }}>
+              <Svg width={7} height={9} viewBox="0 0 7 9"><Path d="M7 0H1.5C0.3 0 -0.3 1.3 0.4 2.2L6 8.7H7V0Z" fill={fill} /></Svg>
             </View>
           )}
           {reaction && (

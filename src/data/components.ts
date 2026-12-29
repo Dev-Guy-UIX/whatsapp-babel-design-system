@@ -142,10 +142,14 @@ export const components: ComponentDoc[] = [
     finding: '29 of 33 people prefer sending a voice message in some situations.',
     usage: `<VoiceRecorder onSend={seconds => sendVoice(seconds)} onCancel={close} />` },
   { slug: 'media', name: 'Media', file: 'Media', level: 'molecules', figma: { node: '4111:27091', name: 'Media', variants: 6 },
-    summary: 'A photo, a video, or four of many.', use: 'Inside a Bubble, with a caption that Babel can translate.', avoid: 'Do not leave out the label. It is the only thing a screen reader can say about a photo.',
+    summary: 'Photos, videos and stickers. A picture reaches every edge of its bubble.', use: 'Inside a Bubble, with a caption that Babel can translate. One picture without words carries its own time.', avoid: 'Do not leave out the label. It is the only thing a screen reader can say about a photo.',
     usage: `<Bubble>
   <Media sources={photos} more={4} label="Solar panels and their parts" />
   <BubbleFooter time="14:07" />
+</Bubble>
+
+<Bubble from="me">
+  <Media sources={[photo]} label="The balcony at sunset" time="14:08" status="read" />
 </Bubble>` },
   { slug: 'contact-card', name: 'ContactCard', file: 'ContactCard', level: 'molecules', figma: { node: '4562:149510', name: 'Contact not saved modal', variants: 1 },
     summary: 'Who is this? What you share with a number you have not saved.', use: 'At the top of a chat with someone new.', avoid: 'Do not hide Block. It is as easy to reach as Add.',
