@@ -1169,6 +1169,7 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
       <View style={{ maxWidth: (onRetry ? 304 : 276) + (sender ? 27 : 0), alignSelf: me ? 'flex-end' : 'flex-start', flexDirection: me ? 'row-reverse' : 'row', alignItems: 'center', gap: space[200], marginLeft: me ? 0 : 4, marginBottom: reaction ? 20 : 0 }}>
         {sender && <View style={{ width: 20, alignSelf: 'flex-start', marginRight: -1 }}>{!grouped && <Avatar name={sender.name} source={sender.source} size={20} />}</View>}
         <View style={{ flexShrink: 1 }}>
+          {tail && <Tail me={me} fill={fill} width={7} />}
           <Pressable
             onLongPress={onLongPress}
             delayLongPress={320}
@@ -1189,11 +1190,7 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
             )}
             <GroupContext.Provider value={Boolean(sender)}><TopContext.Provider value={!named && isValidElement(first) && Boolean((first.type as Part).frame)}><LedContext.Provider value={led}><HoldContext.Provider value={onLongPress}>{children}</HoldContext.Provider></LedContext.Provider></TopContext.Provider></GroupContext.Provider>
           </Pressable>
-          {tail && (
-            <View aria-hidden style={{ position: 'absolute', top: 0, [me ? 'right' : 'left']: -6, transform: [{ scaleX: me ? -1 : 1 }] }}>
-              <Svg width={7} height={9} viewBox="0 0 7 9"><Path d="M7 0H1.5C0.3 0 -0.3 1.3 0.4 2.2L6 8.7H7V0Z" fill={fill} /></Svg>
-            </View>
-          )}
+          {tail && <Tail me={me} fill={fill} width={6} />}
           {reaction && (
             <View style={{ position: 'absolute', bottom: -20, [me ? 'right' : 'left']: 8 }}>
               <ReactionPill emoji={reaction} count={reactionCount} fresh={mounted.current} />
@@ -1207,6 +1204,16 @@ export function Bubble({ from = 'friend', grouped, reaction, reactionCount, send
         )}
       </View>
     </FromContext.Provider>
+  )
+}
+
+/* Drawn twice. In front, it ends exactly where the bubble starts, so it never cuts into a picture that reaches the edge.
+   Behind, it goes 1 further, so no gap can show between the two. */
+function Tail({ me, fill, width }: { me: boolean; fill: string; width: 6 | 7 }) {
+  return (
+    <View aria-hidden style={{ position: 'absolute', top: 0, [me ? 'right' : 'left']: -6, pointerEvents: 'none', transform: [{ scaleX: me ? -1 : 1 }] }}>
+      <Svg width={width} height={9} viewBox={`0 0 ${width} 9`}><Path d="M7 0H1.5C0.3 0 -0.3 1.3 0.4 2.2L6 8.7H7V0Z" fill={fill} /></Svg>
+    </View>
   )
 }
 
