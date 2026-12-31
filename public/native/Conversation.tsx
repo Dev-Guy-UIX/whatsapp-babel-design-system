@@ -110,25 +110,40 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
   const near = useRef(true), opened = useRef(false), seen = useRef(0)
   const on = babel === 'on' || babel === 'loading', group = Object.keys(people).filter(key => key !== 'me').length > 1
 
+  /* The chat stands still while a message is held, and catches up when it is let go. */
+  const holding = useRef(false), moved = useRef(0)
+  useEffect(() => {
+    const was = holding.current
+    holding.current = Boolean(held)
+    if (was && !held && near.current) scroll.current?.scrollToEnd({ animated: true })
+  }, [held])
+
   /* A new message, a longer draft or an open reply keeps the end in view, unless you scrolled up to read. */
   const last = messages.at(-1)
   const count = useRef(messages.length)
   useEffect(() => {
     const added = messages.length > count.current
     count.current = messages.length
-    if (added && (near.current || last?.from === 'me')) { near.current = true; setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 30) }
+    if (added && (near.current || last?.from === 'me')) { near.current = true; if (!holding.current) setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 30) }
   }, [messages.length, last?.from])
-  useEffect(() => { if (near.current && opened.current) scroll.current?.scrollToEnd({ animated: true }) }, [foot, typing, last?.phase])
+  useEffect(() => { if (near.current && opened.current && !holding.current) scroll.current?.scrollToEnd({ animated: true }) }, [foot, typing, last?.phase])
 
-  const hold = (message: ChatMessage) => {
-    const row = rows.get(message.id)
+  const measure = (id: string, shift: number, done?: () => void) => {
+    const row = rows.get(id)
     if (!row || !root.current) return
     /* A page may show the chat larger than it is laid out. The window then measures more than the layout, by this much. */
     root.current.measureInWindow((_, rootTop, _rw, rootHeight) => row.measureInWindow((_x, top, _w, height) => {
       const scale = rootHeight / size.height || 1
-      setHeld({ id: message.id, top: (top - rootTop) / scale, height: height / scale }); onHold?.(message.id)
+      setHeld({ id, top: (top - rootTop) / scale - shift, height: height / scale }); done?.()
     }))
   }
+  const hold = (message: ChatMessage) => measure(message.id, 0, () => onHold?.(message.id))
+  /* When the space changes under an open menu, the faces follow their message. */
+  useEffect(() => {
+    if (!held) return
+    const timer = setTimeout(() => measure(held.id, moved.current), 240)
+    return () => clearTimeout(timer)
+  }, [size.height])
   const nameOf = (message: ChatMessage) => message.from === 'me' ? 'You' : people[message.from ?? '']?.name ?? bar.title
   const act = (message: ChatMessage, action: MessageAction) => {
     setHeld(undefined)
@@ -145,6 +160,12 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
     ...(translated ? judge : [])
   ].map(([action, label, icon]) => ({ icon, label: action === 'original' && originals.includes(selected.id) ? 'See the translation' : label, onPress: () => act(selected, action) }))
 
+  /* The chat glides a little when the menu has no room on either side of the message, and back when it closes. */
+  const spot = held && place(held, items.length * 40 + 20, size.height, foot), shift = spot?.shift ?? 0
+  moved.current = shift
+  const glide = useRef(new Animated.Value(0)).current, reduced = useReducedMotion()
+  useEffect(() => { Animated.timing(glide, { toValue: shift, duration: reduced ? 0 : 200, easing: easing.out, useNativeDriver }).start() }, [glide, shift, reduced])
+
   const list = useMemo(() => messages.map((message, i) => ({ message, grouped: Boolean(message.from) && i > 0 && messages[i - 1].from === message.from })), [messages])
   return (
     <View ref={root} onLayout={event => setSize(event.nativeEvent.layout)} style={{ flex: 1, overflow: 'hidden' }}>
@@ -160,18 +181,21 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
         scrollEnabled={!held}
         scrollEventThrottle={32}
         onScroll={({ nativeEvent: e }) => { const below = e.contentSize.height - e.layoutMeasurement.height - e.contentOffset.y; if (below < 60) near.current = true; else if (e.contentOffset.y < seen.current - 2) near.current = false; seen.current = e.contentOffset.y; onScroll?.(e.contentOffset.y, below) }}
-        onContentSizeChange={() => { if (opened.current) { if (near.current) scroll.current?.scrollToEnd({ animated: true }); return } opened.current = true; if (start === 'bottom') scroll.current?.scrollToEnd({ animated: false }); else near.current = false }}
-        contentContainerStyle={{ flexGrow: 1, gap: space[200], paddingTop: space[600], paddingBottom: foot + 38, paddingHorizontal: space[200] }}
+        onContentSizeChange={() => { if (opened.current) { if (near.current && !holding.current) scroll.current?.scrollToEnd({ animated: true }); return } opened.current = true; if (start === 'bottom') scroll.current?.scrollToEnd({ animated: false }); else near.current = false }}
+        contentContainerStyle={{ flexGrow: 1, paddingTop: space[600], paddingBottom: foot + 38, paddingHorizontal: space[200] }}
       >
+        <Animated.View style={{ gap: space[200], transform: [{ translateY: glide }] }}>
         {list.map(({ message, grouped }) => (
           <Enter key={message.id} fresh={!known.has(message.id)} onDone={() => known.add(message.id)} me={message.from === 'me'}>
             <View testID={message.id} ref={view => { if (view) rows.set(message.id, view); else rows.delete(message.id) }}>
-              {held?.id === message.id && <Highlight color={theme.surface.defaultTransparent} />}
               <Row message={message} grouped={grouped} group={group} people={people} on={on} loading={babel === 'loading'} title={bar.title} source={bar.source} original={originals.includes(message.id)} onHold={message.from ? () => hold(message) : undefined} onVote={option => onVote?.(message.id, option)} onPlay={() => onPlay?.(message.id)} onRetry={() => onAction?.(message.id, 'retry')} onNotice={() => onAction?.(message.id, 'delete')} />
+              {/* After the message, so the color lies over the bubble, the face and the reactions. */}
+              {held?.id === message.id && <Highlight color={theme.surface.defaultTransparent} />}
             </View>
           </Enter>
         ))}
         {typing !== undefined && <Bubble sender={group ? people[typing] : undefined}><View style={{ paddingTop: 10, paddingBottom: 6, paddingHorizontal: 14 }}><Typing /></View></Bubble>}
+        </Animated.View>
       </ScrollView>
       <View style={{ position: 'absolute', right: 0, bottom: 0, left: 0, pointerEvents: 'box-none' }}>
         <Fade color={theme.surface.chatsBg} height={foot + 65} from={0.25} to={0.81} />
@@ -191,7 +215,7 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
           />
         </View>
       </View>
-      {held && selected && <Actions top={held.top} width={size.width} height={size.height} items={items} mine={selected.reaction} onClose={() => setHeld(undefined)} onReact={emoji => { setHeld(undefined); onReact?.(selected.id, emoji) }} />}
+      {spot && selected && <Actions {...spot} width={size.width} items={items} mine={selected.reaction} onClose={() => setHeld(undefined)} onReact={emoji => { setHeld(undefined); onReact?.(selected.id, emoji) }} />}
       {babel === 'asking' && (
         <Appear style={{ position: 'absolute', zIndex: 3, top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface.darkOverlayBg }}>
           <Dialog title="Turn on Translate with Babel?" cancel={{ label: 'Cancel', onPress: () => onBabel('off') }} confirm={{ label: 'Turn on', onPress: () => onBabel('loading') }}>{`All messages both text and voice notes will be automatically translated to ${language} in this chat.`}</Dialog>
@@ -247,8 +271,23 @@ function Row({ message: m, grouped, group, people, on, loading: all, title, sour
 }
 
 type Listen = (type: string, listener: (event: any) => void, capture: boolean) => void
-/** The bar and the menu of a long press. They open where the message is and always stay on the screen. */
-function Actions({ top, width, height, items, mine, onReact, onClose }: { top: number; width: number; height: number; items: MenuItem[]; mine?: string; onReact: (emoji: string) => void; onClose: () => void }) {
+const barHeight = 48, edge = 12, header = 56
+
+/** Where a long press opens. The faces always touch the message they belong to. Only the menu looks for room: under it as designed, else above it, over the top bar if it must. */
+function place(held: { top: number; height: number }, menuHeight: number, height: number, foot: number) {
+  /* Over the top of the message, but a short one keeps its words in view. */
+  const wish = held.top + Math.max(4 - barHeight, Math.min(22, held.height - barHeight - 44))
+  const bar = Math.max(header, Math.min(wish, height - foot - barHeight - 8))
+  const under = (at: number) => Math.min(at + 82, Math.max(at + barHeight + 8, height - edge - menuHeight))
+  const lowest = Math.max(header, height - edge - menuHeight - barHeight - 8), highest = 8 + menuHeight + 8
+  if (bar <= lowest) return { bar, menu: under(bar), shift: 0 }
+  if (bar >= highest) return { bar, menu: bar - 8 - menuHeight, shift: 0 }
+  const down = highest - bar, up = bar - lowest
+  return down < up && held.top + held.height + down <= height - foot - 8 ? { bar: highest, menu: 8, shift: down } : { bar: lowest, menu: under(lowest), shift: -up }
+}
+
+/** The bar and the menu of a long press. */
+function Actions({ bar, menu, width, items, mine, onReact, onClose }: { bar: number; menu: number; width: number; items: MenuItem[]; mine?: string; onReact: (emoji: string) => void; onClose: () => void }) {
   /* In a browser, lifting the finger that opened this counts as a click, and would close it again. Only a new touch counts. */
   useEffect(() => {
     if (Platform.OS !== 'web') return
@@ -259,13 +298,11 @@ function Actions({ top, width, height, items, mine, onReact, onClose }: { top: n
     page.addEventListener('pointerdown', press, true); page.addEventListener('click', click, true)
     return () => { page.removeEventListener('pointerdown', press, true); page.removeEventListener('click', click, true) }
   }, [])
-  const menuHeight = items.length * 40 + 20
-  const y = Math.max(56, Math.min(top + 22, height - menuHeight - 82 - 12))
   const left = Math.max(8, Math.min(width - 300, 58))
   return (
     <Pressable aria-label="Close" onPress={onClose} style={{ position: 'absolute', zIndex: 2, top: 48, right: 0, bottom: 0, left: 0, ...({ cursor: 'auto' } as object) }}>
-      <View style={{ position: 'absolute', left, top: y - 48, zIndex: 1 }}><ReactionBar selected={mine} onSelect={onReact} /></View>
-      <Appear delay={110} rise={8} style={{ position: 'absolute', right: 12, top: y - 48 + 82, width: 188 }}><Menu label="Message options" items={items} /></Appear>
+      <View style={{ position: 'absolute', left, top: bar - 48, zIndex: 1 }}><ReactionBar selected={mine} onSelect={onReact} up={menu < bar} /></View>
+      <Appear delay={110} rise={menu < bar ? -8 : 8} style={{ position: 'absolute', right: 12, top: menu - 48, width: 188 }}><Menu label="Message options" items={items} /></Appear>
     </Pressable>
   )
 }
