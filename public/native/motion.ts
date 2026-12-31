@@ -8,6 +8,9 @@ export const easing = { out: Easing.bezier(0.2, 0, 0, 1), inOut: Easing.bezier(0
 /** The native driver runs animations off the JS thread. The web has no such driver. */
 export const useNativeDriver = Platform.OS !== 'web'
 
+/** In a browser, a part that moves inside a long chat gets its own layer while it moves. Without it, every frame redraws a piece of the chat, and some phones then show broken stripes. */
+export const ownLayer = (Platform.OS === 'web' ? { willChange: 'opacity, transform' } : null) as object | null
+
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false)
   useEffect(() => {

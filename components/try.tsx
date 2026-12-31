@@ -139,6 +139,21 @@ function Device({ scenario: s, director: d, state, full }: { scenario: Scenario;
   const row = useMemo(() => ({ name: s.name, source: s.source, preview: '', time: s.time, unread: 2, ...s.row, ...(s.id === 'discovery' ? sampleChats.find(chat => chat.name === s.name) : null) }), [s])
   const chats = useMemo(() => [row, ...sampleChats.filter(chat => chat.name !== row.name)], [row])
   const bar = useMemo(() => ({ title: s.name, subtitle: s.subtitle, source: s.source, actions: s.actions, onBack: () => d.set({ screen: 'chats' }) }), [s, d])
+  /* Some phones leave broken stripes in a chat that changed while the keyboard closed. Once things are quiet, the chat is drawn again in full. The change itself cannot be seen. */
+  const { messages, typing } = state
+  useEffect(() => {
+    if (!full) return
+    let timer: ReturnType<typeof setTimeout>, frame = 0
+    const redraw = () => {
+      const list = [...screen.current?.querySelectorAll<HTMLElement>('[data-view=chat] *') ?? []].find(e => getComputedStyle(e).overflowY === 'auto' && e.clientHeight > 100)?.firstElementChild as HTMLElement | undefined
+      if (!list) return
+      list.style.opacity = '.999'
+      frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => { list.style.opacity = '' }) })
+    }
+    const later = () => { clearTimeout(timer); timer = setTimeout(redraw, 450) }
+    later(); window.visualViewport?.addEventListener('resize', later)
+    return () => { clearTimeout(timer); cancelAnimationFrame(frame); window.visualViewport?.removeEventListener('resize', later); const lists = screen.current?.querySelectorAll<HTMLElement>('[style*="0.999"]'); lists?.forEach(e => { e.style.opacity = '' }) }
+  }, [full, messages, typing])
   return (
     <div className={full ? 'device full' : 'device'}>
       {!full && <StatusBar time={s.time} offline={state.messages.some(m => m.id === 'offline' && m.notice?.icon === 'wifi-off-outline')} />}

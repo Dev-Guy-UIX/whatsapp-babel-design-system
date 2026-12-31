@@ -77,7 +77,7 @@ import { Media, Sticker } from './Media'
 import { Menu, type MenuItem } from './Menu'
 import { MessageInput } from './MessageInput'
 import type { Status } from './MessageStatus'
-import { easing, useNativeDriver, useReducedMotion } from './motion'
+import { easing, ownLayer, useNativeDriver, useReducedMotion } from './motion'
 import { Notice } from './Notice'
 import { Poll, type PollOption } from './Poll'
 import { ReactionBar } from './Reactions'
@@ -411,12 +411,13 @@ function Enter({ fresh, me, onDone, children }: { fresh: boolean; me: boolean; o
   const reduced = useReducedMotion()
   const born = useRef(fresh).current
   const show = useRef(new Animated.Value(fresh ? 0 : 1)).current
+  const [moving, setMoving] = useState(fresh)
   useEffect(() => {
     onDone()
-    if (born) Animated.timing(show, { toValue: 1, duration: reduced ? 0 : 260, easing: easing.out, useNativeDriver }).start()
+    if (born) Animated.timing(show, { toValue: 1, duration: reduced ? 0 : 260, easing: easing.out, useNativeDriver }).start(({ finished }) => { if (finished) setMoving(false) })
   }, [])
   if (!born) return <>{children}</>
-  return <Animated.View style={{ opacity: show, transform: [{ translateY: show.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { translateX: show.interpolate({ inputRange: [0, 1], outputRange: [me ? 14 : -14, 0] }) }] }}>{children}</Animated.View>
+  return <Animated.View style={[{ opacity: show, transform: [{ translateY: show.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { translateX: show.interpolate({ inputRange: [0, 1], outputRange: [me ? 14 : -14, 0] }) }] }, moving && ownLayer]}>{children}</Animated.View>
 }
 
 function Typing() {
@@ -433,7 +434,7 @@ function Typing() {
     return () => loop.stop()
   }, [dots, reduced])
   return (
-    <View role="status" aria-label="Writing" style={{ flexDirection: 'row', gap: space[100] }}>
+    <View role="status" aria-label="Writing" style={[{ flexDirection: 'row', gap: space[100] }, !reduced && ownLayer]}>
       {dots.map((dot, i) => <Animated.View key={i} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: theme.icon.defaultOtherMainSecondary, opacity: dot.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }), transform: [{ translateY: dot.interpolate({ inputRange: [0, 1], outputRange: [0, -3] }) }] }} />)}
     </View>
   )
