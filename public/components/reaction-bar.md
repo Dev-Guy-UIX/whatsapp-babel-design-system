@@ -28,6 +28,7 @@ Do not keep it open once something is chosen.
 | selected | `string` |  |  |
 | onSelect | `(emoji: string) => void` |  |  |
 | onMore | `() => void` |  | Without it, the plus opens more faces under the bar. |
+| up | `boolean` |  | Opens the other faces over the bar, for a message low on the screen. |
 
 ## Tokens
 
@@ -88,10 +89,12 @@ export type ReactionBarProps = {
   onSelect?: (emoji: string) => void
   /** Without it, the plus opens more faces under the bar. */
   onMore?: () => void
+  /** Opens the other faces over the bar, for a message low on the screen. */
+  up?: boolean
 }
 
 /** Opens over a message on a long press. The bar unrolls and the faces swell one after the other, like a wave. */
-export function ReactionBar({ selected, onSelect, onMore }: ReactionBarProps) {
+export function ReactionBar({ selected, onSelect, onMore, up }: ReactionBarProps) {
   const theme = useTheme()
   const reduced = useReducedMotion()
   const [unrolled, setUnrolled] = useState(false)
@@ -133,7 +136,7 @@ export function ReactionBar({ selected, onSelect, onMore }: ReactionBarProps) {
         </View>
       </Animated.View>
       {more && (
-        <View style={{ width: 292, flexDirection: 'row', flexWrap: 'wrap', padding: space[200], borderRadius: radius[1100], ...panel }}>
+        <View style={{ width: 292, flexDirection: 'row', flexWrap: 'wrap', padding: space[200], borderRadius: radius[1100], ...(up && { position: 'absolute', bottom: 48 + space[150], left: 0 }), ...panel }}>
           {others.map(emoji => <Pressable key={emoji} role="button" aria-label={emoji} onPress={() => onSelect?.(emoji)} style={{ width: 34.5, height: 40, alignItems: 'center', justifyContent: 'center' }}><Text variant="paragraph2x">{emoji}</Text></Pressable>)}
         </View>
       )}
