@@ -5,20 +5,8 @@ import type { Brand } from '@/native/tokens'
 import { figmaLink } from '@/src/data/components'
 import { Copy } from './copy'
 import { codeFor, demos, type Control, type Value, type Values } from './demos'
+import { paint } from './paint'
 import { ColorSegments, useBrand, useMode } from './theme-switch'
-
-/** Colors for the short JSX that changes while you play. Longer files are highlighted when the site is built. */
-function paint(code: string) {
-  const parts: ReactNode[] = []
-  let last = 0
-  for (const m of code.matchAll(/("[^"]*"|'[^']*')|(<\/?[A-Z]\w*|\/?>)|(\b[a-zA-Z]+)(?==)|(\b\d+(?:\.\d+)?\b|\btrue\b|\bfalse\b)/g)) {
-    if (m.index > last) parts.push(code.slice(last, m.index))
-    parts.push(<span key={m.index} className={m[1] ? 'c-string' : m[2] ? 'c-tag' : m[3] ? 'c-prop' : 'c-value'}>{m[0]}</span>)
-    last = m.index + m[0].length
-  }
-  parts.push(code.slice(last))
-  return parts
-}
 
 function Field({ control, value, onChange }: { control: Control; value: Value; onChange: (value: Value) => void }) {
   const label = control.label ?? control.prop, id = 'field-' + control.prop
