@@ -1,7 +1,7 @@
 'use client'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { iconData, type IconName } from '@/native/icon-data'
-import { Icon } from '@/native/Icon'
+import { Icon, isMetaAi, metaAi } from '@/native/Icon'
 import list from '@/src/data/icons.json'
 import { figmaLink } from '@/src/data/components'
 import { Copy } from './copy'
@@ -12,17 +12,19 @@ const also: Record<string, string> = { bin: 'delete trash', cross: 'close x', 'p
 const terms = (e: Entry) => `${e.id} ${e.name} ${Object.entries(also).filter(([k]) => e.id.startsWith(k) || e.id.includes('-' + k)).map(([, v]) => v).join(' ')}`.toLowerCase()
 
 export function svgOf(name: IconName) {
-  const parts = iconData[name]
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">${parts.map((p, i) => `${p.clip ? `<clipPath id="${name}-${i}"><path d="${p.clip}"/></clipPath>` : ''}<path d="${p.d}"${p.fill ? ` fill="${p.fill === 'color' ? 'currentColor' : '#fff'}"` : ''}${p.rule ? ' fill-rule="evenodd"' : ''}${p.stroke ? ` stroke="currentColor" stroke-width="${p.width}"` : ''}${p.cap ? ` stroke-linecap="${p.cap}"` : ''}${p.join ? ` stroke-linejoin="${p.join}"` : ''}${p.clip ? ` clip-path="url(#${name}-${i})"` : ''}/>`).join('')}</svg>`
+  const parts = iconData[name], brand = isMetaAi(name), ink = brand ? 'url(#meta-ai)' : 'currentColor'
+  const own = brand ? `<linearGradient id="meta-ai" gradientUnits="userSpaceOnUse" x1="12" y1="${metaAi.from}" x2="12" y2="${metaAi.to}">${metaAi.stops.map(([at, color]) => `<stop offset="${at}" stop-color="${color}"/>`).join('')}</linearGradient>` : ''
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">${own}${parts.map((p, i) => `${p.clip ? `<clipPath id="${name}-${i}"><path d="${p.clip}"/></clipPath>` : ''}<path d="${p.d}"${p.fill ? ` fill="${p.fill === 'color' ? ink : '#fff'}"` : ''}${p.rule ? ' fill-rule="evenodd"' : ''}${p.stroke ? ` stroke="${ink}" stroke-width="${p.width}"` : ''}${p.cap ? ` stroke-linecap="${p.cap}"` : ''}${p.join ? ` stroke-linejoin="${p.join}"` : ''}${p.clip ? ` clip-path="url(#${name}-${i})"` : ''}/>`).join('')}</svg>`
 }
 
 export function IconGrid({ name, outline }: { name: IconName; outline?: boolean }) {
-  const lines = Array.from({ length: 23 }, (_, i) => i + 1)
+  const lines = Array.from({ length: 23 }, (_, i) => i + 1), brand = isMetaAi(name), ink = brand ? 'url(#grid-meta-ai)' : 'var(--ink)'
   return (
     <svg className="icon-grid" viewBox="0 0 24 24" role="img" aria-label={`${name} on its 24 by 24 grid`}>
+      {brand && <linearGradient id="grid-meta-ai" gradientUnits="userSpaceOnUse" x1="12" y1={metaAi.from} x2="12" y2={metaAi.to}>{metaAi.stops.map(([at, color]) => <stop key={at} offset={at} stopColor={color} />)}</linearGradient>}
       <g className="fine">{lines.map(n => <path key={n} d={`M${n} 0V24M0 ${n}H24`} />)}</g>
       <g className="keys"><rect x="2" y="2" width="20" height="20" rx="2" /><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="5" /><path d="M12 0V24M0 12H24M0 0L24 24M24 0L0 24" /></g>
-      <g className={outline ? 'ink outline' : 'ink'}>{iconData[name].map((p, i) => <g key={i}>{p.clip && <clipPath id={`grid-${name}-${i}`}><path d={p.clip} /></clipPath>}<path d={p.d} clipPath={p.clip && !outline ? `url(#grid-${name}-${i})` : undefined} fillRule={p.rule} strokeLinecap={p.cap} strokeLinejoin={p.join} style={outline ? undefined : { fill: p.fill ? p.fill === 'color' ? 'var(--ink)' : 'var(--panel)' : 'none', stroke: p.stroke ? 'var(--ink)' : 'none', strokeWidth: p.width }} /></g>)}</g>
+      <g className={outline ? 'ink outline' : 'ink'}>{iconData[name].map((p, i) => <g key={i}>{p.clip && <clipPath id={`grid-${name}-${i}`}><path d={p.clip} /></clipPath>}<path d={p.d} clipPath={p.clip && !outline ? `url(#grid-${name}-${i})` : undefined} fillRule={p.rule} strokeLinecap={p.cap} strokeLinejoin={p.join} style={outline ? undefined : { fill: p.fill ? p.fill === 'color' ? ink : 'var(--panel)' : 'none', stroke: p.stroke ? ink : 'none', strokeWidth: p.width }} /></g>)}</g>
     </svg>
   )
 }

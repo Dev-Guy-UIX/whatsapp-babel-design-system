@@ -97,7 +97,8 @@ const rules = `1. Read colors from \`useTheme()\`. Never write a hex value in a 
 5. Keep the original one tap away wherever something was translated. Say doubt in words, not as a percentage.
 6. Every pressable thing reaches 48 by 48 with \`hitSlop\` and has a \`role\` and a name.
 7. Respect reduced motion with \`useReducedMotion()\`.
-8. Look for an icon in \`IconName\` before drawing one. Icons sit on a 24 grid with a stroke of 1.5 to 2.`
+8. Look for an icon in \`IconName\` before drawing one. Icons sit on a 24 grid with a stroke of 1.5 to 2.
+9. The Meta AI mark is always \`<Icon name="meta-ai-filled" />\` in its own pink to violet, in the summary of a chat as on the button in the list of chats. Never one flat color, never an outline.`
 const catalog = levels.map(l => `### ${l.title}\n\n${components.filter(c => c.level === l.id).map(c => `- [${c.name}](${site}/components/${c.slug}.md): ${c.summary}`).join('\n')}`).join('\n\n')
 const about = `An independent design study by Ulrich UiX that adds translation to WhatsApp on Android. Not affiliated with WhatsApp or Meta.`
 
