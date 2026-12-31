@@ -43,9 +43,12 @@ export function Shell({ children }: { children: ReactNode }) {
       </nav>
       <div className="page">
         <main id="main" tabIndex={-1}>{children}</main>
-        <footer className="foot">
-          <p>An independent design study by <a href="https://ulrich-uix.dev">Ulrich UiX</a>, a product designer in Yaoundé. Not affiliated with or endorsed by WhatsApp or Meta. WhatsApp and other names and logos belong to their owners. The code is open source under the <a href="https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system/blob/main/LICENSE">MIT License</a>.</p>
-          <p><a href="https://ulrich-uix.dev/blogs/whatsapp-babel-design-system/">How it was made</a><a href="https://ulrich-uix.dev/projects/whatsapp-babel/">Case study</a><a href="https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study">Figma file</a><a href="https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system">GitHub</a><a href="/llms.txt">llms.txt</a></p>
+        <footer>
+          {/* Google cut "Not affiliated with" from the start of this note, so none of it is quoted in search results. */}
+          <div className="foot" data-nosnippet="">
+            <p>An independent design study by <a href="https://ulrich-uix.dev">Ulrich UiX</a>, a product designer in Yaoundé. Not affiliated with or endorsed by WhatsApp or Meta. WhatsApp and other names and logos belong to their owners. The code is open source under the <a href="https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system/blob/main/LICENSE">MIT License</a>.</p>
+            <p><a href="https://ulrich-uix.dev/blogs/whatsapp-babel-design-system/">How it was made</a><a href="https://ulrich-uix.dev/projects/whatsapp-babel/">Case study</a><a href="https://www.figma.com/design/H3h7Y8jNHxLtD94c75hRbv/WhatsApp-Babel-Case-Study">Figma file</a><a href="https://github.com/Dev-Guy-UIX/whatsapp-babel-design-system">GitHub</a><a href="/llms.txt">llms.txt</a></p>
+          </div>
         </footer>
       </div>
       <Search dialog={search} />
