@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 import * as B from '@/native'
 import { demos, type Value, type Values } from './demos'
+import { paint } from './paint'
 
 /** A real, working component with a link beside it. */
 export function Sample({ slug, name, summary }: { slug: string; name: string; summary: string }) {
@@ -31,7 +32,7 @@ export function Assembly() {
           {on.translated ? <B.TranslatedText original="Sim, sem problema. Envio o contrato hoje." translation="Yes, no problem. I’ll send the contract today." language="Portuguese" time="10:21" /> : <><B.BubbleText>Yes, no problem. I’ll send the contract today.</B.BubbleText><B.BubbleFooter time="10:21" status={on.mine ? 'read' : undefined} /></>}
         </B.Bubble>
       </div>
-      <pre aria-label="The code of this bubble"><code>{`<Bubble${on.mine ? ' from="me"' : ''}${on.reaction ? ' reaction="👍"' : ''}>\n${on.reply ? '  <ReplyQuote … />\n' : ''}${on.translated ? '  <TranslatedText … />' : '  <BubbleText>…</BubbleText>\n  <BubbleFooter … />'}\n</Bubble>`}</code></pre>
+      <pre aria-label="The code of this bubble"><code>{paint(`<Bubble${on.mine ? ' from="me"' : ''}${on.reaction ? ' reaction="👍"' : ''}>\n${on.reply ? '  <ReplyQuote … />\n' : ''}${on.translated ? '  <TranslatedText … />' : '  <BubbleText>…</BubbleText>\n  <BubbleFooter … />'}\n</Bubble>`)}</code></pre>
     </div>
   )
 }
