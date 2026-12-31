@@ -194,20 +194,23 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
   }, [messages.length, last?.from])
   useEffect(() => { if (near.current && opened.current && !holding.current) scroll.current?.scrollToEnd({ animated: true }) }, [foot, typing, last?.phase])
 
-  const measure = (id: string, shift: number, done?: () => void) => {
+  const measure = (id: string, again?: boolean) => {
     const row = rows.get(id)
     if (!row || !root.current) return
     /* A page may show the chat larger than it is laid out. The window then measures more than the layout, by this much. */
     root.current.measureInWindow((_, rootTop, _rw, rootHeight) => row.measureInWindow((_x, top, _w, height) => {
       const scale = rootHeight / size.height || 1
-      setHeld({ id, top: (top - rootTop) / scale - shift, height: height / scale }); done?.()
+      const spot = { id, top: (top - rootTop) / scale - (again ? moved.current : 0), height: height / scale }
+      /* The menu may have closed in the meantime. Then it stays closed. */
+      setHeld(now => again && now?.id !== id ? now : spot)
+      if (!again) onHold?.(id)
     }))
   }
-  const hold = (message: ChatMessage) => measure(message.id, 0, () => onHold?.(message.id))
+  const hold = (message: ChatMessage) => measure(message.id)
   /* When the space changes under an open menu, the faces follow their message. */
   useEffect(() => {
     if (!held) return
-    const timer = setTimeout(() => measure(held.id, moved.current), 240)
+    const timer = setTimeout(() => measure(held.id, true), 240)
     return () => clearTimeout(timer)
   }, [size.height])
   const nameOf = (message: ChatMessage) => message.from === 'me' ? 'You' : people[message.from ?? '']?.name ?? bar.title
