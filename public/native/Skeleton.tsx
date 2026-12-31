@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { useNativeDriver, useReducedMotion } from './motion'
+import { ownLayer, useNativeDriver, useReducedMotion } from './motion'
 import { useTheme } from './theme'
 import { radius, space } from './tokens'
 
@@ -25,7 +25,7 @@ export function Skeleton({ lines = 2, from = 'friend', last = lines === 2 ? '52%
     return () => { loop.stop(); light.setValue(0) }
   }, [reduced, light])
   return (
-    <View role="progressbar" aria-label="Loading" style={{ width, maxWidth: '100%', gap: space[150], paddingTop: space[100] }}>
+    <View role="progressbar" aria-label="Loading" style={[{ width, maxWidth: '100%', gap: space[150], paddingTop: space[100] }, !reduced && ownLayer]}>
       {Array.from({ length: lines }, (_, i) => (
         <View key={i} style={{ height: 12, width: i < lines - 1 || lines === 1 ? '100%' : last, borderRadius: radius[300], overflow: 'hidden', backgroundColor: from === 'me' ? theme.surface.loadingMe : theme.surface.loadingFriend }}>
           {!reduced && [60, 40, 20].map(size => (
@@ -47,7 +47,7 @@ export function Spinner({ color }: { color: string }) {
     return () => loop.stop()
   }, [reduced, turn])
   return (
-    <Animated.View aria-hidden style={{ width: 10, height: 10, transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+    <Animated.View aria-hidden style={[{ width: 10, height: 10, transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }, !reduced && ownLayer]}>
       <Svg width={10} height={10} viewBox="0 0 10 10" fill="none"><Path d="M3.1 8.8A4.3 4.3 0 1 1 6.9 8.8" stroke={color} strokeWidth={1.4} /></Svg>
     </Animated.View>
   )

@@ -57,7 +57,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { BubbleFooter, BubbleText, useFrom } from './Bubble'
 import type { Status } from './MessageStatus'
-import { duration, easing, useNativeDriver, useReducedMotion } from './motion'
+import { duration, easing, ownLayer, useNativeDriver, useReducedMotion } from './motion'
 import { Skeleton } from './Skeleton'
 import { space } from './tokens'
 
@@ -84,19 +84,20 @@ export function TranslatedText({ original, translation, language, time, status, 
   useEffect(() => { setShowingOriginal(showOriginal) }, [showOriginal])
   const fade = useRef(new Animated.Value(1)).current
   const first = useRef(true)
+  const [moving, setMoving] = useState(false)
   useEffect(() => {
     if (first.current) { first.current = false; return }
     if (reduced) return
-    fade.setValue(0)
+    fade.setValue(0); setMoving(true)
     /* One frame later: in development React mounts new parts twice, and that would stop the fade while the words are still invisible. */
-    const frame = requestAnimationFrame(() => Animated.timing(fade, { toValue: 1, duration: duration.slow, easing: easing.out, useNativeDriver }).start())
+    const frame = requestAnimationFrame(() => Animated.timing(fade, { toValue: 1, duration: duration.slow, easing: easing.out, useNativeDriver }).start(({ finished }) => { if (finished) setMoving(false) }))
     return () => { cancelAnimationFrame(frame); fade.setValue(1) }
   }, [showingOriginal, loading, reduced, fade])
   return (
     <>
       {loading
         ? <View style={{ paddingTop: space[100], paddingHorizontal: space[200] }}><Skeleton lines={3} from={from} width={126} /></View>
-        : <Animated.View style={{ opacity: fade }}><BubbleText>{showingOriginal ? original : translation}</BubbleText></Animated.View>}
+        : <Animated.View style={[{ opacity: fade }, moving && ownLayer]}><BubbleText>{showingOriginal ? original : translation}</BubbleText></Animated.View>}
       <BubbleFooter time={time} status={status} translation={{ language, loading, showingOriginal, lowConfidence, reason, onPress: () => setShowingOriginal(value => !value) }} />
     </>
   )

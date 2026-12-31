@@ -77,7 +77,7 @@ import { Media, Sticker } from './Media'
 import { Menu, type MenuItem } from './Menu'
 import { MessageInput } from './MessageInput'
 import type { Status } from './MessageStatus'
-import { easing, useNativeDriver, useReducedMotion } from './motion'
+import { easing, ownLayer, useNativeDriver, useReducedMotion } from './motion'
 import { Notice } from './Notice'
 import { Poll, type PollOption } from './Poll'
 import { ReactionBar } from './Reactions'
@@ -194,20 +194,23 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
   }, [messages.length, last?.from])
   useEffect(() => { if (near.current && opened.current && !holding.current) scroll.current?.scrollToEnd({ animated: true }) }, [foot, typing, last?.phase])
 
-  const measure = (id: string, shift: number, done?: () => void) => {
+  const measure = (id: string, again?: boolean) => {
     const row = rows.get(id)
     if (!row || !root.current) return
     /* A page may show the chat larger than it is laid out. The window then measures more than the layout, by this much. */
     root.current.measureInWindow((_, rootTop, _rw, rootHeight) => row.measureInWindow((_x, top, _w, height) => {
       const scale = rootHeight / size.height || 1
-      setHeld({ id, top: (top - rootTop) / scale - shift, height: height / scale }); done?.()
+      const spot = { id, top: (top - rootTop) / scale - (again ? moved.current : 0), height: height / scale }
+      /* The menu may have closed in the meantime. Then it stays closed. */
+      setHeld(now => again && now?.id !== id ? now : spot)
+      if (!again) onHold?.(id)
     }))
   }
-  const hold = (message: ChatMessage) => measure(message.id, 0, () => onHold?.(message.id))
+  const hold = (message: ChatMessage) => measure(message.id)
   /* When the space changes under an open menu, the faces follow their message. */
   useEffect(() => {
     if (!held) return
-    const timer = setTimeout(() => measure(held.id, moved.current), 240)
+    const timer = setTimeout(() => measure(held.id, true), 240)
     return () => clearTimeout(timer)
   }, [size.height])
   const nameOf = (message: ChatMessage) => message.from === 'me' ? 'You' : people[message.from ?? '']?.name ?? bar.title
@@ -408,12 +411,13 @@ function Enter({ fresh, me, onDone, children }: { fresh: boolean; me: boolean; o
   const reduced = useReducedMotion()
   const born = useRef(fresh).current
   const show = useRef(new Animated.Value(fresh ? 0 : 1)).current
+  const [moving, setMoving] = useState(fresh)
   useEffect(() => {
     onDone()
-    if (born) Animated.timing(show, { toValue: 1, duration: reduced ? 0 : 260, easing: easing.out, useNativeDriver }).start()
+    if (born) Animated.timing(show, { toValue: 1, duration: reduced ? 0 : 260, easing: easing.out, useNativeDriver }).start(({ finished }) => { if (finished) setMoving(false) })
   }, [])
   if (!born) return <>{children}</>
-  return <Animated.View style={{ opacity: show, transform: [{ translateY: show.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { translateX: show.interpolate({ inputRange: [0, 1], outputRange: [me ? 14 : -14, 0] }) }] }}>{children}</Animated.View>
+  return <Animated.View style={[{ opacity: show, transform: [{ translateY: show.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { translateX: show.interpolate({ inputRange: [0, 1], outputRange: [me ? 14 : -14, 0] }) }] }, moving && ownLayer]}>{children}</Animated.View>
 }
 
 function Typing() {
@@ -430,7 +434,7 @@ function Typing() {
     return () => loop.stop()
   }, [dots, reduced])
   return (
-    <View role="status" aria-label="Writing" style={{ flexDirection: 'row', gap: space[100] }}>
+    <View role="status" aria-label="Writing" style={[{ flexDirection: 'row', gap: space[100] }, !reduced && ownLayer]}>
       {dots.map((dot, i) => <Animated.View key={i} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: theme.icon.defaultOtherMainSecondary, opacity: dot.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }), transform: [{ translateY: dot.interpolate({ inputRange: [0, 1], outputRange: [0, -3] }) }] }} />)}
     </View>
   )
