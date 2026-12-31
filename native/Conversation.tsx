@@ -187,17 +187,17 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
         onContentSizeChange={() => { if (opened.current) { if (near.current && !holding.current) scroll.current?.scrollToEnd({ animated: true }); return } opened.current = true; if (start === 'bottom') scroll.current?.scrollToEnd({ animated: false }); else near.current = false }}
         contentContainerStyle={{ flexGrow: 1, paddingTop: space[600], paddingBottom: foot + 38, paddingHorizontal: space[200] }}
       >
-        <Animated.View style={{ gap: space[200], transform: [{ translateY: glide }] }}>
-        {list.map(({ message, grouped }) => (
+        <Animated.View style={{ transform: [{ translateY: glide }] }}>
+        {list.map(({ message, grouped }, i) => (
           <Enter key={message.id} fresh={!known.has(message.id)} onDone={() => known.add(message.id)} me={message.from === 'me'}>
-            <View testID={message.id} ref={view => { if (view) rows.set(message.id, view); else rows.delete(message.id) }}>
+            <View testID={message.id} style={{ marginTop: i ? apart(grouped) : 0 }} ref={view => { if (view) rows.set(message.id, view); else rows.delete(message.id) }}>
               <Row message={message} grouped={grouped} group={group} people={people} on={on} loading={babel === 'loading'} title={bar.title} source={bar.source} original={originals.includes(message.id)} onHold={message.from ? () => hold(message) : undefined} onVote={option => onVote?.(message.id, option)} onPlay={() => onPlay?.(message.id)} onRetry={() => onAction?.(message.id, 'retry')} onNotice={() => onAction?.(message.id, 'delete')} />
               {/* After the message, so the color lies over the bubble, the face and the reactions. */}
               {held?.id === message.id && <Highlight color={theme.surface.defaultTransparent} />}
             </View>
           </Enter>
         ))}
-        {typing !== undefined && <Bubble sender={group ? people[typing] : undefined}><View style={{ paddingTop: 10, paddingBottom: 6, paddingHorizontal: 14 }}><Typing /></View></Bubble>}
+        {typing !== undefined && <View style={{ marginTop: list.length ? apart(typing === last?.from) : 0 }}><Bubble grouped={typing === last?.from} sender={group ? people[typing] : undefined}><View style={{ paddingTop: 10, paddingBottom: 6, paddingHorizontal: 14 }}><Typing /></View></Bubble></View>}
         </Animated.View>
       </ScrollView>
       <View style={{ position: 'absolute', right: 0, bottom: 0, left: 0, pointerEvents: 'box-none' }}>
@@ -230,6 +230,9 @@ export function Conversation({ bar, messages, people = {}, babel, onBabel, langu
 }
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
+
+/** Messages that follow each other from the same person sit close together. Everything else keeps its distance. */
+const apart = (grouped: boolean) => grouped ? space[50] : space[200]
 
 type RowProps = { message: ChatMessage; grouped: boolean; group: boolean; people: Record<string, Person>; on: boolean; loading: boolean; title: string; source?: ImageSourcePropType; original: boolean; onHold?: () => void; onVote: (option: string) => void; onPlay: () => void; onRetry: () => void; onNotice: () => void }
 function Row({ message: m, grouped, group, people, on, loading: all, title, source, original, onHold, onVote, onPlay, onRetry, onNotice }: RowProps) {
