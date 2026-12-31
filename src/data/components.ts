@@ -20,7 +20,7 @@ export const levels: { id: Level; title: string; text: string }[] = [
 export const components: ComponentDoc[] = [
   { slug: 'icon', name: 'Icon', file: 'Icon', level: 'atoms', figma: { node: '4191:64452', name: 'Icons', variants: 164 },
     summary: 'All 164 drawings behind one name. Swap the name and the drawing changes, nothing else moves.',
-    use: 'Anywhere a sign is faster than a word. Give it a label when it stands alone.', avoid: 'Do not label an icon that sits beside the same word. Screen readers would say it twice.',
+    use: 'Anywhere a sign is faster than a word. Give it a label when it stands alone.', avoid: 'Do not label an icon that sits beside the same word. Screen readers would say it twice. Do not recolor the Meta AI mark: it always keeps its own pink to violet.',
     usage: `<Icon name="ai-translate-outline" size={24} label="Translate" />` },
   { slug: 'avatar', name: 'Avatar', file: 'Avatar', level: 'atoms', figma: { node: '4191:64326', name: 'Profilepicture', variants: 5 },
     summary: 'A face, or initials when there is no picture. In a chat with Babel on, it carries the ring with two arrows.',
@@ -155,7 +155,7 @@ export const components: ComponentDoc[] = [
     summary: 'Who is this? What you share with a number you have not saved.', use: 'At the top of a chat with someone new.', avoid: 'Do not hide Block. It is as easy to reach as Add.',
     usage: `<ContactCard title="+86 138 0013 8000" nickname="~ Wei_GZ_Trading" groups={{ count: 2, name: 'Made in CHINA' }} onAdd={add} onBlock={block} />` },
   { slug: 'summary', name: 'Summary', file: 'Summary', level: 'molecules', figma: { node: '4562:148898', name: '.summary-text', variants: 1 },
-    summary: 'Hundreds of unread messages in a few lines, in your language.', use: 'Where the unread messages begin, and only when someone asks for it.', avoid: 'Do not sound complete. Say what may be missing.',
+    summary: 'Hundreds of unread messages in a few lines, in your language.', use: 'Where the unread messages begin, and only when someone asks for it. The Meta AI mark at the top has its own colors, the same as on the button in the list of chats.', avoid: 'Do not sound complete. Say what may be missing. Do not draw the mark in one flat color or as an outline.',
     usage: `<Summary unread={232} state={state} points={points} note="This summary may be incomplete." onOpen={summarize} onClose={close} />` },
   { slug: 'sheet', name: 'Sheet', file: 'Sheet', level: 'molecules', figma: { node: '4506:140276', name: 'modal', variants: 8 },
     summary: 'An offer or an explanation that slides in from below.', use: 'When Babel notices something and needs a yes, or owes you a reason.', avoid: 'Do not take away the way out. A press outside or a pull down always closes it.',

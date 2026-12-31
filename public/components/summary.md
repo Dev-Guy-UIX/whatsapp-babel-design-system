@@ -9,11 +9,11 @@ Hundreds of unread messages in a few lines, in your language.
 
 ## Use it
 
-Where the unread messages begin, and only when someone asks for it.
+Where the unread messages begin, and only when someone asks for it. The Meta AI mark at the top has its own colors, the same as on the button in the list of chats.
 
 ## Avoid
 
-Do not sound complete. Say what may be missing.
+Do not sound complete. Say what may be missing. Do not draw the mark in one flat color or as an outline.
 
 ## Example
 
@@ -39,7 +39,6 @@ Do not sound complete. Say what may be missing.
 - `theme.surface.outsideBg` is Mapped / Surface/Outside-bg in Figma
 - `theme.icon.defaultMain` is Mapped / Icon/Default/Main in Figma
 - `theme.surface.messageBubbleFriendBg` is Mapped / Surface/Message-Bubble-fried-bg in Figma
-- `theme.icon.primaryBlue` is Mapped / Icon/Primary/Blue in Figma
 - `type.paragraph2Xs` is Font/Paragraph/Paragraph/2Xs in Figma
 - `type.text2XsSemiBold` is Font/Text/Text 2Xs/Semi-Bold in Figma
 - `type.paragraph3Xs` is Font/Paragraph/Paragraph/3Xs in Figma
@@ -84,7 +83,7 @@ export function Summary({ unread, state = 'closed', points = [], note, onOpen, o
       {state !== 'closed' && (
         <View role="region" aria-label="Summary" style={{ width: 344, maxWidth: '100%', alignSelf: 'center', gap: space[250], padding: space[300], borderRadius: radius[1000], backgroundColor: theme.surface.messageBubbleFriendBg, boxShadow: shadow.bubble }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[150] }}>
-            <Icon name="meta-ai-outline" size={20} color={theme.icon.primaryBlue} />
+            <View style={{ margin: -2 }}><Icon name="meta-ai-filled" size={24} /></View>
             <Text variant="text2XsSemiBold">WhatsApp Babel</Text>
             <Text variant="paragraph3Xs" color={quiet} style={{ flex: 1 }}>•  visible only to you</Text>
             <Pressable role="button" aria-label="Close the summary" onPress={onClose} hitSlop={18}><Icon name="cross-outline" size={12} color={theme.icon.defaultMain} /></Pressable>

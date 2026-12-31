@@ -22,6 +22,7 @@ Every component page has a plain markdown version: add `.md` to its address.
 6. Every pressable thing reaches 48 by 48 with `hitSlop` and has a `role` and a name.
 7. Respect reduced motion with `useReducedMotion()`.
 8. Look for an icon in `IconName` before drawing one. Icons sit on a 24 grid with a stroke of 1.5 to 2.
+9. The Meta AI mark is always `<Icon name="meta-ai-filled" />` in its own pink to violet, in the summary of a chat as on the button in the list of chats. Never one flat color, never an outline.
 
 ## Components
 
